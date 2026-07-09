@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guia passo a passo para navegação na AWS durante a apresentação ao vivo do projeto Macro-Finanças BCB — Painel de Indicadores Macroeconômicos do Banco Central do Brasil.">
+  <title>Guia de Navegação AWS — Macro-Finanças BCB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== TOP BAR ========== -->
+  <header class="top-bar">
+    <div class="logo">
+      <svg class="icone-grafico" viewBox="0 0 24 24">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+      </svg>
+      Macro-Finanças BCB
+    </div>
+    <span class="badge">Guia AWS</span>
+    <nav>
+      <a href="#intro">Introdução</a>
+      <a href="#passos">Passos</a>
+      <a href="#referencia">Comandos</a>
+      <a href="#troubleshooting">Problemas</a>
+    </nav>
+  </header>
+
+  <!-- ========== CONTEÚDO PRINCIPAL ========== -->
+  <main class="container">
+
+    <!-- ========== INTRODUÇÃO ========== -->
+    <section id="intro" class="secao">
+      <h1>🗺️ Guia de Navegação na AWS</h1>
+      <p>
+        Este guia detalha, passo a passo, toda a navegação necessária no console da
+        <strong>Amazon Web Services (AWS)</strong> durante a apresentação ao vivo do projeto
+        <strong>Macro-Finanças BCB — Painel de Indicadores Macroeconômicos do Banco Central do Brasil</strong>.
+        O ambiente utilizado é o <strong>AWS Academy Learner Lab</strong>, na região
+        <code>us-east-1</code> (Norte da Virgínia). Siga cada etapa na ordem indicada para
+        demonstrar a infraestrutura em nuvem, os serviços Docker, o frontend, a API REST e a
+        integração com a API pública do Banco Central.
+      </p>
+
+      <div class="alerta alerta-info">
+        <span>ℹ️</span>
+        <div>
+          <strong>Ambiente acadêmico:</strong> o Learner Lab possui sessões de aproximadamente
+          4 horas e orçamento limitado. Planeje a demonstração dentro desses limites.
+        </div>
+      </div>
+    </section>
+
+    <hr class="divisor">
+
+    <!-- ========== 20 PASSOS ========== -->
+    <section id="passos" class="secao">
+      <h2>📋 Passos da Demonstração</h2>
+
+      <!-- PASSO 1 -->
+      <div class="aws-passo" id="passo-1">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">1</div>
+          <div class="aws-passo-titulo">Login no Console AWS</div>
+        </div>
+        <p>
+          Acesse o <strong>AWS Academy Learner Lab</strong> pela plataforma institucional.
+          Clique em <strong>"Start Lab"</strong> para iniciar a sessão e aguarde o indicador
+          ficar verde. Em seguida, clique no botão <strong>"AWS"</strong> (com o ícone da nuvem)
+          para abrir o Console de Gerenciamento da AWS em uma nova aba.
+        </p>
+        <div class="aws-dica">
+          💡 <strong>Dica:</strong> a sessão do Learner Lab dura aproximadamente <strong>4 horas</strong>
+          e possui orçamento limitado. Monitore o tempo restante no painel do lab. Se a sessão expirar,
+          é possível reiniciar — os recursos EC2 são preservados.
+        </div>
+      </div>
+
+      <!-- PASSO 2 -->
+      <div class="aws-passo" id="passo-2">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">2</div>
+          <div class="aws-passo-titulo">Selecionar a Região</div>
+        </div>
+        <p>
+          No canto superior direito do console, verifique se a região selecionada é
+          <strong>US East (N. Virginia) — us-east-1</strong>. Caso não esteja, clique no seletor
+          de região e escolha <code>us-east-1</code>.
+        </p>
+        <div class="aws-dica">
+          💡 <strong>Dica:</strong> <code>us-east-1</code> é a região padrão do AWS Academy Learner Lab.
+          Todos os recursos do projeto foram provisionados nesta região. Se selecionar outra região,
+          a instância EC2 não aparecerá na lista.
+        </div>
+      </div>
+
+      <!-- PASSO 3 -->
+      <div class="aws-passo" id="passo-3">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">3</div>
+          <div class="aws-passo-titulo">Painel EC2</div>
+        </div>
+        <p>
+          Navegue até o serviço <strong>EC2</strong> usando um dos métodos:
+        </p>
+        <ul>
+          <li>Digite <code>EC2</code> na barra de pesquisa no topo e clique em <strong>"EC2"</strong> nos resultados.</li>
+          <li>Ou acesse via menu: <strong>Serviços → Computação → EC2</strong>.</li>
+        </ul>
+        <p>O painel EC2 exibirá um resumo dos recursos (instâncias, volumes, grupos de segurança, etc.).</p>
+      </div>
+
+      <!-- PASSO 4 -->
+      <div class="aws-passo" id="passo-4">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">4</div>
+          <div class="aws-passo-titulo">Lista de Instâncias</div>
+        </div>
+        <p>
+          No menu lateral esquerdo, clique em <strong>"Instâncias"</strong> (ou <em>"Instances"</em>).
+          A tela principal exibirá a lista com todas as instâncias EC2 da região.
+          Localize a instância do projeto <strong>Macro-Finanças BCB</strong>.
+        </p>
+      </div>
+
+      <!-- PASSO 5 -->
+      <div class="aws-passo" id="passo-5">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">5</div>
+          <div class="aws-passo-titulo">Instância em Execução</div>
+        </div>
+        <p>
+          Identifique a instância com o estado <strong>"Em execução"</strong> (ou <em>"Running"</em>),
+          indicado por um <strong>círculo verde</strong>. Verifique os detalhes:
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Propriedade</th>
+              <th>Valor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Tipo de instância</td><td><code>t3.small</code> (ou <code>t3.medium</code>)</td></tr>
+            <tr><td>AMI</td><td>Amazon Linux 2023</td></tr>
+            <tr><td>Par de chaves</td><td><code>vockey</code></td></tr>
+            <tr><td>Perfil de instância IAM</td><td><code>LabRole</code></td></tr>
+            <tr><td>Armazenamento</td><td>20 GB</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PASSO 6 -->
+      <div class="aws-passo" id="passo-6">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">6</div>
+          <div class="aws-passo-titulo">Endereço IPv4 Público</div>
+        </div>
+        <p>
+          Clique na instância para abrir seus detalhes. Na aba <strong>"Detalhes"</strong>, localize
+          o campo <strong>"Endereço IPv4 público"</strong> (ou <em>"Public IPv4 address"</em>).
+        </p>
+        <p>
+          <strong>Copie este endereço IP</strong> — ele será utilizado para acessar o frontend,
+          a API e o Swagger durante toda a demonstração.
+        </p>
+        <div class="aws-dica">
+          💡 <strong>Dica:</strong> o IP público é atribuído dinamicamente. Sempre que a instância for
+          parada e reiniciada, o IP poderá mudar. Anote o IP atual antes de prosseguir.
+        </div>
+      </div>
+
+      <!-- PASSO 7 -->
+      <div class="aws-passo" id="passo-7">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">7</div>
+          <div class="aws-passo-titulo">Security Group (Grupo de Segurança)</div>
+        </div>
+        <p>
+          Ainda na página de detalhes da instância, clique na aba <strong>"Segurança"</strong>
+          (ou <em>"Security"</em>). Em seguida, clique no <strong>link do Security Group</strong>
+          associado à instância para visualizar suas regras de firewall.
+        </p>
+      </div>
+
+      <!-- PASSO 8 -->
+      <div class="aws-passo" id="passo-8">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">8</div>
+          <div class="aws-passo-titulo">Regras de Entrada (Inbound Rules)</div>
+        </div>
+        <p>
+          Na página do Security Group, clique na aba <strong>"Regras de entrada"</strong>
+          (ou <em>"Inbound rules"</em>). A tabela exibirá as <strong>3 regras</strong> configuradas:
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Porta</th>
+              <th>Origem</th>
+              <th>Finalidade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SSH</td>
+              <td>22/TCP</td>
+              <td>Meu IP</td>
+              <td>Acesso remoto ao servidor</td>
+            </tr>
+            <tr>
+              <td>HTTP</td>
+              <td>80/TCP</td>
+              <td>0.0.0.0/0</td>
+              <td>Frontend — painel web público</td>
+            </tr>
+            <tr>
+              <td>TCP personalizado</td>
+              <td>8000/TCP</td>
+              <td>0.0.0.0/0</td>
+              <td>API REST + Swagger (FastAPI)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="alerta alerta-aviso">
+          <span>⚠️</span>
+          <div>
+            <strong>Porta 5432 NÃO está aberta.</strong> O PostgreSQL é acessível
+            <strong>apenas pela rede interna do Docker</strong>. Ele não é exposto à internet,
+            o que garante segurança adicional ao banco de dados.
+          </div>
+        </div>
+      </div>
+
+      <!-- PASSO 9 -->
+      <div class="aws-passo" id="passo-9">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">9</div>
+          <div class="aws-passo-titulo">Portas do Projeto — Resumo</div>
+        </div>
+        <p>Resumo das portas utilizadas pelo projeto e seus serviços:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Porta</th>
+              <th>Serviço</th>
+              <th>Tecnologia</th>
+              <th>Acesso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>80</code></td>
+              <td>Frontend</td>
+              <td>React + Nginx</td>
+              <td>Público (painel web)</td>
+            </tr>
+            <tr>
+              <td><code>8000</code></td>
+              <td>Backend</td>
+              <td>FastAPI</td>
+              <td>Público (API REST + Swagger)</td>
+            </tr>
+            <tr>
+              <td><code>5432</code></td>
+              <td>Banco de dados</td>
+              <td>PostgreSQL</td>
+              <td>Apenas interna (rede Docker)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PASSO 10 -->
+      <div class="aws-passo" id="passo-10">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">10</div>
+          <div class="aws-passo-titulo">Acesso SSH à Instância</div>
+        </div>
+        <p>
+          Para conectar-se via SSH à instância EC2, utilize o comando abaixo no terminal
+          (Linux/macOS):
+        </p>
+        <pre><code>ssh -i vockey.pem ec2-user@&lt;IP_PUBLICO&gt;</code></pre>
+        <p>
+          Substitua <code>&lt;IP_PUBLICO&gt;</code> pelo endereço IPv4 público copiado no passo 6.
+        </p>
+        <div class="aws-dica">
+          💡 <strong>Dica:</strong> o <code>vockey</code> é o par de chaves padrão do Learner Lab.
+          Faça o download da chave <code>.pem</code> pelo painel do lab (clique em "SSH Key").
+          No Windows, utilize o <strong>PuTTY</strong> com o arquivo <code>vockey.ppk</code>.
+          No Linux/macOS, ajuste as permissões: <code>chmod 400 vockey.pem</code>.
+        </div>
+      </div>
+
+      <!-- PASSO 11 -->
+      <div class="aws-passo" id="passo-11">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">11</div>
+          <div class="aws-passo-titulo">Verificar Docker Instalado</div>
+        </div>
+        <p>Após conectar via SSH, verifique se o Docker e o Docker Compose estão instalados:</p>
+        <pre><code>docker --version
+docker compose version</code></pre>
+        <p>
+          Se os comandos retornarem as versões, o Docker está pronto. Caso contrário,
+          instale utilizando os comandos abaixo (conforme o README do projeto):
+        </p>
+        <pre><code>sudo dnf update -y
+sudo dnf install -y docker git
+sudo systemctl enable --now docker
+sudo usermod -aG docker ec2-user
+
+sudo mkdir -p /usr/local/lib/docker/cli-plugins
+sudo curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 \
+  -o /usr/local/lib/docker/cli-plugins/docker-compose
+sudo chmod +x /usr/local/lib/docker/cli-plugins/docker-compose</code></pre>
+        <div class="aws-dica">
+          💡 <strong>Dica:</strong> após executar <code>sudo usermod -aG docker ec2-user</code>,
+          é necessário sair da sessão SSH (<code>exit</code>) e reconectar para que a alteração
+          no grupo tenha efeito.
+        </div>
+      </div>
+
+      <!-- PASSO 12 -->
+      <div class="aws-passo" id="passo-12">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">12</div>
+          <div class="aws-passo-titulo">Executar Docker Compose</div>
+        </div>
+        <p>
+          Navegue até o diretório do projeto e suba todos os serviços com Docker Compose:
+        </p>
+        <pre><code>cd macro-financas-bcb-aws
+cp .env.example .env
+docker compose build
+docker compose up -d
+docker compose run --rm etl</code></pre>
+        <p>Explicação de cada comando:</p>
+        <ul>
+          <li><code>cp .env.example .env</code> — cria o arquivo de variáveis de ambiente a partir do modelo.</li>
+          <li><code>docker compose build</code> — constrói as imagens Docker dos serviços.</li>
+          <li><code>docker compose up -d</code> — sobe os containers em modo <em>detached</em> (segundo plano).</li>
+          <li><code>docker compose run --rm etl</code> — executa o processo ETL que coleta dados do Banco Central e alimenta o PostgreSQL.</li>
+        </ul>
+      </div>
+
+      <!-- PASSO 13 -->
+      <div class="aws-passo" id="passo-13">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">13</div>
+          <div class="aws-passo-titulo">Verificar Containers em Execução</div>
+        </div>
+        <p>Confirme que todos os serviços estão rodando corretamente:</p>
+        <pre><code>docker compose ps</code></pre>
+        <p>Resultado esperado:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Container</th>
+              <th>Serviço</th>
+              <th>Estado Esperado</th>
+              <th>Porta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>db</td>
+              <td>PostgreSQL 16 Alpine</td>
+              <td><span class="tag tag-verde">healthy</span></td>
+              <td>5432 (interna)</td>
+            </tr>
+            <tr>
+              <td>backend</td>
+              <td>FastAPI</td>
+              <td><span class="tag tag-verde">healthy</span></td>
+              <td>8000</td>
+            </tr>
+            <tr>
+              <td>frontend</td>
+              <td>Nginx</td>
+              <td><span class="tag tag-verde">running</span></td>
+              <td>80</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Para acompanhar os logs do backend em tempo real:</p>
+        <pre><code>docker compose logs -f backend</code></pre>
+        <div class="aws-dica">
+          💡 <strong>Dica:</strong> pressione <code>Ctrl+C</code> para sair da visualização de logs.
+        </div>
+      </div>
+
+      <!-- PASSO 14 -->
+      <div class="aws-passo" id="passo-14">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">14</div>
+          <div class="aws-passo-titulo">Acessar o Frontend pelo IP Público</div>
+        </div>
+        <p>
+          Abra o navegador e acesse o painel web:
+        </p>
+        <pre><code>http://&lt;IP_PUBLICO&gt;/</code></pre>
+        <p>
+          O dashboard será exibido com <strong>cards de indicadores macroeconômicos</strong>
+          (IPCA, Selic, Câmbio, IBC-Br, Desemprego, IGP-M, etc.) e <strong>gráficos históricos</strong>
+          interativos. Cada card mostra o valor mais recente, a variação e a data da última atualização.
+        </p>
+        <div class="aws-dica">
+          💡 <strong>Dica:</strong> certifique-se de usar <code>http://</code> (sem o "s"),
+          pois o projeto não possui certificado SSL configurado. Se o navegador redirecionar
+          para HTTPS automaticamente, limpe o cache ou digite a URL manualmente.
+        </div>
+      </div>
+
+      <!-- PASSO 15 -->
+      <div class="aws-passo" id="passo-15">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">15</div>
+          <div class="aws-passo-titulo">Acessar o Backend / API</div>
+        </div>
+        <p>Teste a API diretamente via terminal SSH:</p>
+        <pre><code>curl http://localhost:8000/health
+curl http://localhost/api/indicadores</code></pre>
+        <p>Ou no navegador:</p>
+        <pre><code>http://&lt;IP_PUBLICO&gt;:8000/health</code></pre>
+        <p>Resposta esperada do endpoint <code>/health</code>:</p>
+        <pre><code>{"status":"ok","banco":"conectado","versao":"1.0.0"}</code></pre>
+        <div class="aws-dica">
+          💡 <strong>Dica:</strong> o endpoint <code>/api/indicadores</code> retorna todos os
+          indicadores cadastrados no banco de dados em formato JSON.
+        </div>
+      </div>
+
+      <!-- PASSO 16 -->
+      <div class="aws-passo" id="passo-16">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">16</div>
+          <div class="aws-passo-titulo">Acessar o Swagger / OpenAPI</div>
+        </div>
+        <p>
+          A documentação interativa da API está disponível em:
+        </p>
+        <pre><code>http://&lt;IP_PUBLICO&gt;:8000/docs
+http://&lt;IP_PUBLICO&gt;/docs</code></pre>
+        <p>
+          O Swagger exibirá todos os <strong>6 endpoints</strong> da API, organizados por tags:
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Tag</th>
+              <th>Endpoints</th>
+              <th>Descrição</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag-verde">Saúde</span></td>
+              <td><code>/health</code></td>
+              <td>Verificação de saúde do sistema</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-azul">Indicadores</span></td>
+              <td><code>/api/indicadores</code>, <code>/api/indicadores/{id}</code>, etc.</td>
+              <td>Consulta de indicadores macroeconômicos</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-dourado">ETL</span></td>
+              <td><code>/api/etl/...</code></td>
+              <td>Disparo e status do processo ETL</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="aws-dica">
+          💡 <strong>Dica:</strong> no Swagger, é possível testar cada endpoint diretamente pelo navegador
+          clicando em <strong>"Try it out"</strong> e depois em <strong>"Execute"</strong>.
+        </div>
+      </div>
+
+      <!-- PASSO 17 -->
+      <div class="aws-passo" id="passo-17">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">17</div>
+          <div class="aws-passo-titulo">Comunicação entre Componentes</div>
+        </div>
+        <p>
+          A arquitetura do projeto segue o padrão de microsserviços containerizados.
+          O fluxo de comunicação funciona da seguinte forma:
+        </p>
+        <ul>
+          <li><strong>Navegador</strong> → Nginx (porta 80) → faz proxy de <code>/api</code> → FastAPI (porta 8000) → PostgreSQL (porta 5432)</li>
+          <li><strong>ETL</strong> → API SGS do Banco Central (HTTPS) → grava no PostgreSQL</li>
+          <li>O <strong>frontend nunca</strong> acessa o banco de dados diretamente</li>
+        </ul>
+        <h4>Diagrama Simplificado da Arquitetura</h4>
+        <div class="diagrama">
+┌───────────┐     ┌──────────────────┐     ┌─────────────────────┐     ┌────────────────┐
+│ Navegador │────▸│ Frontend (Nginx) │────▸│ Backend API         │────▸│ PostgreSQL     │
+│           │     │ Porta :80        │     │ FastAPI - Porta :8000│     │ Porta :5432    │
+└───────────┘     └──────────────────┘     └─────────────────────┘     └────────────────┘
+                                                     ▲
+                                               ┌─────┴──────┐
+                                               │ ETL (Python)│
+                                               └─────┬──────┘
+                                                     │
+                                                     ▼
+                                           ┌──────────────────┐
+                                           │ API SGS do Banco │
+                                           │ Central do Brasil│
+                                           └──────────────────┘</div>
+      </div>
+
+      <!-- PASSO 18 -->
+      <div class="aws-passo" id="passo-18">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">18</div>
+          <div class="aws-passo-titulo">API do Banco Central Consumida</div>
+        </div>
+        <p>
+          O processo ETL consome dados da <strong>API pública do Sistema Gerenciador de Séries Temporais (SGS)</strong>
+          do Banco Central do Brasil. O formato da URL é:
+        </p>
+        <pre><code>https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json&amp;dataInicial=dd/mm/aaaa&amp;dataFinal=dd/mm/aaaa</code></pre>
+        <p>Os <strong>8 indicadores</strong> coletados pelo projeto:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Indicador</th>
+              <th>Código SGS</th>
+              <th>Descrição</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>IPCA</td><td><code>433</code></td><td>Índice de Preços ao Consumidor Amplo (mensal)</td></tr>
+            <tr><td>IPCA acumulado 12 meses</td><td><code>13522</code></td><td>IPCA acumulado nos últimos 12 meses</td></tr>
+            <tr><td>Selic</td><td><code>432</code></td><td>Taxa básica de juros (meta Selic)</td></tr>
+            <tr><td>CDI</td><td><code>4391</code></td><td>Certificado de Depósito Interbancário</td></tr>
+            <tr><td>Câmbio (USD/BRL)</td><td><code>1</code></td><td>Taxa de câmbio dólar comercial</td></tr>
+            <tr><td>IBC-Br</td><td><code>24363</code></td><td>Índice de Atividade Econômica do BC</td></tr>
+            <tr><td>Desemprego</td><td><code>24369</code></td><td>Taxa de desocupação (PNAD Contínua)</td></tr>
+            <tr><td>IGP-M</td><td><code>189</code></td><td>Índice Geral de Preços – Mercado</td></tr>
+          </tbody>
+        </table>
+        <p>Exemplo de teste direto com <code>curl</code>:</p>
+        <pre><code>curl "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&amp;dataInicial=01/01/2024&amp;dataFinal=31/12/2024"</code></pre>
+        <div class="aws-dica">
+          💡 <strong>Dica:</strong> a API do BCB é pública e gratuita. Não requer autenticação.
+          Porém, pode apresentar instabilidade em horários de pico — o ETL do projeto trata
+          esses cenários com retentativas automáticas.
+        </div>
+      </div>
+
+      <!-- PASSO 19 -->
+      <div class="aws-passo" id="passo-19">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">19</div>
+          <div class="aws-passo-titulo">Frontend Não Acessa o Banco</div>
+        </div>
+        <p>
+          Este é um <strong>princípio arquitetural fundamental</strong> do projeto:
+          o frontend <strong>nunca</strong> acessa o banco de dados diretamente.
+        </p>
+        <ul>
+          <li>O frontend conhece apenas caminhos relativos <code>/api/*</code>.</li>
+          <li>O Nginx faz o proxy reverso dessas requisições para <code>backend:8000</code> (rede interna Docker).</li>
+          <li>O backend consulta o PostgreSQL via <strong>SQLAlchemy</strong> (ORM Python).</li>
+          <li>O caminho completo da resposta: <strong>PostgreSQL → Backend → Nginx → Navegador</strong>.</li>
+        </ul>
+        <p>Evidências desta arquitetura:</p>
+        <ul>
+          <li>A <strong>porta 5432 NÃO consta</strong> nas regras de entrada do Security Group.</li>
+          <li>No arquivo <code>nginx.conf</code>, a diretiva de proxy confirma:
+            <pre><code>location /api/ {
+    proxy_pass http://backend:8000;
+}</code></pre>
+          </li>
+        </ul>
+        <div class="alerta alerta-sucesso">
+          <span>✅</span>
+          <div>
+            <strong>Segurança por design:</strong> o banco de dados está completamente isolado
+            da internet. Apenas os containers Docker na mesma rede interna podem acessá-lo.
+          </div>
+        </div>
+      </div>
+
+      <!-- PASSO 20 -->
+      <div class="aws-passo" id="passo-20">
+        <div class="aws-passo-header">
+          <div class="aws-passo-num">20</div>
+          <div class="aws-passo-titulo">Encerrar a Demonstração AWS</div>
+        </div>
+        <p>
+          Ao finalizar a apresentação, você pode encerrar os serviços de diferentes formas:
+        </p>
+        <pre><code># Parar os containers (dados preservados no volume Docker)
+docker compose down
+
+# Parar E remover os dados do volume
+docker compose down -v</code></pre>
+        <ul>
+          <li><code>docker compose down</code> — para todos os containers. Os dados do PostgreSQL ficam preservados no volume Docker.</li>
+          <li><code>docker compose down -v</code> — para os containers <strong>e remove os volumes</strong>, apagando todos os dados.</li>
+        </ul>
+        <div class="aws-dica">
+          💡 <strong>Dica:</strong> a sessão do Learner Lab expira em aproximadamente <strong>4 horas</strong>.
+          Os serviços possuem <code>restart: unless-stopped</code>, ou seja, reiniciam automaticamente
+          se a instância for reiniciada. Para ambientes de produção no futuro, considere migrar
+          o banco de dados para o <strong>Amazon RDS</strong>.
+        </div>
+      </div>
+
+    </section>
+
+    <hr class="divisor">
+
+    <!-- ========== REFERÊNCIA RÁPIDA DE COMANDOS ========== -->
+    <section id="referencia" class="secao">
+      <h2>⌨️ Referência Rápida de Comandos</h2>
+      <div class="card card-destaque">
+
+        <h3>🐳 Docker</h3>
+        <pre><code># Subir todos os serviços
+docker compose up -d
+
+# Parar todos os serviços
+docker compose down
+
+# Parar e remover volumes
+docker compose down -v
+
+# Construir imagens
+docker compose build
+
+# Verificar containers em execução
+docker compose ps
+
+# Executar ETL
+docker compose run --rm etl
+
+# Ver logs do backend em tempo real
+docker compose logs -f backend
+
+# Ver logs de todos os serviços
+docker compose logs -f
+
+# Verificar versões
+docker --version
+docker compose version</code></pre>
+
+        <h3>🔑 SSH</h3>
+        <pre><code># Conectar à instância EC2
+ssh -i vockey.pem ec2-user@&lt;IP_PUBLICO&gt;
+
+# Ajustar permissões da chave (Linux/macOS)
+chmod 400 vockey.pem</code></pre>
+
+        <h3>🌐 Teste de API (curl)</h3>
+        <pre><code># Verificar saúde do backend
+curl http://localhost:8000/health
+
+# Listar indicadores
+curl http://localhost/api/indicadores
+
+# Testar API do BCB diretamente
+curl "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&amp;dataInicial=01/01/2024&amp;dataFinal=31/12/2024"</code></pre>
+
+        <h3>📋 Logs e Monitoramento</h3>
+        <pre><code># Logs do backend
+docker compose logs -f backend
+
+# Logs do banco de dados
+docker compose logs -f db
+
+# Logs de todos os serviços
+docker compose logs -f
+
+# Status dos containers
+docker compose ps</code></pre>
+
+      </div>
+    </section>
+
+    <hr class="divisor">
+
+    <!-- ========== TROUBLESHOOTING ========== -->
+    <section id="troubleshooting" class="secao">
+      <h2>🔧 Solução de Problemas</h2>
+      <p>Tabela com os problemas mais comuns e suas soluções:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Problema</th>
+            <th>Causa Provável</th>
+            <th>Solução</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Frontend exibe <code>"--"</code> nos indicadores</td>
+            <td>O ETL ainda não foi executado</td>
+            <td>Execute <code>docker compose run --rm etl</code> para coletar os dados do BCB</td>
+          </tr>
+          <tr>
+            <td><code>/health</code> retorna erro ou não responde</td>
+            <td>O backend ainda está iniciando ou o banco não está pronto</td>
+            <td>Aguarde alguns segundos e tente novamente. Verifique com <code>docker compose ps</code></td>
+          </tr>
+          <tr>
+            <td>ETL retorna status <code>"parcial"</code></td>
+            <td>Instabilidade temporária na API do BCB</td>
+            <td>Execute o ETL novamente. A API do BCB pode estar instável em horários de pico</td>
+          </tr>
+          <tr>
+            <td>Porta 80 ocupada ou conflito</td>
+            <td>Outro processo usando a porta 80</td>
+            <td>Altere o mapeamento de porta no <code>docker-compose.yml</code> (ex: <code>8080:80</code>)</td>
+          </tr>
+          <tr>
+            <td>Erro de conexão com o banco de dados</td>
+            <td>Variável <code>DATABASE_URL</code> incorreta no <code>.env</code></td>
+            <td>Verifique se o <code>.env</code> foi copiado corretamente do <code>.env.example</code> e se as credenciais estão corretas</td>
+          </tr>
+          <tr>
+            <td>Instância EC2 não aparece no console</td>
+            <td>Região incorreta selecionada</td>
+            <td>Verifique se a região está configurada como <code>us-east-1</code> (Norte da Virgínia)</td>
+          </tr>
+          <tr>
+            <td>Não consegue conectar via SSH</td>
+            <td>Regra de Security Group ou IP alterado</td>
+            <td>Verifique se a regra SSH permite seu IP atual (Meu IP). Atualize se necessário</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="divisor">
+
+    <!-- ========== NOTA IMPORTANTE ========== -->
+    <section class="secao">
+      <div class="alerta alerta-aviso">
+        <span>⚠️</span>
+        <div>
+          <strong>Nota Importante:</strong> a implantação na AWS está documentada e preparada.
+          A execução final depende da disponibilidade do ambiente do AWS Academy Learner Lab.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== RODAPÉ ========== -->
+  <footer class="rodape">
+    <p>
+      <strong>Macro-Finanças BCB</strong> — Painel de Indicadores Macroeconômicos do Banco Central do Brasil
+    </p>
+    <p>
+      Projeto acadêmico · Computação em Nuvem ·
+      Fonte dos dados: <a href="https://api.bcb.gov.br" target="_blank" rel="noopener">API SGS — Banco Central do Brasil</a>
+    </p>
+  </footer>
+
+</body>
+</html>

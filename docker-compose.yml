@@ -1,0 +1,80 @@
+# Orquestração dos serviços do projeto.
+# Serviços: db (PostgreSQL) · backend (API+ETL) · etl (carga sob demanda) · frontend (Nginx)
+name: macro-financas-bcb
+
+services:
+  # ----------------------------------------------------------- Banco de dados
+  db:
+    image: postgres:16-alpine
+    container_name: macro-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-macro}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-macro}
+      POSTGRES_DB: ${POSTGRES_DB:-macro}
+      TZ: ${TZ:-America/Sao_Paulo}
+    volumes:
+      - dados_postgres:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432" # opcional: inspeção local do banco (a SG da AWS não abre esta porta)
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-macro} -d ${POSTGRES_DB:-macro}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  # ------------------------------------------------------------- API (backend)
+  backend:
+    build: ./backend
+    image: macro-financas-backend
+    container_name: macro-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://macro:macro@db:5432/macro}
+      BCB_API_BASE: ${BCB_API_BASE:-https://api.bcb.gov.br/dados/serie}
+      ETL_START_DATE: ${ETL_START_DATE:-01/01/2000}
+      TZ: ${TZ:-America/Sao_Paulo}
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  # ------------------------------- ETL: carga inicial de dados (sob demanda)
+  # Não sobe no `up` padrão. Rode: docker compose run --rm etl
+  etl:
+    build: ./backend
+    image: macro-financas-backend
+    container_name: macro-etl
+    profiles: ["etl"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://macro:macro@db:5432/macro}
+      BCB_API_BASE: ${BCB_API_BASE:-https://api.bcb.gov.br/dados/serie}
+      ETL_START_DATE: ${ETL_START_DATE:-01/01/2000}
+      TZ: ${TZ:-America/Sao_Paulo}
+    command: ["python", "-m", "app.cli", "seed"]
+
+  # -------------------------------------------------- Interface web (frontend)
+  frontend:
+    build: ./frontend
+    image: macro-financas-frontend
+    container_name: macro-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  dados_postgres:
+    name: macro_dados_postgres

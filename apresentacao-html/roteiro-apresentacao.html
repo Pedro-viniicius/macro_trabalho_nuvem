@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Roteiro de apresentação oral do projeto Macro-Finanças BCB — Painel de Indicadores Macroeconômicos do Banco Central do Brasil">
+  <title>Roteiro de Apresentação — Macro-Finanças BCB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== TOP BAR ========== -->
+  <header class="top-bar">
+    <div class="logo">
+      <svg class="icone-grafico" viewBox="0 0 24 24">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+      </svg>
+      Macro-Finanças BCB — Roteiro de Apresentação
+    </div>
+    <span class="badge">Guia do Apresentador</span>
+    <nav>
+      <a href="#visao-geral">Visão Geral</a>
+      <a href="#roteiro-slides">Roteiro</a>
+      <a href="#demo">Demonstração</a>
+      <a href="#perguntas">Perguntas</a>
+      <a href="#checklist">Checklist</a>
+    </nav>
+  </header>
+
+  <div class="container">
+
+    <!-- ============================================================
+         SEÇÃO 1 — VISÃO GERAL
+         ============================================================ -->
+    <section id="visao-geral" class="secao">
+      <div class="secao-header">
+        <span class="secao-icone">🎯</span>
+        <h2>1. Visão Geral da Apresentação</h2>
+      </div>
+
+      <div class="card card-destaque" style="margin-bottom:1.2rem;">
+        <h3>Sobre o Projeto</h3>
+        <p><strong>Projeto:</strong> Macro-Finanças BCB — Painel de Indicadores Macroeconômicos do Banco Central do Brasil</p>
+        <p><strong>Disciplina:</strong> Fundamentos de Computação em Nuvem — AWS Academy Cloud Architecting</p>
+        <p><strong>Tecnologias:</strong> React 18, Vite, Recharts, Nginx (frontend) · Python 3.12, FastAPI, Uvicorn, Pydantic (backend) · httpx com retry/backoff (ETL) · SQLAlchemy 2.0, PostgreSQL 16 (banco) · Docker + Docker Compose · API SGS do Banco Central</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>⏱️ Duração Estimada</h3>
+          <table>
+            <thead>
+              <tr><th>Versão</th><th>Duração</th><th>Uso</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="tag tag-verde">Curta</span></td><td>8 – 10 minutos</td><td>Se o professor pedir apresentação rápida ou houver muitos grupos</td></tr>
+              <tr><td><span class="tag tag-azul">Completa</span></td><td>15 – 20 minutos</td><td>Apresentação padrão com demonstração ao vivo</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>🎤 Como se Introduzir</h3>
+          <div class="fala">
+            "Bom dia / Boa tarde, professor e colegas. Meu nome é [SEU NOME] e hoje eu vou apresentar o projeto Macro-Finanças BCB. É um painel interativo que coleta dados macroeconômicos diretamente da API do Banco Central e exibe tudo num dashboard moderno. O sistema roda inteiro em containers Docker e foi implantado numa instância EC2 da AWS, seguindo a arquitetura que a gente aprendeu na disciplina de Cloud Architecting."
+          </div>
+          <div class="alerta alerta-info">
+            <span>💡</span>
+            <span>Fale com naturalidade. Não leia da tela. Olhe para a plateia e explique como se estivesse mostrando o projeto para um colega.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.2rem;">
+        <h3>📋 Estrutura da Apresentação (18 Slides)</h3>
+        <div class="grid-3">
+          <div>
+            <h4>Introdução (Slides 1–5)</h4>
+            <ul>
+              <li>Capa</li>
+              <li>Problema</li>
+              <li>Objetivo da Solução</li>
+              <li>Fontes de Dados</li>
+              <li>Indicadores Exibidos</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Arquitetura (Slides 6–10)</h4>
+            <ul>
+              <li>Arquitetura Geral</li>
+              <li>Pipeline ETL</li>
+              <li>Banco de Dados</li>
+              <li>API REST</li>
+              <li>Swagger / OpenAPI</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Entrega (Slides 11–18)</h4>
+            <ul>
+              <li>Interface Web</li>
+              <li>Docker e Docker Compose</li>
+              <li>AWS</li>
+              <li>Demonstração Prática</li>
+              <li>Requisitos do TP2</li>
+              <li>Rubrica de Avaliação</li>
+              <li>Limitações e Pontos de Atenção</li>
+              <li>Conclusão</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divisor">
+
+    <!-- ============================================================
+         SEÇÃO 2 — ROTEIRO SLIDE A SLIDE
+         ============================================================ -->
+    <section id="roteiro-slides" class="secao">
+      <div class="secao-header">
+        <span class="secao-icone">📖</span>
+        <h2>2. Roteiro Slide a Slide</h2>
+      </div>
+
+      <div class="alerta alerta-aviso">
+        <span>⚠️</span>
+        <span>As falas sugeridas são um guia, não um script para decorar. Adapte para o seu jeito de falar. O importante é cobrir as ideias principais de cada slide.</span>
+      </div>
+
+      <!-- SLIDE 1 — CAPA -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">1</div>
+          <div class="roteiro-slide-titulo">Capa</div>
+        </div>
+        <p class="ideia-principal">Apresentar o nome do projeto, a disciplina, seu nome e a data.</p>
+        <div class="fala">
+          "Bom dia a todos. Eu sou [SEU NOME] e esse é o meu projeto da disciplina de Fundamentos de Computação em Nuvem — o Macro-Finanças BCB. A ideia central é construir um painel completo de indicadores macroeconômicos usando dados oficiais do Banco Central, com tudo rodando em containers Docker na AWS. Vou mostrar pra vocês como ficou e como funciona por dentro."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Slide de capa com o título do projeto, as tags de tecnologia (React, FastAPI, Docker, AWS, PostgreSQL) e o nome da disciplina.
+        </div>
+        <p><strong>Transição:</strong> "Mas antes de mostrar a solução, deixa eu explicar qual problema a gente tá resolvendo."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Ficar tempo demais na capa. Apresente-se em 20–30 segundos e siga em frente.
+        </div>
+      </div>
+
+      <!-- SLIDE 2 — PROBLEMA -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">2</div>
+          <div class="roteiro-slide-titulo">Problema</div>
+        </div>
+        <p class="ideia-principal">Dados macroeconômicos do BCB existem, mas estão fragmentados e são difíceis de consultar para quem não é especialista.</p>
+        <div class="fala">
+          "Quando a gente quer saber a inflação acumulada, a taxa Selic ou o câmbio atual, precisa ir em vários sites diferentes, abrir planilhas do Banco Central, ou usar ferramentas que não são nada intuitivas. O Sistema Gerenciador de Séries Temporais do BCB, o SGS, tem uma API pública excelente — mas ela retorna dados brutos, sem gráfico, sem contexto, sem nenhuma interpretação. A maioria das pessoas simplesmente não consegue usar isso no dia a dia. Então o problema é: como pegar esses dados públicos e transformar numa coisa que qualquer pessoa consiga entender?"
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Slide com os pontos de dor — dados fragmentados, formato bruto, falta de visualização, dificuldade de acesso para leigos.
+        </div>
+        <p><strong>Transição:</strong> "E é exatamente isso que o nosso projeto resolve. Vamos ver o objetivo."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não dramatizar demais o problema. Seja objetivo: o dado existe, mas é difícil de usar. Ponto.
+        </div>
+      </div>
+
+      <!-- SLIDE 3 — OBJETIVO DA SOLUÇÃO -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">3</div>
+          <div class="roteiro-slide-titulo">Objetivo da Solução</div>
+        </div>
+        <p class="ideia-principal">Construir um painel web que coleta, armazena e visualiza indicadores macroeconômicos de forma automatizada.</p>
+        <div class="fala">
+          "O objetivo é criar um dashboard que funcione como uma camada amigável em cima dos dados do Banco Central. O sistema coleta os dados automaticamente via API, armazena tudo num banco PostgreSQL, expõe uma API REST própria e exibe num frontend moderno com gráficos interativos. Tudo containerizado com Docker e rodando na AWS. A ideia é que qualquer pessoa — desde um estudante de economia até um investidor — consiga acompanhar os principais indicadores do Brasil em tempo real, sem precisar abrir planilha nenhuma."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Lista de objetivos: coleta automatizada, armazenamento relacional, API REST, frontend responsivo, deploy em nuvem.
+        </div>
+        <p><strong>Transição:</strong> "Agora, de onde vêm esses dados? Vamos falar da fonte."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não se perder em detalhes técnicos aqui. Esse slide é sobre o "o quê", não o "como". A arquitetura vem depois.
+        </div>
+      </div>
+
+      <!-- SLIDE 4 — FONTES DE DADOS -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">4</div>
+          <div class="roteiro-slide-titulo">Fontes de Dados</div>
+        </div>
+        <p class="ideia-principal">Todos os dados vêm de uma única fonte oficial: a API SGS do Banco Central do Brasil.</p>
+        <div class="fala">
+          "A fonte de dados do projeto é a API do SGS — Sistema Gerenciador de Séries Temporais do Banco Central. É uma API pública, gratuita, sem necessidade de autenticação. Cada indicador tem um código numérico. Por exemplo, a Selic é o código 432, o IPCA é o 433, o câmbio dólar é o código 1. O nosso ETL faz requisições HTTP pra essa API, coleta os dados históricos e armazena no banco. A grande vantagem é que são dados oficiais — não tem intermediário, não tem web scraping, é dado direto da fonte."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Slide com o logo do BCB, URL da API SGS, e a lista de códigos dos indicadores coletados.
+        </div>
+        <p><strong>Transição:</strong> "E quais indicadores específicos a gente coleta? Vou mostrar todos."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não confundir SGS com outras APIs do BCB (como a PTAX). O SGS é o Sistema Gerenciador de Séries Temporais.
+        </div>
+      </div>
+
+      <!-- SLIDE 5 — INDICADORES EXIBIDOS -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">5</div>
+          <div class="roteiro-slide-titulo">Indicadores Exibidos</div>
+        </div>
+        <p class="ideia-principal">O sistema coleta e exibe 8 indicadores-chave que cobrem inflação, juros, câmbio e atividade econômica.</p>
+        <div class="fala">
+          "São oito indicadores ao todo, e eu escolhi eles pra cobrir os quatro pilares da macroeconomia brasileira. Na parte de inflação, temos o IPCA mensal — código 433 — e o IPCA acumulado em 12 meses, código 13522. Na parte de juros, a taxa Selic, código 432, e o CDI, código 4391. Pro câmbio, a cotação do dólar, código 1. E pra atividade econômica, o IBC-Br — que é uma proxy do PIB mensal, código 24363 —, a taxa de desemprego, código 24369, e o IGP-M, código 189, que é muito usado em contratos de aluguel. Juntos, esses oito indicadores dão uma fotografia bem completa da economia."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Tabela com os 8 indicadores: nome, código SGS, categoria (inflação, juros, câmbio, atividade).
+        </div>
+        <p><strong>Transição:</strong> "Beleza, agora que a gente sabe o que o sistema faz, vamos entender como ele faz. Vou mostrar a arquitetura."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não precisa decorar todos os códigos. Basta saber explicar por que cada indicador foi escolhido.
+        </div>
+      </div>
+
+      <!-- SLIDE 6 — ARQUITETURA GERAL -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">6</div>
+          <div class="roteiro-slide-titulo">Arquitetura Geral</div>
+        </div>
+        <p class="ideia-principal">Arquitetura em 4 serviços Docker: frontend (Nginx), backend (FastAPI), ETL (Python) e banco de dados (PostgreSQL).</p>
+        <div class="fala">
+          "Bom, aqui a gente pode ver o diagrama da arquitetura. O sistema é composto por quatro serviços Docker. O frontend é uma aplicação React servida pelo Nginx na porta 80. O backend é uma API FastAPI rodando na porta 8000 com Uvicorn. O banco de dados é um PostgreSQL 16 na porta 5432. E o ETL é um processo Python que roda sob demanda — ele usa a mesma imagem do backend mas com um perfil diferente no Docker Compose. Reparem que o frontend nunca conversa direto com o banco de dados — tudo passa pela API REST. O Nginx faz o papel de proxy reverso, então o navegador só conhece caminhos relativos como <code>/api/indicadores</code>. Isso é importante porque desacopla completamente o front do back."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Diagrama de arquitetura mostrando os 4 serviços, suas portas, e as setas de comunicação (Navegador → Nginx → Backend → PostgreSQL; ETL → API SGS BCB → PostgreSQL).
+        </div>
+        <p><strong>Transição:</strong> "Vamos mergulhar em cada peça. Começando pelo pipeline ETL, que é quem alimenta o sistema."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não pular o diagrama rápido demais. Dê 30 segundos pro professor absorver a arquitetura antes de seguir.
+        </div>
+      </div>
+
+      <!-- SLIDE 7 — PIPELINE ETL -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">7</div>
+          <div class="roteiro-slide-titulo">Pipeline ETL</div>
+        </div>
+        <p class="ideia-principal">O ETL extrai dados da API SGS, transforma formatos e carrega no banco com upsert idempotente.</p>
+        <div class="fala">
+          "O ETL é o coração da ingestão de dados. Ele faz três coisas: extrai, transforma e carrega. Na extração, ele usa a biblioteca httpx pra fazer requisições HTTP pra API do BCB. Cada indicador é coletado em janelas de 9 anos pra não sobrecarregar a API. Se a requisição falhar, tem um mecanismo de retry com backoff exponencial — são 3 tentativas antes de desistir. Na transformação, ele converte datas do formato brasileiro dd/mm/aaaa pro formato ISO, e converte os valores de texto pra Decimal, que é mais preciso que float. E na carga, ele faz um upsert idempotente — se o dado já existe pro mesmo indicador e data, ele atualiza em vez de duplicar. Isso é garantido por uma constraint UNIQUE na tabela. No total, o ETL carrega cerca de 18 mil registros, processados em lotes de 1000."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Fluxograma do ETL: API SGS → httpx (retry/backoff) → Transformação (datas, tipos) → Upsert (PostgreSQL). Destacar os números: 9 anos, 3 tentativas, ~18.000 registros, batch de 1000.
+        </div>
+        <p><strong>Transição:</strong> "E pra onde vão esses dados? Pro banco de dados. Vamos ver a modelagem."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não dizer "insert or update" genérico. Explique que a constraint UNIQUE em (indicator_id, date) é o que garante a idempotência.
+        </div>
+      </div>
+
+      <!-- SLIDE 8 — BANCO DE DADOS -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">8</div>
+          <div class="roteiro-slide-titulo">Banco de Dados</div>
+        </div>
+        <p class="ideia-principal">PostgreSQL 16 com 3 tabelas: indicators, indicator_values e etl_runs.</p>
+        <div class="fala">
+          "O banco de dados é um PostgreSQL 16 rodando num container Alpine — que é bem leve. São três tabelas. A tabela <code>indicators</code> armazena o cadastro dos indicadores: nome, código SGS, categoria. A tabela <code>indicator_values</code> armazena os valores históricos — cada registro tem um indicator_id, uma data e um valor. E tem uma constraint UNIQUE na combinação de indicator_id e date, que é o que garante que o ETL nunca duplique dados. E a terceira tabela é a <code>etl_runs</code>, que registra cada execução do ETL: quando rodou, quantos registros inseriu, se deu erro. É um log de auditoria. O mapeamento objeto-relacional é feito com SQLAlchemy 2.0, usando o padrão moderno de models declarativos."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Diagrama ER com as 3 tabelas, suas colunas e o relacionamento indicators → indicator_values (1:N).
+        </div>
+        <p><strong>Transição:</strong> "Com os dados no banco, a gente precisa de uma forma de acessar eles. É aí que entra a API REST."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não esquecer de mencionar o SQLAlchemy. O professor pode perguntar como o backend se conecta ao banco.
+        </div>
+      </div>
+
+      <!-- SLIDE 9 — API REST -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">9</div>
+          <div class="roteiro-slide-titulo">API REST</div>
+        </div>
+        <p class="ideia-principal">API FastAPI com 7+ endpoints para consulta de indicadores, séries históricas e execução do ETL.</p>
+        <div class="fala">
+          "A API foi construída com FastAPI, que é um framework Python moderno, assíncrono e com validação automática via Pydantic. Os principais endpoints são: o <code>GET /health</code> pra verificar se o serviço tá no ar, o <code>GET /api/indicadores</code> que lista todos os indicadores cadastrados, o <code>GET /api/indicadores/{'{'}codigo{'}'}</code> que retorna os detalhes de um indicador específico, e o <code>GET /api/indicadores/{'{'}codigo{'}'}/series</code> que retorna a série histórica com filtros de data. Tem também o endpoint de resumo e o <code>POST /api/etl/executar</code> que permite disparar o ETL via API. Tudo isso roda no Uvicorn, que é um servidor ASGI de alta performance. E a validação de entrada e saída é toda feita pelo Pydantic — então se alguém mandar um parâmetro errado, a API já retorna o erro certinho."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Tabela com todos os endpoints: método HTTP, rota, descrição, exemplo de resposta.
+        </div>
+        <p><strong>Transição:</strong> "E a melhor parte é que essa API já vem com documentação interativa gerada automaticamente. Vou mostrar."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não listar os endpoints como se fosse lendo uma lista. Explique o que cada um faz e por que existe.
+        </div>
+      </div>
+
+      <!-- SLIDE 10 — SWAGGER / OPENAPI -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">10</div>
+          <div class="roteiro-slide-titulo">Swagger / OpenAPI</div>
+        </div>
+        <p class="ideia-principal">FastAPI gera documentação interativa automaticamente em /docs (Swagger UI) e /redoc.</p>
+        <div class="fala">
+          "Uma das grandes vantagens do FastAPI é que ele gera documentação interativa automaticamente. No caminho <code>/docs</code>, a gente tem o Swagger UI, onde dá pra testar todos os endpoints direto no navegador — clicar em 'Try it out', mandar a requisição e ver a resposta em tempo real. E no <code>/redoc</code> tem uma documentação mais formal, estilo referência técnica. Tudo isso é gerado a partir do schema OpenAPI em <code>/openapi.json</code>. Não precisei escrever uma linha de documentação manual — é tudo derivado dos type hints do Python e dos modelos Pydantic."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Screenshot ou demonstração ao vivo do Swagger UI em /docs, com os endpoints expandidos.
+        </div>
+        <p><strong>Transição:</strong> "Agora vamos ver como o usuário final interage com tudo isso: a interface web."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Se for demonstrar ao vivo, teste antes. Nada pior do que o Swagger não carregar durante a apresentação.
+        </div>
+      </div>
+
+      <!-- SLIDE 11 — INTERFACE WEB -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">11</div>
+          <div class="roteiro-slide-titulo">Interface Web</div>
+        </div>
+        <p class="ideia-principal">Dashboard React com 8 cards de indicadores, gráficos históricos interativos e seções analíticas.</p>
+        <div class="fala">
+          "O frontend é uma aplicação React 18, construída com Vite — que é muito mais rápido que o Create React App. A interface tem várias seções. Começa com uma hero section institucional, depois vem 8 cards de indicadores — cada card mostra o valor mais recente e a variação com seta pra cima ou pra baixo. Abaixo tem o gráfico histórico feito com Recharts, que é um chart de área com filtros de período: 1 ano, 5 anos, 10 anos ou máximo. Tem também seções analíticas como o Resumo Executivo, a Leitura Executiva, 'O que Significa', 'Impacto por Perfil', Metodologia, Confiabilidade e Casos de Uso. A barra de navegação tem uma faixa institucional que diz 'Dados públicos oficiais · Banco Central do Brasil'. E todo o frontend é servido pelo Nginx, que também funciona como proxy reverso pro backend."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Screenshot do dashboard com os 8 cards de indicadores, o gráfico de área e a navbar institucional.
+        </div>
+        <p><strong>Transição:</strong> "Mas como tudo isso roda junto? Docker. Vamos ver."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não dizer só "fiz um frontend bonito". Destaque as funcionalidades: filtros, variação, gráficos interativos, seções analíticas.
+        </div>
+      </div>
+
+      <!-- SLIDE 12 — DOCKER E DOCKER COMPOSE -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">12</div>
+          <div class="roteiro-slide-titulo">Docker e Docker Compose</div>
+        </div>
+        <p class="ideia-principal">4 serviços orquestrados pelo Docker Compose: db, backend, etl e frontend.</p>
+        <div class="fala">
+          "Toda a aplicação é containerizada com Docker. O Docker Compose define quatro serviços. O <code>db</code> é um PostgreSQL 16 Alpine na porta 5432. O <code>backend</code> é a FastAPI rodando na porta 8000 com Uvicorn. O <code>etl</code> usa a mesma imagem do backend, mas com um profile separado — ele não fica rodando o tempo todo, só quando a gente executa manualmente com <code>docker compose run --rm etl</code>. E o <code>frontend</code> é o Nginx na porta 80, que serve os arquivos estáticos do React e faz proxy reverso pro backend — ou seja, quando o navegador acessa <code>/api/indicadores</code>, o Nginx encaminha pra <code>backend:8000</code>. Pra subir tudo, basta rodar <code>docker compose build</code> e depois <code>docker compose up -d</code>. Simples assim."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Trecho do docker-compose.yml com os 4 serviços destacados, ou diagrama dos containers com suas portas.
+        </div>
+        <p><strong>Transição:</strong> "E onde esses containers rodam em produção? Na AWS."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não confundir a imagem Docker com o serviço. O ETL usa a mesma <em>imagem</em> do backend, mas é um <em>serviço</em> diferente com um comando diferente.
+        </div>
+      </div>
+
+      <!-- SLIDE 13 — AWS -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">13</div>
+          <div class="roteiro-slide-titulo">AWS</div>
+        </div>
+        <p class="ideia-principal">Instância EC2 com Amazon Linux 2023, t3.small, na região us-east-1, com Security Group configurado.</p>
+        <div class="fala">
+          "O deploy é feito numa instância EC2 da AWS. Usamos o Amazon Linux 2023, tipo t3.small, na região us-east-1 — que é a padrão do lab. A conexão SSH usa o keypair vockey, e a role associada é a LabRole, que já vem pré-configurada no ambiente do AWS Academy. O Security Group libera três portas: a 22 pro SSH, a 80 pro frontend via Nginx e a 8000 pro backend FastAPI. Na prática, o fluxo é: a gente acessa a instância por SSH, clona o repositório, instala o Docker, sobe os containers e tá no ar. O mesmo Docker Compose que roda local roda na AWS sem nenhuma modificação."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Configuração da EC2: AMI, tipo de instância, região, keypair, regras do Security Group.
+        </div>
+        <p><strong>Transição:</strong> "Chega de slides. Vamos ver funcionando de verdade."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não dizer "t3.small é a maior instância possível". Explique que é suficiente pro projeto e econômica no lab.
+        </div>
+      </div>
+
+      <!-- SLIDE 14 — DEMONSTRAÇÃO PRÁTICA -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">14</div>
+          <div class="roteiro-slide-titulo">Demonstração Prática</div>
+        </div>
+        <p class="ideia-principal">Demonstração ao vivo do sistema funcionando: Docker, frontend, API, Swagger e ETL.</p>
+        <div class="fala">
+          "Agora eu vou mostrar o sistema funcionando ao vivo. Vou abrir o terminal, mostrar os containers rodando, acessar o frontend no navegador, testar a API de saúde, abrir o Swagger e mostrar os dados nos gráficos. Se der tempo, vou disparar o ETL também pra vocês verem a coleta acontecendo. Esse é o momento mais importante da apresentação, então prestem atenção nas interações."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Terminal + Navegador lado a lado. Seguir o roteiro de demonstração detalhado na Seção 3 deste documento.
+        </div>
+        <p><strong>Transição:</strong> "Agora vamos ver como o projeto atende aos requisitos da disciplina."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não improvisar a demo. Siga o roteiro passo a passo. Se algo falhar, tenha screenshots de backup.
+        </div>
+      </div>
+
+      <!-- SLIDE 15 — REQUISITOS DO TP2 -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">15</div>
+          <div class="roteiro-slide-titulo">Requisitos do TP2</div>
+        </div>
+        <p class="ideia-principal">Mapear cada requisito do trabalho prático e mostrar como o projeto atende.</p>
+        <div class="fala">
+          "Aqui eu fiz um mapeamento direto entre os requisitos do TP2 e como o projeto atende cada um. Aplicação web? Temos o React com o dashboard. Deploy em nuvem? EC2 na AWS. Banco de dados? PostgreSQL 16. Containerização? Docker Compose com 4 serviços. API REST? FastAPI com documentação Swagger. Coleta de dados externos? ETL via API do BCB. Tá tudo coberto e cada item tem uma evidência concreta."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Tabela de checklist: requisito ↔ implementação ↔ evidência.
+        </div>
+        <p><strong>Transição:</strong> "E olhando pra rubrica de avaliação, como ficamos?"</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não pular esse slide. É onde o professor confirma que você atendeu ao enunciado. Seja específico.
+        </div>
+      </div>
+
+      <!-- SLIDE 16 — RUBRICA DE AVALIAÇÃO -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">16</div>
+          <div class="roteiro-slide-titulo">Rubrica de Avaliação</div>
+        </div>
+        <p class="ideia-principal">Autoavaliação em relação à rubrica, mostrando em que faixa o projeto se encaixa em cada critério.</p>
+        <div class="fala">
+          "Nesse slide eu coloquei uma autoavaliação em relação à rubrica. Em cada critério — funcionalidade, arquitetura, deploy, código, documentação — eu mostro o que foi feito e em que nível fica. A ideia não é me dar nota, mas mostrar pro professor que eu conheço os critérios e sei justificar onde o projeto se encaixa. Por exemplo, em arquitetura, temos separação clara em 4 serviços, comunicação via API REST, proxy reverso, e containerização completa — isso é mais do que o mínimo pedido."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Tabela com critérios da rubrica e a evidência correspondente no projeto.
+        </div>
+        <p><strong>Transição:</strong> "Claro que nenhum projeto é perfeito. Vou ser honesto sobre as limitações."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não ser arrogante. Diga "acredito que atende ao nível X", não "mereço nota máxima".
+        </div>
+      </div>
+
+      <!-- SLIDE 17 — LIMITAÇÕES E PONTOS DE ATENÇÃO -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">17</div>
+          <div class="roteiro-slide-titulo">Limitações e Pontos de Atenção</div>
+        </div>
+        <p class="ideia-principal">Reconhecer limitações mostra maturidade técnica e conhecimento das trade-offs.</p>
+        <div class="fala">
+          "Todo projeto tem limitações e eu quero ser transparente sobre elas. Primeiro, não tem autenticação — qualquer pessoa pode acessar a API e até disparar o ETL. Em produção, isso precisaria de um sistema de auth. Segundo, o ETL é manual — alguém precisa rodar o comando. O ideal seria ter um scheduler como cron ou Celery. Terceiro, não tem HTTPS — em produção seria essencial. Quarto, o banco roda num container sem volume persistente configurado no lab — se o container morrer, os dados se perdem. E quinto, depende da API do BCB estar disponível. Se ela cair, o ETL falha depois de 3 tentativas. Mas é importante dizer que essas são limitações conscientes — eu sei que existem e sei como resolver cada uma."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Lista de limitações com ícones e, para cada uma, a solução futura possível.
+        </div>
+        <p><strong>Transição:</strong> "Pra finalizar, vamos ao resumo."</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não esconder limitações. O professor vai perguntar e é muito melhor você trazer primeiro do que ser pego de surpresa.
+        </div>
+      </div>
+
+      <!-- SLIDE 18 — CONCLUSÃO -->
+      <div class="roteiro-slide">
+        <div class="roteiro-slide-header">
+          <div class="roteiro-slide-num">18</div>
+          <div class="roteiro-slide-titulo">Conclusão</div>
+        </div>
+        <p class="ideia-principal">Recapitular as entregas, reforçar o aprendizado e abrir para perguntas.</p>
+        <div class="fala">
+          "Pra concluir, o Macro-Finanças BCB é um painel completo que transforma dados brutos do Banco Central em informação acessível. A gente construiu um pipeline ETL robusto, uma API REST documentada, um frontend interativo com gráficos, tudo containerizado com Docker e rodando na AWS. O projeto me deu experiência prática com arquitetura de microsserviços, containerização, deploy em nuvem e integração com APIs externas — que são habilidades essenciais pra qualquer desenvolvedor hoje. Agradeço a atenção e estou à disposição pra perguntas."
+        </div>
+        <div class="mostrar">
+          <strong>🖥️ O que mostrar na tela:</strong> Slide de encerramento com os destaques do projeto, tecnologias usadas e "Obrigado — Perguntas?"
+        </div>
+        <p><strong>Transição:</strong> "Alguém tem alguma pergunta?"</p>
+        <div class="cuidado">
+          <strong>⚠️ Erro comum a evitar:</strong> Não terminar com "é isso". Termine agradecendo e convidando perguntas. Mantenha a postura confiante.
+        </div>
+      </div>
+
+    </section>
+
+    <hr class="divisor">
+
+    <!-- ============================================================
+         SEÇÃO 3 — ROTEIRO DE DEMONSTRAÇÃO PRÁTICA
+         ============================================================ -->
+    <section id="demo" class="secao">
+      <div class="secao-header">
+        <span class="secao-icone">🖥️</span>
+        <h2>3. Roteiro de Demonstração Prática</h2>
+      </div>
+
+      <div class="alerta alerta-sucesso">
+        <span>✅</span>
+        <span>Teste TODOS os passos antes da apresentação. Não improvise a demo. Se algo falhar, tenha screenshots de backup salvos.</span>
+      </div>
+
+      <!-- Passo 1 -->
+      <div class="passo">
+        <div class="passo-num">1</div>
+        <div class="passo-conteudo">
+          <h4>Abrir a pasta do projeto</h4>
+          <p>Abra o terminal e navegue até a raiz do projeto. Mostre brevemente a estrutura de pastas.</p>
+          <pre><code>cd ~/macro-financas-bcb-aws
+ls -la</code></pre>
+          <div class="fala">"Aqui é a raiz do projeto. Reparem que temos o docker-compose.yml, a pasta do backend, do frontend e a configuração do ETL."</div>
+        </div>
+      </div>
+
+      <!-- Passo 2 -->
+      <div class="passo">
+        <div class="passo-num">2</div>
+        <div class="passo-conteudo">
+          <h4>Mostrar o docker-compose.yml</h4>
+          <p>Abra o arquivo e destaque os 4 serviços: db, backend, etl, frontend.</p>
+          <pre><code>cat docker-compose.yml</code></pre>
+          <div class="fala">"Esse é o docker-compose.yml. Reparem nos 4 serviços: o db com PostgreSQL na 5432, o backend com FastAPI na 8000, o ETL com profile separado, e o frontend com Nginx na 80. O Nginx tem a configuração de proxy reverso — tudo que chega em /api é encaminhado pro backend."</div>
+        </div>
+      </div>
+
+      <!-- Passo 3 -->
+      <div class="passo">
+        <div class="passo-num">3</div>
+        <div class="passo-conteudo">
+          <h4>Iniciar o Docker Compose</h4>
+          <p>Suba todos os containers. Mostre que estão rodando.</p>
+          <pre><code>docker compose build
+docker compose up -d
+docker compose ps</code></pre>
+          <div class="fala">"Vou buildar as imagens e subir os containers. Pronto — reparem que os três serviços principais estão 'Up' e healthy. O ETL não aparece porque ele roda só sob demanda."</div>
+        </div>
+      </div>
+
+      <!-- Passo 4 -->
+      <div class="passo">
+        <div class="passo-num">4</div>
+        <div class="passo-conteudo">
+          <h4>Abrir o frontend no navegador</h4>
+          <p>Acesse <code>http://localhost/</code> ou <code>http://IP_DA_EC2/</code>. Mostre a hero section e os 8 cards.</p>
+          <div class="fala">"Esse é o dashboard. Na parte de cima vocês veem a barra institucional, depois os 8 cards de indicadores com o valor mais recente e a variação. As setas verdes mostram alta e as vermelhas mostram queda. E logo abaixo tem o gráfico histórico com filtros de período."</div>
+        </div>
+      </div>
+
+      <!-- Passo 5 -->
+      <div class="passo">
+        <div class="passo-num">5</div>
+        <div class="passo-conteudo">
+          <h4>Abrir a rota /health</h4>
+          <p>Demonstre que a API está funcional com o healthcheck.</p>
+          <pre><code>curl http://localhost:8000/health</code></pre>
+          <div class="fala">"Vou testar o healthcheck da API. Reparem que retorna um JSON com status 'ok' — isso confirma que o backend está rodando e conectado ao banco."</div>
+        </div>
+      </div>
+
+      <!-- Passo 6 -->
+      <div class="passo">
+        <div class="passo-num">6</div>
+        <div class="passo-conteudo">
+          <h4>Abrir o Swagger (/docs)</h4>
+          <p>No navegador, acesse <code>http://localhost:8000/docs</code> ou <code>http://localhost/api/docs</code>.</p>
+          <div class="fala">"Essa é a documentação interativa gerada automaticamente pelo FastAPI. Cada endpoint aparece aqui com descrição, parâmetros e exemplos. Dá pra testar tudo direto no navegador."</div>
+        </div>
+      </div>
+
+      <!-- Passo 7 -->
+      <div class="passo">
+        <div class="passo-num">7</div>
+        <div class="passo-conteudo">
+          <h4>Mostrar o endpoint /api/indicadores</h4>
+          <p>Faça uma requisição e mostre a lista de indicadores retornados.</p>
+          <pre><code>curl http://localhost/api/indicadores | python3 -m json.tool</code></pre>
+          <div class="fala">"Vou consultar a lista de indicadores. Reparem que retorna os 8 indicadores cadastrados, cada um com seu código SGS, nome e categoria. Isso é o que o frontend usa pra montar os cards."</div>
+        </div>
+      </div>
+
+      <!-- Passo 8 -->
+      <div class="passo">
+        <div class="passo-num">8</div>
+        <div class="passo-conteudo">
+          <h4>Mostrar os gráficos no dashboard</h4>
+          <p>No frontend, selecione diferentes indicadores e períodos nos filtros.</p>
+          <div class="fala">"Agora vou interagir com os filtros. Vou selecionar o IPCA e mudar o período pra 5 anos. Reparem como o gráfico atualiza em tempo real. Vou trocar pra Selic — vejam a tendência de alta. Agora câmbio, período máximo. Cada interação faz uma chamada pra API e renderiza o gráfico com Recharts."</div>
+        </div>
+      </div>
+
+      <!-- Passo 9 -->
+      <div class="passo">
+        <div class="passo-num">9</div>
+        <div class="passo-conteudo">
+          <h4>Explicar o ETL</h4>
+          <p>Se houver tempo, dispare o ETL e mostre os logs.</p>
+          <pre><code>docker compose run --rm etl</code></pre>
+          <div class="fala">"Esse comando roda o ETL uma única vez. Ele vai acessar a API do BCB, coletar os dados dos 8 indicadores em janelas de 9 anos, transformar e carregar no banco. Vejam nos logs: coletando IPCA... 1.523 registros inseridos... coletando Selic... e assim por diante. No final, temos cerca de 18 mil registros no banco."</div>
+          <div class="cuidado">
+            <strong>⚠️ Atenção:</strong> O ETL pode levar 1-2 minutos. Se o tempo estiver curto, pule esse passo e apenas explique como funciona.
+          </div>
+        </div>
+      </div>
+
+      <!-- Passo 10 -->
+      <div class="passo">
+        <div class="passo-num">10</div>
+        <div class="passo-conteudo">
+          <h4>Mostrar a navegação AWS (se no ambiente do lab)</h4>
+          <p>Se estiver no AWS Academy, mostre rapidamente o console EC2: a instância rodando, o Security Group e o IP público.</p>
+          <div class="fala">"E se a gente abrir o console da AWS, aqui tá a instância EC2 rodando. É uma t3.small com Amazon Linux 2023 na us-east-1. O Security Group libera as portas 22, 80 e 8000. O IP público é esse aqui — se eu acessar no navegador, chego no mesmo dashboard que vocês viram agora."</div>
+        </div>
+      </div>
+
+      <div class="alerta alerta-aviso">
+        <span>💡</span>
+        <span><strong>Dica de ouro:</strong> Se algo falhar na demo, não entre em pânico. Diga "vou mostrar o resultado esperado" e use os screenshots de backup. O professor sabe que demos ao vivo podem dar problema.</span>
+      </div>
+    </section>
+
+    <hr class="divisor">
+
+    <!-- ============================================================
+         SEÇÃO 4 — PERGUNTAS FREQUENTES DO PROFESSOR
+         ============================================================ -->
+    <section id="perguntas" class="secao">
+      <div class="secao-header">
+        <span class="secao-icone">❓</span>
+        <h2>4. Perguntas Frequentes do Professor</h2>
+      </div>
+
+      <div class="alerta alerta-info">
+        <span>📝</span>
+        <span>Estas são as perguntas mais prováveis que o professor pode fazer. Leia as respostas sugeridas, mas responda com suas próprias palavras.</span>
+      </div>
+
+      <!-- Pergunta 1 -->
+      <div class="card" style="margin-bottom:1rem;">
+        <h4>1. Por que PostgreSQL e não outro banco?</h4>
+        <div class="fala">
+          "Escolhi PostgreSQL por vários motivos. Primeiro, é open source e muito robusto — é o banco relacional mais avançado do mundo open source. Segundo, ele tem suporte nativo a tipos como Decimal e Date, que são essenciais pra dados financeiros — a gente não pode ter erro de arredondamento em float. Terceiro, a constraint UNIQUE que eu uso pra garantir idempotência do ETL funciona perfeitamente no Postgres. E quarto, tem excelente suporte a Docker com a imagem oficial Alpine que é bem leve. Ah, e o SQLAlchemy 2.0 tem integração perfeita com Postgres."
+        </div>
+      </div>
+
+      <!-- Pergunta 2 -->
+      <div class="card" style="margin-bottom:1rem;">
+        <h4>2. Como o ETL lida com erros de rede?</h4>
+        <div class="fala">
+          "O ETL usa a biblioteca httpx com um mecanismo de retry e backoff exponencial. Se uma requisição falhar — timeout, erro 500, conexão recusada — ele espera um tempo e tenta de novo. São 3 tentativas no total, com o tempo de espera dobrando entre cada tentativa. Se depois de 3 tentativas ainda não conseguir, ele loga o erro e segue pro próximo indicador, sem travar o processo inteiro. Assim, mesmo que a API do BCB esteja instável, o ETL coleta o máximo possível."
+        </div>
+      </div>
+
+      <!-- Pergunta 3 -->
+      <div class="card" style="margin-bottom:1rem;">
+        <h4>3. O frontend acessa o banco diretamente?</h4>
+        <div class="fala">
+          "Não, de jeito nenhum. O frontend nunca se conecta ao banco de dados. Toda comunicação passa pela API REST. O navegador faz requisições HTTP pro Nginx, que funciona como proxy reverso e encaminha as chamadas de /api/* pro backend na porta 8000. O backend é que acessa o PostgreSQL via SQLAlchemy. Essa separação é fundamental por segurança — se o frontend tivesse acesso direto ao banco, qualquer pessoa poderia manipular os dados pelo console do navegador."
+        </div>
+      </div>
+
+      <!-- Pergunta 4 -->
+      <div class="card" style="margin-bottom:1rem;">
+        <h4>4. Por que usar Nginx como proxy?</h4>
+        <div class="fala">
+          "O Nginx cumpre dois papéis importantes. Primeiro, ele serve os arquivos estáticos do React — HTML, CSS, JavaScript — de forma muito eficiente, com cache e compressão. Segundo, ele funciona como proxy reverso: quando o navegador acessa /api/indicadores, o Nginx encaminha essa requisição pro backend na porta 8000. Assim, do ponto de vista do navegador, tudo parece estar na mesma origem — porta 80 — o que evita problemas de CORS. E em produção, o Nginx seria responsável por HTTPS, rate limiting, e balanceamento de carga."
+        </div>
+      </div>
+
+      <!-- Pergunta 5 -->
+      <div class="card" style="margin-bottom:1rem;">
+        <h4>5. Como garantir que o ETL não duplique dados?</h4>
+        <div class="fala">
+          "A garantia é no nível do banco de dados. A tabela indicator_values tem uma constraint UNIQUE na combinação de indicator_id e date. Então se o ETL tentar inserir um registro que já existe pra aquele indicador naquela data, ele faz um upsert — atualiza o valor existente em vez de criar um duplicado. Isso torna o processo idempotente: você pode rodar o ETL quantas vezes quiser que o resultado final é sempre o mesmo. Não importa se rodou uma vez ou dez, os dados ficam consistentes."
+        </div>
+      </div>
+
+      <!-- Pergunta 6 -->
+      <div class="card" style="margin-bottom:1rem;">
+        <h4>6. Por que a coleta é feita em janelas de 9 anos?</h4>
+        <div class="fala">
+          "A API do SGS do Banco Central tem limitações no volume de dados por requisição. Se eu tentar puxar 30 anos de dados de uma vez, a requisição pode dar timeout ou ser recusada. Então eu divido a coleta em janelas de 9 anos — por exemplo, 2015 a 2024, 2006 a 2015, e assim por diante. Cada janela gera uma requisição separada, o que mantém o volume gerenciável e reduz o risco de falha. É uma estratégia de paginação temporal."
+        </div>
+      </div>
+
+      <!-- Pergunta 7 -->
+      <div class="card" style="margin-bottom:1rem;">
+        <h4>7. O que acontece se a API do BCB estiver fora?</h4>
+        <div class="fala">
+          "Se a API do BCB estiver fora do ar, o ETL vai tentar 3 vezes com backoff exponencial e depois registrar o erro no log e na tabela etl_runs. Mas o sistema não para — o dashboard continua funcionando normalmente com os dados que já estão no banco PostgreSQL. O usuário não perde acesso aos dados históricos, só não recebe atualização naquele momento. Quando a API voltar, basta rodar o ETL de novo que ele atualiza tudo."
+        </div>
+      </div>
+
+      <!-- Pergunta 8 -->
+      <div class="card" style="margin-bottom:1rem;">
+        <h4>8. Como seria o deploy em produção real?</h4>
+        <div class="fala">
+          "Em produção real, eu faria várias melhorias. Primeiro, usaria um banco RDS em vez de PostgreSQL em container — pra ter backups automáticos e alta disponibilidade. Segundo, colocaria HTTPS com certificado SSL via Let's Encrypt ou AWS Certificate Manager. Terceiro, adicionaria autenticação na API, provavelmente com JWT. Quarto, automatizaria o ETL com um cron job ou AWS EventBridge pra rodar diariamente. E quinto, usaria ECS ou EKS pra orquestrar os containers em vez de Docker Compose puro. Mas pro escopo do TP2, a arquitetura atual é adequada e demonstra os conceitos."
+        </div>
+      </div>
+
+      <!-- Pergunta 9 -->
+      <div class="card" style="margin-bottom:1rem;">
+        <h4>9. Qual a evolução futura do projeto?</h4>
+        <div class="fala">
+          "Tenho várias ideias de evolução. Adicionar mais indicadores — PIB, balança comercial, reservas internacionais. Implementar alertas automáticos quando um indicador ultrapassar um threshold. Criar comparações entre indicadores — por exemplo, Selic vs inflação. Adicionar previsões com modelos estatísticos simples. E criar uma versão mobile com React Native ou PWA. Também seria legal ter um sistema de relatórios em PDF que o usuário pudesse exportar."
+        </div>
+      </div>
+
+      <!-- Pergunta 10 -->
+      <div class="card" style="margin-bottom:1rem;">
+        <h4>10. Por que FastAPI e não Flask/Django?</h4>
+        <div class="fala">
+          "FastAPI tem três vantagens decisivas pro nosso caso. Primeiro, performance: ele é assíncrono por padrão, usa Uvicorn com ASGI, e nos benchmarks é muito mais rápido que Flask. Segundo, validação automática: com Pydantic, eu defino os schemas dos dados e a validação de entrada/saída é toda automática — se alguém mandar um tipo errado, a API já retorna o erro formatado. E terceiro, documentação: ele gera Swagger UI e ReDoc automaticamente a partir do código, sem eu escrever uma linha de documentação manual. Django seria muito pesado pro que a gente precisa aqui — o projeto não tem autenticação nem admin panel."
+        </div>
+      </div>
+
+      <!-- Pergunta 11 -->
+      <div class="card" style="margin-bottom:1rem;">
+        <h4>11. Como o healthcheck funciona?</h4>
+        <div class="fala">
+          "O endpoint GET /health retorna um JSON simples com status 'ok'. Mas não é só isso — internamente, ele tenta fazer uma query no banco de dados pra verificar se a conexão tá funcionando. Se o banco estiver fora, o healthcheck retorna erro. Isso é usado pelo Docker Compose pra saber se o container do backend tá saudável. E na AWS, poderia ser integrado com um load balancer pra tirar instâncias problemáticas de circulação automaticamente."
+        </div>
+      </div>
+
+      <!-- Pergunta 12 -->
+      <div class="card" style="margin-bottom:1rem;">
+        <h4>12. O que é o arquivo .env?</h4>
+        <div class="fala">
+          "O arquivo .env guarda variáveis de ambiente sensíveis que não devem estar no código-fonte — como a senha do banco de dados, a URL de conexão, configurações de ambiente. O Docker Compose lê esse arquivo automaticamente e injeta as variáveis nos containers. Isso segue o princípio de twelve-factor app, onde a configuração fica separada do código. E o .env está no .gitignore, então nunca vai pro repositório Git. No repositório tem um .env.example com as variáveis esperadas, mas sem os valores reais."
+        </div>
+      </div>
+
+    </section>
+
+    <hr class="divisor">
+
+    <!-- ============================================================
+         SEÇÃO 5 — VERSÃO CURTA (8-10 MIN)
+         ============================================================ -->
+    <section id="versao-curta" class="secao">
+      <div class="secao-header">
+        <span class="secao-icone">⚡</span>
+        <h2>5. Versão Curta (8–10 minutos)</h2>
+      </div>
+
+      <div class="alerta alerta-info">
+        <span>💡</span>
+        <span>Use esta versão quando o tempo for limitado, houver muitos grupos ou o professor pedir apresentação rápida.</span>
+      </div>
+
+      <div class="card card-destaque" style="margin-bottom:1.2rem;">
+        <h3>Estratégia: Foco no Essencial</h3>
+        <p>Na versão curta, pule os slides de detalhamento e foque no fluxo: <strong>Problema → Solução → Arquitetura → Demo → Requisitos → Conclusão</strong>.</p>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Slide</th>
+            <th>Ação</th>
+            <th>Tempo</th>
+            <th>Observação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Capa</td><td><span class="tag tag-verde">Apresentar</span></td><td>30s</td><td>Apresentação rápida, nome e projeto</td></tr>
+          <tr><td>2. Problema</td><td><span class="tag tag-verde">Apresentar</span></td><td>45s</td><td>Resumir em 2 frases</td></tr>
+          <tr><td>3. Objetivo</td><td><span class="tag tag-verde">Apresentar</span></td><td>45s</td><td>Combinar com o slide 2 se possível</td></tr>
+          <tr><td>4. Fontes de Dados</td><td><span class="tag tag-dourado">Resumir</span></td><td>20s</td><td>Apenas mencionar "API SGS do BCB"</td></tr>
+          <tr><td>5. Indicadores</td><td><span class="tag tag-dourado">Resumir</span></td><td>20s</td><td>"8 indicadores cobrindo inflação, juros, câmbio e atividade"</td></tr>
+          <tr><td>6. Arquitetura</td><td><span class="tag tag-verde">Apresentar</span></td><td>1min30</td><td>Slide mais importante — explique o diagrama</td></tr>
+          <tr><td>7. Pipeline ETL</td><td><span class="tag tag-dourado">Resumir</span></td><td>30s</td><td>Mencionar retry/backoff e upsert</td></tr>
+          <tr><td>8. Banco de Dados</td><td><span class="tag tag-azul">Pular</span></td><td>—</td><td>Já coberto no slide de arquitetura</td></tr>
+          <tr><td>9. API REST</td><td><span class="tag tag-dourado">Resumir</span></td><td>30s</td><td>Mostrar apenas os principais endpoints</td></tr>
+          <tr><td>10. Swagger</td><td><span class="tag tag-azul">Pular</span></td><td>—</td><td>Mostrar na demo se der tempo</td></tr>
+          <tr><td>11. Interface Web</td><td><span class="tag tag-verde">Apresentar</span></td><td>1min</td><td>Mostrar screenshot do dashboard</td></tr>
+          <tr><td>12. Docker</td><td><span class="tag tag-dourado">Resumir</span></td><td>30s</td><td>"4 serviços, docker compose up -d"</td></tr>
+          <tr><td>13. AWS</td><td><span class="tag tag-verde">Apresentar</span></td><td>30s</td><td>EC2, t3.small, Security Group</td></tr>
+          <tr><td>14. Demo</td><td><span class="tag tag-verde">Apresentar</span></td><td>2min</td><td>Demo reduzida: frontend + /health + Swagger</td></tr>
+          <tr><td>15. Requisitos</td><td><span class="tag tag-verde">Apresentar</span></td><td>30s</td><td>Checklist rápido</td></tr>
+          <tr><td>16. Rubrica</td><td><span class="tag tag-azul">Pular</span></td><td>—</td><td>Professor já conhece a rubrica</td></tr>
+          <tr><td>17. Limitações</td><td><span class="tag tag-azul">Pular</span></td><td>—</td><td>Mencionar se perguntarem</td></tr>
+          <tr><td>18. Conclusão</td><td><span class="tag tag-verde">Apresentar</span></td><td>30s</td><td>Encerrar com confiança</td></tr>
+        </tbody>
+      </table>
+
+      <div class="alerta alerta-aviso">
+        <span>⚠️</span>
+        <span><strong>Total estimado:</strong> ~9 minutos. Deixe 1 minuto de margem pra perguntas rápidas.</span>
+      </div>
+    </section>
+
+    <hr class="divisor">
+
+    <!-- ============================================================
+         SEÇÃO 6 — VERSÃO COMPLETA (15-20 MIN)
+         ============================================================ -->
+    <section id="versao-completa" class="secao">
+      <div class="secao-header">
+        <span class="secao-icone">📊</span>
+        <h2>6. Versão Completa (15–20 minutos)</h2>
+      </div>
+
+      <div class="alerta alerta-info">
+        <span>💡</span>
+        <span>Na versão completa, apresente todos os 18 slides e faça a demonstração ao vivo. Gerencie o tempo com disciplina.</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Slide</th>
+            <th>Tempo</th>
+            <th>Acumulado</th>
+            <th>Prioridade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Capa</td><td>30s</td><td>0:30</td><td><span class="tag tag-verde">Essencial</span></td></tr>
+          <tr><td>2. Problema</td><td>1min</td><td>1:30</td><td><span class="tag tag-verde">Essencial</span></td></tr>
+          <tr><td>3. Objetivo</td><td>1min</td><td>2:30</td><td><span class="tag tag-verde">Essencial</span></td></tr>
+          <tr><td>4. Fontes de Dados</td><td>45s</td><td>3:15</td><td><span class="tag tag-dourado">Importante</span></td></tr>
+          <tr><td>5. Indicadores</td><td>1min</td><td>4:15</td><td><span class="tag tag-dourado">Importante</span></td></tr>
+          <tr><td>6. Arquitetura</td><td>1min30</td><td>5:45</td><td><span class="tag tag-verde">Essencial</span></td></tr>
+          <tr><td>7. Pipeline ETL</td><td>1min30</td><td>7:15</td><td><span class="tag tag-verde">Essencial</span></td></tr>
+          <tr><td>8. Banco de Dados</td><td>1min</td><td>8:15</td><td><span class="tag tag-dourado">Importante</span></td></tr>
+          <tr><td>9. API REST</td><td>1min</td><td>9:15</td><td><span class="tag tag-verde">Essencial</span></td></tr>
+          <tr><td>10. Swagger</td><td>30s</td><td>9:45</td><td><span class="tag tag-azul">Complementar</span></td></tr>
+          <tr><td>11. Interface Web</td><td>1min</td><td>10:45</td><td><span class="tag tag-verde">Essencial</span></td></tr>
+          <tr><td>12. Docker</td><td>1min</td><td>11:45</td><td><span class="tag tag-verde">Essencial</span></td></tr>
+          <tr><td>13. AWS</td><td>45s</td><td>12:30</td><td><span class="tag tag-verde">Essencial</span></td></tr>
+          <tr><td>14. Demo</td><td>3min</td><td>15:30</td><td><span class="tag tag-verde">Essencial</span></td></tr>
+          <tr><td>15. Requisitos</td><td>45s</td><td>16:15</td><td><span class="tag tag-dourado">Importante</span></td></tr>
+          <tr><td>16. Rubrica</td><td>45s</td><td>17:00</td><td><span class="tag tag-azul">Complementar</span></td></tr>
+          <tr><td>17. Limitações</td><td>1min</td><td>18:00</td><td><span class="tag tag-dourado">Importante</span></td></tr>
+          <tr><td>18. Conclusão</td><td>30s</td><td>18:30</td><td><span class="tag tag-verde">Essencial</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="alerta alerta-sucesso">
+          <span>✅</span>
+          <span><strong>Tempo total:</strong> ~18min30s. Sobra 1-2 minutos pra perguntas.</span>
+        </div>
+        <div class="alerta alerta-aviso">
+          <span>⏱️</span>
+          <span><strong>Se passar de 15 min:</strong> Acelere nos slides 16 e 17. Se passar de 18 min, encerre a demo mais cedo.</span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divisor">
+
+    <!-- ============================================================
+         SEÇÃO 7 — CHECKLIST FINAL
+         ============================================================ -->
+    <section id="checklist" class="secao">
+      <div class="secao-header">
+        <span class="secao-icone">✅</span>
+        <h2>7. Checklist Final — Antes de Apresentar</h2>
+      </div>
+
+      <div class="alerta alerta-aviso">
+        <span>⚠️</span>
+        <span>Verifique TODOS os itens abaixo no dia anterior e novamente 30 minutos antes da apresentação.</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>🐳 Docker e Infraestrutura</h3>
+          <ul class="checklist">
+            <li>Docker Desktop (ou Docker Engine) está rodando</li>
+            <li><code>docker compose build</code> concluiu sem erros</li>
+            <li><code>docker compose up -d</code> subiu todos os containers</li>
+            <li><code>docker compose ps</code> mostra todos os serviços como "Up" / "healthy"</li>
+            <li>O ETL já foi executado (<code>docker compose run --rm etl</code>)</li>
+            <li>Nenhum container em estado de restart loop</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🌐 Frontend e Navegador</h3>
+          <ul class="checklist">
+            <li>Frontend acessível em <code>http://localhost/</code> (ou IP da EC2)</li>
+            <li>Os 8 cards de indicadores aparecem com valores</li>
+            <li>Os gráficos carregam e os filtros funcionam (1A, 5A, 10A, MAX)</li>
+            <li>A barra institucional "Dados públicos oficiais · Banco Central do Brasil" aparece</li>
+            <li>Navegador aberto e sem abas desnecessárias</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🔌 API e Backend</h3>
+          <ul class="checklist">
+            <li><code>curl http://localhost:8000/health</code> retorna <code>{"status":"ok"}</code></li>
+            <li><code>curl http://localhost/api/indicadores</code> retorna a lista de indicadores</li>
+            <li>Swagger UI acessível em <code>http://localhost:8000/docs</code></li>
+            <li>Endpoints testados: /indicadores, /indicadores/{codigo}/series, /indicadores/{codigo}/resumo</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>📊 Dados e ETL</h3>
+          <ul class="checklist">
+            <li>ETL já foi executado pelo menos uma vez</li>
+            <li>Dados aparecem nos gráficos do frontend</li>
+            <li>Endpoint de séries retorna dados históricos</li>
+            <li>Logs do ETL sem erros críticos (<code>docker compose logs backend</code>)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>☁️ AWS (se aplicável)</h3>
+          <ul class="checklist">
+            <li>Instância EC2 está rodando (estado "running")</li>
+            <li>Security Group com portas 22, 80 e 8000 liberadas</li>
+            <li>SSH funcionando com keypair vockey</li>
+            <li>Dashboard acessível pelo IP público da instância</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🎤 Apresentação</h3>
+          <ul class="checklist">
+            <li>Slides HTML testados no navegador</li>
+            <li>Roteiro lido pelo menos 2 vezes</li>
+            <li>Cronômetro disponível (celular ou relógio)</li>
+            <li>Screenshots de backup salvos (caso a demo falhe)</li>
+            <li>Volume do microfone testado (se presencial)</li>
+            <li>Tela compartilhada testada (se remoto)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="alerta alerta-sucesso" style="margin-top:1rem;">
+        <span>🎯</span>
+        <span><strong>Dica final:</strong> Se todos os itens acima estiverem ✅, você está pronto. Respire fundo, fale com calma e mostre que domina o projeto. Boa apresentação!</span>
+      </div>
+    </section>
+
+  </div><!-- /.container -->
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="rodape">
+    <p><strong>Macro-Finanças BCB</strong> — Painel de Indicadores Macroeconômicos do Banco Central do Brasil</p>
+    <p>Fonte dos dados: <a href="https://www3.bcb.gov.br/sgspub/" target="_blank" rel="noopener">Banco Central do Brasil — Dados Abertos (SGS)</a></p>
+    <p>Disciplina: Fundamentos de Computação em Nuvem — AWS Academy Cloud Architecting</p>
+  </footer>
+
+</body>
+</html>

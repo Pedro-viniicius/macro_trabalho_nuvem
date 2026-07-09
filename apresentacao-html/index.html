@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apresentação do projeto Macro-Finanças BCB — Painel de Indicadores Macroeconômicos do Banco Central do Brasil">
+  <meta name="author" content="Equipe do Projeto">
+  <title>Macro-Finanças BCB — Apresentação</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== CONTAINER DE SLIDES ===== -->
+  <div id="apresentacao">
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 1 — CAPA -->
+    <!-- ============================================================ -->
+    <div class="slide slide-capa">
+      <div class="slide-conteudo">
+        <h1 class="slide-titulo">Macro-Finanças BCB</h1>
+        <p class="slide-subtitulo">Painel de Indicadores Macroeconômicos do Banco Central do Brasil</p>
+        <div class="divisor"></div>
+        <p class="slide-subtitulo" style="font-size:1.1rem; opacity:0.85;">
+          Fundamentos de Computação em Nuvem — AWS Academy Cloud Architecting
+        </p>
+        <p style="margin-top:1.5rem; font-size:1rem; opacity:0.7;">Equipe do Projeto</p>
+        <div class="tags-capa">
+          <span class="tag tag-capa">AWS</span>
+          <span class="tag tag-capa">Docker</span>
+          <span class="tag tag-capa">FastAPI</span>
+          <span class="tag tag-capa">React</span>
+          <span class="tag tag-capa">ETL</span>
+          <span class="tag tag-capa">PostgreSQL</span>
+          <span class="tag tag-capa">Dados Abertos BCB</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 2 — PROBLEMA -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">02</span>
+        <h2 class="slide-titulo">O Problema</h2>
+        <ul>
+          <li><strong>Dados dispersos</strong> — indicadores econômicos estão espalhados em APIs técnicas do Banco Central (SGS), pouco acessíveis ao público geral.</li>
+          <li><strong>Formatos difíceis</strong> — datas em <code>dd/mm/aaaa</code>, valores retornados como texto; exigem transformação antes do uso.</li>
+          <li><strong>Sem visualização integrada</strong> — não existe um painel único que reúna IPCA, Selic, Câmbio, Desemprego e outros indicadores com gráficos interativos.</li>
+          <li><strong>Necessidade acadêmica</strong> — o TP2 exige um sistema completo: ETL + BD + API + Interface + Docker + Nuvem.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 3 — OBJETIVO DA SOLUÇÃO -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">03</span>
+        <h2 class="slide-titulo">Objetivo da Solução</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>🔄 Coletar</h3>
+            <p>ETL automatizado que extrai séries históricas da API SGS do Banco Central.</p>
+          </div>
+          <div class="card">
+            <h3>⚙️ Processar</h3>
+            <p>Normalizar datas, converter valores textuais para numéricos e padronizar unidades.</p>
+          </div>
+          <div class="card">
+            <h3>🗄️ Armazenar</h3>
+            <p>Persistir em banco de dados relacional PostgreSQL com volume Docker.</p>
+          </div>
+          <div class="card">
+            <h3>🌐 Expor via API</h3>
+            <p>API REST documentada (FastAPI + Swagger/OpenAPI) para consulta programática.</p>
+          </div>
+          <div class="card">
+            <h3>📊 Visualizar</h3>
+            <p>Dashboard React com gráficos interativos, filtros e resumos executivos.</p>
+          </div>
+          <div class="card">
+            <h3>☁️ Implantar</h3>
+            <p>Deploy completo via Docker Compose, portável para AWS EC2.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 4 — FONTES DE DADOS -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">04</span>
+        <h2 class="slide-titulo">Fontes de Dados</h2>
+        <div class="card card-destaque">
+          <h3>API SGS — Banco Central do Brasil</h3>
+          <p><strong>Sistema Gerenciador de Séries Temporais</strong> — Dados Abertos</p>
+          <code style="display:block; margin:1rem 0; font-size:0.95rem;">
+            https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json
+          </code>
+        </div>
+        <ul>
+          <li>✅ Fonte <strong>única e oficial</strong> — todos os 8 indicadores vêm da mesma API pública.</li>
+          <li>✅ Dados desde o <strong>ano 2000</strong> — séries históricas longas para análise.</li>
+          <li>✅ Aproximadamente <strong>~18.000 registros</strong> coletados no total.</li>
+          <li>✅ Acesso <strong>gratuito</strong>, sem necessidade de autenticação.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 5 — INDICADORES EXIBIDOS -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">05</span>
+        <h2 class="slide-titulo">Indicadores Exibidos</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Indicador</th>
+              <th>SGS</th>
+              <th>Frequência</th>
+              <th>Unidade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>ipca</code></td>
+              <td>IPCA (inflação mensal)</td>
+              <td>433</td>
+              <td>Mensal</td>
+              <td>% ao mês</td>
+            </tr>
+            <tr>
+              <td><code>ipca-12m</code></td>
+              <td>IPCA acumulado 12 meses</td>
+              <td>13522</td>
+              <td>Mensal</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <td><code>selic</code></td>
+              <td>Taxa Selic (meta Copom)</td>
+              <td>432</td>
+              <td>Diária</td>
+              <td>% ao ano</td>
+            </tr>
+            <tr>
+              <td><code>cdi</code></td>
+              <td>CDI acumulado no mês</td>
+              <td>4391</td>
+              <td>Mensal</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <td><code>cambio-usd</code></td>
+              <td>Câmbio USD/BRL (venda)</td>
+              <td>1</td>
+              <td>Diária</td>
+              <td>R$/US$</td>
+            </tr>
+            <tr>
+              <td><code>ibc-br</code></td>
+              <td>IBC-Br (atividade econômica)</td>
+              <td>24363</td>
+              <td>Mensal</td>
+              <td>Índice</td>
+            </tr>
+            <tr>
+              <td><code>desemprego</code></td>
+              <td>Desemprego (PNAD Contínua)</td>
+              <td>24369</td>
+              <td>Mensal</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <td><code>igpm</code></td>
+              <td>IGP-M</td>
+              <td>189</td>
+              <td>Mensal</td>
+              <td>% ao mês</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 6 — ARQUITETURA GERAL -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">06</span>
+        <h2 class="slide-titulo">Arquitetura Geral</h2>
+        <div class="diagrama">
+<pre>
+                         ┌─────────────────────────────────────────────────────────┐
+                         │   AWS Academy Learner Lab — Instância EC2 (us-east-1)    │
+                         │                                                          │
+                         │   ┌───────────────  Docker Compose  ──────────────────┐  │
+  ┌───────────┐   HTTP   │   │  ┌───────────┐    /api    ┌───────────┐          │  │
+  │ Navegador │────:80───┼──▶│  │ Frontend  │──proxy────▶│  Backend  │          │  │
+  │ (usuário) │          │   │  │React+Nginx│            │  FastAPI  │──┐       │  │
+  └───────────┘          │   │  └───────────┘            └───────────┘  │ SQL   │  │
+                         │   │                                 ▲        ▼       │  │
+                         │   │                            POST │   ┌─────────┐  │  │
+                         │   │                            /etl │   │PostgreSQL│ │  │
+                         │   │                       ┌─────────┴─┐ │ (volume)│  │  │
+                         │   │                       │ ETL (Py)  │▶└─────────┘  │  │
+                         │   │                       └─────┬─────┘              │  │
+                         │   └─────────────────────────────┼────────────────────┘  │
+                         └─────────────────────────────────┼───────────────────────┘
+                                                           │ HTTPS
+                                                           ▼
+                                         ┌──────────────────────────────────┐
+                                         │  API SGS — Banco Central do Brasil │
+                                         │        (api.bcb.gov.br)            │
+                                         └──────────────────────────────────┘
+</pre>
+        </div>
+        <ul>
+          <li><strong>4 serviços</strong> orquestrados por Docker Compose em uma única instância EC2.</li>
+          <li>Nginx faz <strong>proxy reverso</strong> de <code>/api</code> para o backend FastAPI.</li>
+          <li>ETL consulta a <strong>API SGS externa</strong> e grava no PostgreSQL.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 7 — PIPELINE ETL -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">07</span>
+        <h2 class="slide-titulo">Pipeline ETL</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>📥 Extract</h3>
+            <ul>
+              <li>Consulta API SGS em <strong>janelas de 9 anos</strong> (limite para séries diárias).</li>
+              <li>Retry com <strong>backoff exponencial</strong> — 3 tentativas, sleep máximo de 8s.</li>
+              <li>Biblioteca <strong>httpx</strong> com chunking.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🔄 Transform</h3>
+            <ul>
+              <li>Datas <code>dd/mm/aaaa</code> → formato <strong>ISO 8601</strong>.</li>
+              <li>Valores texto → <strong>Decimal</strong> (precisão financeira).</li>
+              <li>Validação com <strong>Pydantic</strong>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>💾 Load</h3>
+            <ul>
+              <li><strong>Upsert idempotente</strong> por (indicator_id, date).</li>
+              <li>Gravação em <strong>lotes de 1.000</strong> registros.</li>
+              <li>~18.000 registros para 8 indicadores.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>📋 Auditoria</h3>
+            <ul>
+              <li>Cada execução registrada na tabela <strong>etl_runs</strong>.</li>
+              <li>Status, horário de início/fim, mensagem e total de registros.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 8 — BANCO DE DADOS -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">08</span>
+        <h2 class="slide-titulo">Banco de Dados</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>📌 indicators</h3>
+            <p>Catálogo de indicadores</p>
+            <ul>
+              <li>id, code, sgs_code</li>
+              <li>name, description</li>
+              <li>source, source_url</li>
+              <li>unit, frequency</li>
+              <li>created_at, updated_at</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>📈 indicator_values</h3>
+            <p>Séries históricas</p>
+            <ul>
+              <li>id, indicator_id, date, value</li>
+              <li>created_at</li>
+              <li><strong>UNIQUE</strong> (indicator_id + date)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🔄 etl_runs</h3>
+            <p>Auditoria de execuções</p>
+            <ul>
+              <li>id, status</li>
+              <li>started_at, finished_at</li>
+              <li>message</li>
+              <li>records_processed</li>
+            </ul>
+          </div>
+        </div>
+        <div class="alerta alerta-info">
+          <strong>Persistência:</strong> volume Docker <code>dados_postgres</code> garante dados mesmo após reinício dos contêineres.
+          Restrição UNIQUE assegura <strong>idempotência</strong> no upsert do ETL.
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 9 — API REST -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">09</span>
+        <h2 class="slide-titulo">API REST</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Método</th>
+              <th>Rota</th>
+              <th>Descrição</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag-verde">GET</span></td>
+              <td><code>/health</code></td>
+              <td>Health check (status, banco, versão)</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-verde">GET</span></td>
+              <td><code>/api/indicadores</code></td>
+              <td>Lista catálogo de indicadores</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-verde">GET</span></td>
+              <td><code>/api/indicadores/{codigo}</code></td>
+              <td>Metadados de um indicador</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-verde">GET</span></td>
+              <td><code>/api/indicadores/{codigo}/series</code></td>
+              <td>Série histórica (params: inicio, fim)</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-verde">GET</span></td>
+              <td><code>/api/indicadores/{codigo}/resumo</code></td>
+              <td>Resumo (último valor, variação, min/max/média)</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-azul">POST</span></td>
+              <td><code>/api/etl/executar</code></td>
+              <td>Dispara execução do ETL (param: codigo)</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-verde">GET</span></td>
+              <td><code>/docs</code></td>
+              <td>Swagger UI</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-verde">GET</span></td>
+              <td><code>/redoc</code></td>
+              <td>ReDoc</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 10 — SWAGGER / OPENAPI -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">10</span>
+        <h2 class="slide-titulo">Swagger / OpenAPI</h2>
+        <div class="grid-2">
+          <div class="card card-destaque">
+            <h3>📖 URLs de Acesso</h3>
+            <ul>
+              <li><code>/docs</code> — Swagger UI interativo</li>
+              <li><code>/redoc</code> — Documentação ReDoc</li>
+              <li><code>/openapi.json</code> — Especificação JSON</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>⚡ Características</h3>
+            <ul>
+              <li>Gerado <strong>automaticamente</strong> pelo FastAPI.</li>
+              <li>Padrão <strong>OpenAPI 3.1</strong>.</li>
+              <li>Permite <strong>testar endpoints</strong> diretamente no navegador.</li>
+              <li>Schemas Pydantic refletidos na documentação.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="alerta alerta-sucesso">
+          <strong>Por que documentar a API?</strong> Facilita integração, testes, manutenção e avaliação acadêmica.
+          Qualquer desenvolvedor consegue entender e consumir os endpoints sem ler o código-fonte.
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 11 — INTERFACE WEB -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">11</span>
+        <h2 class="slide-titulo">Interface Web</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>🏠 Hero + Navbar</h3>
+            <p>Barra institucional, navegação e apresentação do projeto.</p>
+          </div>
+          <div class="card">
+            <h3>📊 8 IndicadorCards</h3>
+            <p>Último valor, variação (▲/▼), código SGS.</p>
+          </div>
+          <div class="card">
+            <h3>📈 GraficoHistorico</h3>
+            <p>Recharts — gráfico de área/linha interativo.</p>
+          </div>
+          <div class="card">
+            <h3>🔍 Filtros</h3>
+            <p>Seletor de indicador + período: 1A / 5A / 10A / MAX.</p>
+          </div>
+          <div class="card">
+            <h3>📋 ResumoExecutivo</h3>
+            <p>Leitura executiva, significado, impacto por perfil.</p>
+          </div>
+          <div class="card">
+            <h3>📱 Responsivo</h3>
+            <p>Layout adaptável. Paleta azul/verde/dourado.</p>
+          </div>
+        </div>
+        <div class="alerta alerta-info">
+          <strong>Stack:</strong> React 18 + Vite + Recharts. Build multi-estágio: Vite compila → Nginx serve estáticos.
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 12 — DOCKER E DOCKER COMPOSE -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">12</span>
+        <h2 class="slide-titulo">Docker e Docker Compose</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Serviço</th>
+              <th>Imagem</th>
+              <th>Porta</th>
+              <th>Função</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>db</strong></td>
+              <td><code>postgres:16-alpine</code></td>
+              <td>5432</td>
+              <td>Banco de dados relacional</td>
+            </tr>
+            <tr>
+              <td><strong>backend</strong></td>
+              <td>Build <code>./backend</code></td>
+              <td>8000</td>
+              <td>API FastAPI + Uvicorn</td>
+            </tr>
+            <tr>
+              <td><strong>etl</strong></td>
+              <td>Mesma imagem do backend</td>
+              <td>—</td>
+              <td>Pipeline ETL (profile "etl")</td>
+            </tr>
+            <tr>
+              <td><strong>frontend</strong></td>
+              <td>Build <code>./frontend</code></td>
+              <td>80</td>
+              <td>React + Nginx (proxy reverso)</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>✅ <strong>Healthchecks</strong> — verificação de saúde em db e backend.</li>
+          <li>✅ <strong>depends_on</strong> — garante ordem de inicialização.</li>
+          <li>✅ <strong>Volume</strong> <code>dados_postgres</code> — persistência de dados.</li>
+          <li>✅ Um único comando: <code>docker compose up -d</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 13 — AWS -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">13</span>
+        <h2 class="slide-titulo">Implantação na AWS</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>🖥️ Instância EC2</h3>
+            <ul>
+              <li>AMI: <strong>Amazon Linux 2023</strong></li>
+              <li>Tipo: <strong>t3.small</strong></li>
+              <li>Região: <strong>us-east-1</strong></li>
+              <li>Key pair: <strong>vockey</strong></li>
+              <li>IAM: <strong>LabRole</strong></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🔒 Security Group</h3>
+            <table>
+              <thead>
+                <tr><th>Porta</th><th>Protocolo</th><th>Uso</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>22</td><td>TCP</td><td>SSH</td></tr>
+                <tr><td>80</td><td>TCP</td><td>Frontend</td></tr>
+                <tr><td>8000</td><td>TCP</td><td>API</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="margin-top:1rem;">
+          <h3>🚀 Passos de Implantação</h3>
+          <ol>
+            <li>Criar instância EC2 com as configurações acima.</li>
+            <li>Conectar via SSH e instalar Docker + Docker Compose.</li>
+            <li>Clonar repositório (<code>git clone</code>) ou copiar via SCP.</li>
+            <li>Executar <code>docker compose up -d</code>.</li>
+            <li>Acessar: <code>http://&lt;IP-PÚBLICO&gt;</code> (frontend) e <code>:8000/docs</code> (API).</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 14 — DEMONSTRAÇÃO PRÁTICA -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">14</span>
+        <h2 class="slide-titulo">Demonstração Prática</h2>
+        <div class="checklist">
+          <div class="card">
+            <h3>🎬 Roteiro da Demonstração</h3>
+            <ul>
+              <li>☐ Executar <code>docker compose up -d</code> e verificar os 4 serviços.</li>
+              <li>☐ Abrir o frontend no navegador (<code>http://localhost</code>).</li>
+              <li>☐ Verificar <code>/health</code> — status do banco e versão da API.</li>
+              <li>☐ Abrir <code>/docs</code> (Swagger UI) — testar endpoints.</li>
+              <li>☐ Consultar <code>/api/indicadores</code> — listar catálogo.</li>
+              <li>☐ Consultar <code>/api/indicadores/selic/series</code> — série histórica.</li>
+              <li>☐ Consultar <code>/api/indicadores/ipca/resumo</code> — resumo estatístico.</li>
+              <li>☐ Mostrar gráficos interativos com filtros (1A / 5A / 10A / MAX).</li>
+              <li>☐ Disparar ETL via <code>POST /api/etl/executar</code>.</li>
+              <li>☐ Explicar os cards de indicadores (último valor + variação ▲/▼).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 15 — REQUISITOS DO TP2 -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">15</span>
+        <h2 class="slide-titulo">Requisitos do TP2</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>✅ ETL</h3>
+            <p>Pipeline completo: extração da API SGS, transformação de dados, carga com upsert idempotente.</p>
+          </div>
+          <div class="card">
+            <h3>✅ Banco de Dados Persistente</h3>
+            <p>PostgreSQL 16 com volume Docker. 3 tabelas normalizadas. SQLAlchemy 2.0.</p>
+          </div>
+          <div class="card">
+            <h3>✅ API REST + Swagger</h3>
+            <p>FastAPI com 8 endpoints, documentação automática OpenAPI 3.1 em <code>/docs</code>.</p>
+          </div>
+          <div class="card">
+            <h3>✅ Interface Web</h3>
+            <p>Dashboard React com gráficos Recharts, filtros, cards e resumos.</p>
+          </div>
+          <div class="card">
+            <h3>✅ Docker Compose</h3>
+            <p>4 serviços, healthchecks, depends_on, volume. Um comando para subir tudo.</p>
+          </div>
+          <div class="card">
+            <h3>✅ Diagrama de Arquitetura</h3>
+            <p>Diagrama completo mostrando todos os componentes e fluxo de dados.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 16 — RUBRICA DE AVALIAÇÃO -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">16</span>
+        <h2 class="slide-titulo">Rubrica de Avaliação</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Critério</th>
+              <th>Como o Projeto Atende (Excelente 80-100)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ETL</strong></td>
+              <td>Pipeline robusto com retry, backoff, janelas temporais e auditoria.</td>
+            </tr>
+            <tr>
+              <td><strong>Armazenamento</strong></td>
+              <td>PostgreSQL com volume, 3 tabelas normalizadas, upsert idempotente.</td>
+            </tr>
+            <tr>
+              <td><strong>API</strong></td>
+              <td>8 endpoints RESTful, Swagger/ReDoc automáticos, validação Pydantic.</td>
+            </tr>
+            <tr>
+              <td><strong>Interface</strong></td>
+              <td>Dashboard interativo, gráficos, filtros, responsivo, estados de vazio/loading.</td>
+            </tr>
+            <tr>
+              <td><strong>Containerização</strong></td>
+              <td>Docker Compose com 4 serviços, healthchecks, build multi-estágio.</td>
+            </tr>
+            <tr>
+              <td><strong>Nuvem</strong></td>
+              <td>Documentação de deploy na AWS EC2, Security Group, acesso via IP público.</td>
+            </tr>
+            <tr>
+              <td><strong>Documentação</strong></td>
+              <td>README, Swagger, diagrama de arquitetura, apresentação.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 17 — LIMITAÇÕES E PONTOS DE ATENÇÃO -->
+    <!-- ============================================================ -->
+    <div class="slide">
+      <div class="slide-conteudo">
+        <span class="slide-numero">17</span>
+        <h2 class="slide-titulo">Limitações e Pontos de Atenção</h2>
+        <div class="alerta alerta-aviso">
+          <ul>
+            <li>⚠️ Deploy na AWS depende da <strong>disponibilidade do Learner Lab</strong> — sessão dura ~4h com orçamento limitado.</li>
+            <li>⚠️ <strong>ETL é disparado manualmente</strong> — não há agendamento automático (cron) configurado.</li>
+            <li>⚠️ <strong>Sem pipeline CI/CD</strong> automatizado — deploy feito manualmente via SSH.</li>
+            <li>⚠️ Serviços usam <code>restart: unless-stopped</code> — reinício fácil, mas não garante recuperação completa.</li>
+            <li>⚠️ <strong>Evolução futura:</strong> migrar PostgreSQL para Amazon RDS (alta disponibilidade, backups automáticos).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 18 — CONCLUSÃO -->
+    <!-- ============================================================ -->
+    <div class="slide slide-capa">
+      <div class="slide-conteudo">
+        <span class="slide-numero" style="color: rgba(255,255,255,0.5);">18</span>
+        <h2 class="slide-titulo">Conclusão</h2>
+        <ul style="text-align:left; max-width:700px; margin:0 auto;">
+          <li>📊 <strong>Dados reais</strong> — indicadores oficiais do Banco Central do Brasil, atualizados via ETL.</li>
+          <li>🏗️ <strong>Arquitetura modular</strong> — ETL, API, Frontend e Banco de Dados desacoplados.</li>
+          <li>📦 <strong>Portável</strong> — funciona localmente e na AWS EC2 com um único <code>docker compose up</code>.</li>
+          <li>✅ <strong>Todos os requisitos do TP2 atendidos</strong> — ETL, BD, API+Swagger, Interface, Docker, Diagrama.</li>
+          <li>🔮 <strong>Extensível</strong> — fácil adicionar novos indicadores, migrar para RDS ou implementar CI/CD.</li>
+        </ul>
+        <div class="divisor" style="margin:2rem auto;"></div>
+        <p style="font-size:1.3rem; opacity:0.9;">Obrigado!</p>
+        <div class="tags-capa" style="margin-top:1rem;">
+          <span class="tag tag-capa">Macro-Finanças BCB</span>
+          <span class="tag tag-capa">AWS Academy</span>
+          <span class="tag tag-capa">UFLA</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /apresentacao -->
+
+  <!-- ===== BARRA DE NAVEGAÇÃO FIXA ===== -->
+  <nav class="slide-nav">
+    <button class="btn" id="btn-anterior" onclick="prevSlide()" title="Slide anterior (←)">◀ Anterior</button>
+    <span id="contador">1 / 18</span>
+    <button class="btn" id="btn-proximo" onclick="nextSlide()" title="Próximo slide (→)">Próximo ▶</button>
+    <div id="barra-progresso">
+      <div id="progresso-preenchimento"></div>
+    </div>
+  </nav>
+
+  <!-- ===== ESTILOS PARA IMPRESSÃO ===== -->
+  <style>
+    @media print {
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        page-break-inside: avoid;
+        min-height: 100vh;
+        break-after: page;
+      }
+      .slide.ativo {
+        display: flex !important;
+      }
+      .slide-nav {
+        display: none !important;
+      }
+      body {
+        background: white !important;
+      }
+    }
+  </style>
+
+  <!-- ===== JAVASCRIPT DE NAVEGAÇÃO ===== -->
+  <script>
+    (function () {
+      'use strict';
+
+      var slides = document.querySelectorAll('.slide');
+      var totalSlides = slides.length;
+      var currentSlide = 0;
+
+      var contador = document.getElementById('contador');
+      var progresso = document.getElementById('progresso-preenchimento');
+      var btnAnterior = document.getElementById('btn-anterior');
+      var btnProximo = document.getElementById('btn-proximo');
+
+      function showSlide(n) {
+        // Limita o índice ao intervalo válido
+        if (n < 0) n = 0;
+        if (n >= totalSlides) n = totalSlides - 1;
+        currentSlide = n;
+
+        // Remove 'ativo' de todos e adiciona ao slide atual
+        for (var i = 0; i < totalSlides; i++) {
+          slides[i].classList.remove('ativo');
+        }
+        slides[currentSlide].classList.add('ativo');
+
+        // Atualiza contador
+        contador.textContent = (currentSlide + 1) + ' / ' + totalSlides;
+
+        // Atualiza barra de progresso
+        var percentual = ((currentSlide + 1) / totalSlides) * 100;
+        progresso.style.width = percentual + '%';
+
+        // Atualiza estado dos botões
+        btnAnterior.disabled = currentSlide === 0;
+        btnProximo.disabled = currentSlide === totalSlides - 1;
+      }
+
+      function nextSlide() {
+        showSlide(currentSlide + 1);
+      }
+
+      function prevSlide() {
+        showSlide(currentSlide - 1);
+      }
+
+      // Expor funções globalmente para os botões onclick
+      window.nextSlide = nextSlide;
+      window.prevSlide = prevSlide;
+
+      // Navegação por teclado
+      document.addEventListener('keydown', function (e) {
+        switch (e.key) {
+          case 'ArrowRight':
+          case 'ArrowDown':
+            e.preventDefault();
+            nextSlide();
+            break;
+          case 'ArrowLeft':
+          case 'ArrowUp':
+            e.preventDefault();
+            prevSlide();
+            break;
+          case 'Home':
+            e.preventDefault();
+            showSlide(0);
+            break;
+          case 'End':
+            e.preventDefault();
+            showSlide(totalSlides - 1);
+            break;
+        }
+      });
+
+      // Inicializa no primeiro slide
+      showSlide(0);
+    })();
+  </script>
+
+</body>
+</html>

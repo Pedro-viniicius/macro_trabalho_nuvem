@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP2 — Guia de Estudo e Defesa · Macro-Finanças BCB</title>
+<style>
+  :root{
+    --azul:#0B3D91; --azul-esc:#082f70; --verde:#1B8A5A; --verde-esc:#136443;
+    --ouro:#D4AF37; --ouro-esc:#b8901f;
+    --tinta:#111827; --tinta2:#374151; --cinza:#6b7280; --linha:#e5e7eb;
+    --fundo:#f4f6fb; --card:#ffffff; --suave:#f8fafc;
+    --ok:#137a43; --ok-bg:#e7f6ee; --alerta:#9a6b00; --alerta-bg:#fdf4dd;
+    --risco:#9b1c1c; --risco-bg:#fdecec; --info:#0b4a91; --info-bg:#e8f0fb;
+    --sombra:0 1px 3px rgba(16,24,40,.08),0 1px 2px rgba(16,24,40,.06);
+    --sombra-md:0 6px 18px rgba(16,24,40,.10);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--tinta);background:var(--fundo);line-height:1.62;font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* ---------- Cabeçalho ---------- */
+  header.capa{
+    background:linear-gradient(135deg,var(--azul) 0%,var(--azul-esc) 55%,#061f4d 100%);
+    color:#fff;padding:56px 24px 64px;position:relative;overflow:hidden;
+  }
+  header.capa::after{
+    content:"";position:absolute;right:-80px;bottom:-80px;width:340px;height:340px;
+    background:radial-gradient(circle,rgba(212,175,55,.25),transparent 65%);border-radius:50%;
+  }
+  .capa-wrap{max-width:1040px;margin:0 auto;position:relative;z-index:1}
+  .eyebrow{display:inline-block;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;
+    font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    padding:6px 12px;border-radius:999px;margin-bottom:18px}
+  header.capa h1{font-size:2.15rem;line-height:1.18;margin:.1em 0 .35em;font-weight:800}
+  header.capa .sub{font-size:1.08rem;color:#dbe6ff;max-width:760px}
+  .capa-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+    border-radius:10px;padding:9px 13px;font-size:.86rem}
+  .chip b{color:var(--ouro);font-weight:700}
+  .status-geral{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+  .status-pill{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.95);
+    color:var(--tinta);border-radius:12px;padding:12px 16px;font-weight:600;box-shadow:var(--sombra-md);font-size:.9rem}
+  .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .dot.v{background:var(--verde)} .dot.a{background:var(--ouro)} .dot.r{background:#dc2626}
+
+  /* ---------- Layout ---------- */
+  .container{max-width:1040px;margin:0 auto;padding:0 24px}
+  main{padding:38px 0 80px}
+
+  /* ---------- Navegação ---------- */
+  nav.toc{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(160%) blur(8px);border-bottom:1px solid var(--linha);box-shadow:var(--sombra)}
+  nav.toc .container{display:flex;align-items:center;gap:14px;padding:10px 24px;overflow-x:auto}
+  nav.toc strong{color:var(--azul);white-space:nowrap;font-size:.85rem}
+  nav.toc a{color:var(--tinta2);text-decoration:none;font-size:.82rem;white-space:nowrap;
+    padding:5px 9px;border-radius:7px}
+  nav.toc a:hover{background:var(--info-bg);color:var(--azul)}
+
+  /* ---------- Seções ---------- */
+  section{background:var(--card);border:1px solid var(--linha);border-radius:var(--radius);
+    padding:30px 32px;margin:22px 0;box-shadow:var(--sombra);scroll-margin-top:64px}
+  section > h2{font-size:1.5rem;margin:0 0 4px;color:var(--azul);font-weight:800;
+    display:flex;align-items:baseline;gap:12px}
+  .num{background:var(--azul);color:#fff;font-size:.82rem;font-weight:700;border-radius:8px;
+    min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  section > h2 + .lead{color:var(--cinza);margin:.2em 0 1.1em;font-size:.98rem}
+  h3{font-size:1.12rem;color:var(--verde-esc);margin:1.5em 0 .5em}
+  h4{font-size:1rem;margin:1.2em 0 .4em;color:var(--tinta)}
+  p{margin:.6em 0}
+  ul,ol{margin:.5em 0 .9em;padding-left:1.35em}
+  li{margin:.28em 0}
+  a{color:var(--azul)}
+  code{font-family:"SF Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+    background:#eef1f7;color:#1e293b;padding:.12em .4em;border-radius:5px;font-size:.86em}
+  .path{font-family:ui-monospace,monospace;font-size:.82em;background:#eaf7f0;color:var(--verde-esc);
+    padding:.1em .42em;border-radius:5px;border:1px solid #cdeede;white-space:nowrap}
+
+  /* ---------- Tabelas ---------- */
+  .tabela-wrap{overflow-x:auto;margin:1em 0;border:1px solid var(--linha);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+  th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--linha);vertical-align:top}
+  th{background:var(--suave);color:var(--tinta);font-weight:700;font-size:.82rem;
+    text-transform:uppercase;letter-spacing:.03em}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fafbff}
+  td .path{white-space:normal}
+
+  /* ---------- Badges de status ---------- */
+  .b{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .b.ok{background:var(--ok-bg);color:var(--ok)}
+  .b.al{background:var(--alerta-bg);color:var(--alerta)}
+  .b.no{background:var(--risco-bg);color:var(--risco)}
+  .b.in{background:var(--info-bg);color:var(--info)}
+
+  /* ---------- Callouts ---------- */
+  .callout{border-radius:12px;padding:15px 18px;margin:1.1em 0;border:1px solid;display:flex;gap:12px}
+  .callout .ic{font-size:1.15rem;line-height:1.4;flex:none}
+  .callout.ok{background:var(--ok-bg);border-color:#bfe6cf}
+  .callout.al{background:var(--alerta-bg);border-color:#f0dca6}
+  .callout.no{background:var(--risco-bg);border-color:#f3c4c4}
+  .callout.in{background:var(--info-bg);border-color:#c6dbf6}
+  .callout p{margin:.2em 0}
+  .callout b{color:inherit}
+
+  /* ---------- Cards ---------- */
+  .grid{display:grid;gap:16px;margin:1.1em 0}
+  .grid.c2{grid-template-columns:repeat(2,1fr)}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .card{background:var(--suave);border:1px solid var(--linha);border-radius:12px;padding:16px 18px}
+  .card h4{margin:.1em 0 .4em;color:var(--azul)}
+  .card .k{font-size:1.7rem;font-weight:800;color:var(--verde-esc);line-height:1}
+  .card small{color:var(--cinza)}
+
+  /* ---------- Blocos de código ---------- */
+  pre{background:#0f172a;color:#e2e8f0;padding:15px 17px;border-radius:11px;overflow-x:auto;
+    font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:.83rem;line-height:1.55;margin:.9em 0}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  .tok-c{color:#7d8ba1} /* comentário */
+  .tok-k{color:#7cc4ff} /* chave/keyword */
+  .tok-s{color:#a5e6a5} /* string */
+  .tok-m{color:#f0b866} /* método/verbo */
+
+  /* ---------- Diagrama de arquitetura (CSS) ---------- */
+  .diagrama{border:1px dashed var(--azul);border-radius:16px;padding:22px;margin:1.2em 0;
+    background:linear-gradient(180deg,#fbfdff,#f2f6ff)}
+  .compose-box{border:2px dashed var(--verde);border-radius:14px;padding:16px 14px 20px;position:relative;
+    background:rgba(27,138,90,.04)}
+  .compose-tag{position:absolute;top:-12px;left:16px;background:var(--verde);color:#fff;
+    font-size:.74rem;font-weight:700;padding:3px 12px;border-radius:999px}
+  .flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;justify-content:center}
+  .node{flex:1 1 130px;min-width:120px;border-radius:12px;padding:12px 12px;text-align:center;
+    color:#fff;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:3px;justify-content:center}
+  .node .t{font-weight:700;font-size:.92rem}
+  .node .d{font-size:.72rem;opacity:.92;line-height:1.3}
+  .node.fonte{background:#475569} .node.etl{background:var(--verde)}
+  .node.db{background:var(--ouro);color:#3d2f05} .node.api{background:var(--verde-esc)}
+  .node.front{background:var(--azul)} .node.user{background:#334155}
+  .arrow{align-self:center;color:var(--azul);font-weight:800;font-size:1.35rem;flex:none;padding:0 2px}
+  .arrow.small{font-size:1rem}
+  .leg{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:.8rem;color:var(--tinta2)}
+  .leg span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:13px;height:13px;border-radius:4px;display:inline-block}
+
+  /* ---------- Rubrica / medidor ---------- */
+  .meter{height:9px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:6px}
+  .meter > i{display:block;height:100%;border-radius:999px}
+  .m-exc{background:linear-gradient(90deg,var(--verde),#25b877)}
+  .m-bom{background:linear-gradient(90deg,#3b82f6,#60a5fa)}
+  .m-ins{background:linear-gradient(90deg,#dc2626,#f87171)}
+
+  /* ---------- Q&A ---------- */
+  details{border:1px solid var(--linha);border-radius:11px;margin:9px 0;background:var(--suave);overflow:hidden}
+  details[open]{box-shadow:var(--sombra)}
+  summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--azul);list-style:none;
+    display:flex;gap:10px;align-items:flex-start}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"Q";background:var(--azul);color:#fff;font-size:.7rem;font-weight:800;
+    width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+  details[open] summary{border-bottom:1px solid var(--linha)}
+  details .resp{padding:13px 16px 16px 16px}
+  details .resp p{margin:.35em 0}
+
+  /* ---------- Checklist ---------- */
+  .check li{list-style:none;position:relative;padding-left:30px;margin:.42em 0}
+  .check{padding-left:0}
+  .check li::before{content:"";position:absolute;left:0;top:4px;width:17px;height:17px;border-radius:5px;
+    border:2px solid var(--cinza)}
+  .check.done li::before{content:"✓";border-color:var(--verde);background:var(--verde);color:#fff;
+    font-size:.72rem;font-weight:800;text-align:center;line-height:15px}
+  .check.warn li::before{border-color:var(--ouro-esc);background:var(--alerta-bg)}
+  .check.crit li::before{border-color:var(--risco);background:var(--risco-bg)}
+
+  /* ---------- Roteiro ---------- */
+  .roteiro{counter-reset:step}
+  .fala{border-left:4px solid var(--verde);background:var(--suave);border-radius:0 12px 12px 0;
+    padding:13px 18px;margin:12px 0;position:relative}
+  .fala h4{margin:.1em 0 .35em;color:var(--verde-esc)}
+  .fala .quote{color:var(--tinta2);font-style:italic}
+
+  .kbd{font-family:ui-monospace,monospace;background:#1f2937;color:#e5e7eb;padding:1px 7px;border-radius:5px;font-size:.82em}
+  hr.sep{border:none;border-top:1px solid var(--linha);margin:1.6em 0}
+  .foot{max-width:1040px;margin:0 auto;padding:30px 24px 60px;color:var(--cinza);font-size:.85rem;text-align:center}
+  .foot b{color:var(--tinta2)}
+
+  @media (max-width:760px){
+    header.capa h1{font-size:1.6rem}
+    section{padding:22px 18px}
+    .grid.c2,.grid.c3{grid-template-columns:1fr}
+    .flow{flex-direction:column}
+    .arrow{transform:rotate(90deg)}
+    nav.toc{display:none}
+  }
+  @media print{
+    nav.toc{display:none} body{background:#fff}
+    section{box-shadow:none;border-color:#ccc;break-inside:avoid}
+    details{break-inside:avoid} details:not([open]) .resp{display:block}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ CAPA ============================ -->
+<header class="capa" id="topo">
+  <div class="capa-wrap">
+    <span class="eyebrow">GCT0149 · Fundamentos de Computação em Nuvem · 2026/1</span>
+    <h1>TP2 — Arquitetura de Serviços em Nuvem com API, Docker e ETL</h1>
+    <p class="sub">Guia completo de <b>estudo e defesa</b> do projeto
+      <b>Macro-Finanças BCB</b> — um painel que coleta, trata, armazena, expõe e visualiza
+      indicadores macroeconômicos públicos do Banco Central do Brasil.</p>
+
+    <div class="capa-meta">
+      <span class="chip"><b>Tema:</b> Painel de indicadores macroeconômicos (BCB / API SGS)</span>
+      <span class="chip"><b>Stack:</b> FastAPI · PostgreSQL · React/Vite · Nginx · Docker Compose</span>
+      <span class="chip"><b>Fonte pública:</b> Dados Abertos do Banco Central (SGS)</span>
+    </div>
+
+    <div class="status-geral">
+      <span class="status-pill"><span class="dot v"></span> 10 de 10 requisitos obrigatórios atendidos</span>
+      <span class="status-pill"><span class="dot v"></span> Implantado e no ar na AWS (EC2 + Docker Compose)</span>
+      <span class="status-pill"><span class="dot v"></span> Variante viva na Vercel como evidência complementar</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ NAV ============================ -->
+<nav class="toc">
+  <div class="container">
+    <strong>Índice</strong>
+    <a href="#s2">Resumo</a>
+    <a href="#s3">Requisitos</a>
+    <a href="#s4">Atendimento</a>
+    <a href="#s5">Arquitetura</a>
+    <a href="#s6">Fluxo</a>
+    <a href="#s7">API REST</a>
+    <a href="#s8">ETL</a>
+    <a href="#s9">Banco</a>
+    <a href="#s10">Docker</a>
+    <a href="#s11">Swagger</a>
+    <a href="#s12">Interface</a>
+    <a href="#s13">AWS</a>
+    <a href="#s14">README</a>
+    <a href="#s15">Notas</a>
+    <a href="#s16">Roteiro</a>
+    <a href="#s17">Perguntas</a>
+    <a href="#s18">Riscos</a>
+    <a href="#s19">Comandos</a>
+    <a href="#s20">Indicadores</a>
+    <a href="#s21">Fonte BCB</a>
+    <a href="#s22">Como rodar</a>
+    <a href="#s23">Forças</a>
+    <a href="#s24">Checklist</a>
+    <a href="#s25">Conclusão</a>
+  </div>
+</nav>
+
+<main>
+<div class="container">
+
+  <!-- =================== 2. RESUMO EXECUTIVO =================== -->
+  <section id="s2">
+    <h2><span class="num">2</span> Resumo executivo</h2>
+    <p class="lead">O que o sistema faz, que problema resolve e como cumpre o TP2 — em linguagem simples.</p>
+
+    <p><b>O problema.</b> Dados macroeconômicos oficiais (inflação, juros, câmbio, atividade,
+    emprego) existem, mas ficam <b>dispersos e em formatos técnicos</b> (uma API de séries
+    temporais, com datas em <code>dd/mm/aaaa</code> e valores como texto). Para uma pessoa comum
+    — ou para um gestor que precisa decidir rápido — é difícil consultar e interpretar.</p>
+
+    <p><b>A solução.</b> O <b>Macro-Finanças BCB</b> transforma esses dados em um
+    <b>painel confiável, atualizado e fácil de ler</b>. Com <b>um único comando</b>
+    (<code>docker compose up</code>) sobem quatro peças que trabalham juntas:</p>
+    <ol>
+      <li>um <b>pipeline de ETL</b> em Python que <b>coleta</b> as séries reais da API pública do
+        Banco Central, <b>trata</b> (datas e números) e <b>grava</b> no banco;</li>
+      <li>um <b>banco PostgreSQL</b> que <b>persiste</b> os dados históricos;</li>
+      <li>uma <b>API REST</b> documentada (FastAPI) que <b>expõe</b> catálogo, séries e resumos;</li>
+      <li>um <b>painel web</b> (React) que <b>consome apenas a API</b> e mostra cards e gráficos.</li>
+    </ol>
+
+    <p><b>Por que atende ao TP2.</b> O trabalho pede exatamente esse encadeamento —
+    <b>API pública → ETL → banco → API REST documentada → interface web</b>, tudo em
+    <b>containers Docker orquestrados por Docker Compose</b>, com <b>diagrama de arquitetura</b>,
+    <b>Swagger/OpenAPI</b> e <b>README</b>. Todos esses itens existem e estão evidenciados neste guia.</p>
+
+    <div class="callout in">
+      <span class="ic">🎯</span>
+      <div>
+        <p><b>Frase de 30 segundos para o professor:</b> “É um painel que pega os dados oficiais
+        do Banco Central por uma API pública, passa por um ETL em Python que limpa e grava num
+        PostgreSQL, expõe tudo numa API REST documentada com Swagger, e mostra num painel React —
+        todos os serviços em Docker, orquestrados por um único <code>docker compose up</code>.”</p>
+      </div>
+    </div>
+
+    <div class="grid c3">
+      <div class="card"><div class="k">4</div><small>serviços orquestrados (banco, API, ETL e interface)</small></div>
+      <div class="card"><div class="k">8</div><small>indicadores reais coletados do BCB (SGS)</small></div>
+      <div class="card"><div class="k">7</div><small>endpoints REST documentados no Swagger</small></div>
+    </div>
+  </section>
+
+  <!-- =================== 3. O QUE O PROFESSOR COBRA =================== -->
+  <section id="s3">
+    <h2><span class="num">3</span> O que o professor está cobrando</h2>
+    <p class="lead">Cada exigência do enunciado explicada em português claro — para você saber
+    <em>o que</em> defender e <em>por quê</em>.</p>
+
+    <div class="grid c2">
+      <div class="card"><h4>1. API pública</h4><p>Os dados não podem ser inventados: precisam vir
+        de uma <b>fonte pública real</b>. Aqui é a <b>API SGS do Banco Central</b>.</p></div>
+      <div class="card"><h4>2. ETL</h4><p>Um processo que <b>E</b>xtrai (coleta), <b>T</b>ransforma
+        (limpa/converte) e <b>L</b>oad (grava) os dados. É o “coração” do tratamento.</p></div>
+      <div class="card"><h4>3. Banco de dados</h4><p>Os dados tratados precisam ser
+        <b>persistidos</b> (guardados) — não podem existir só na memória.</p></div>
+      <div class="card"><h4>4. API REST</h4><p>Uma interface HTTP padronizada (GET/POST…) que
+        <b>expõe os dados</b> para quem quiser consumir (a interface web, por exemplo).</p></div>
+      <div class="card"><h4>5. Swagger/OpenAPI</h4><p><b>Documentação interativa</b> da API,
+        listando endpoints, parâmetros e formatos. <b>Obrigatória</b> na rubrica.</p></div>
+      <div class="card"><h4>6. Interface web</h4><p>Uma tela que <b>consome a API</b> e mostra os
+        dados de forma amigável (cards, gráficos).</p></div>
+      <div class="card"><h4>7. Docker</h4><p>Cada serviço empacotado em um <b>container</b>, para
+        rodar igual em qualquer máquina.</p></div>
+      <div class="card"><h4>8. Docker Compose</h4><p>Um arquivo que <b>orquestra</b> todos os
+        containers juntos, com <b>um comando só</b>.</p></div>
+      <div class="card"><h4>9. AWS</h4><p>A solução deve ser <b>implantável/implantada</b> em
+        nuvem AWS (ex.: EC2, RDS).</p></div>
+      <div class="card"><h4>10. Diagrama de arquitetura</h4><p>Um desenho mostrando os
+        <b>componentes e o fluxo</b> de dados entre eles.</p></div>
+      <div class="card"><h4>11. README</h4><p>Documento com <b>instruções de execução</b> claras
+        (como subir, como usar, variáveis, etc.).</p></div>
+      <div class="card"><h4>12. Interface ≠ banco direto</h4><p>Regra de arquitetura: a interface
+        <b>nunca</b> fala com o banco; sempre passa pela API.</p></div>
+    </div>
+  </section>
+
+  <!-- =================== 4. COMO ATENDE CADA REQUISITO =================== -->
+  <section id="s4">
+    <h2><span class="num">4</span> Como o projeto atende cada requisito</h2>
+    <p class="lead">Tabela requisito × onde aparece × evidência × status. Legenda:
+      <span class="b ok">Atende</span> <span class="b al">Confirmar ao vivo</span></p>
+
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Requisito</th><th>Onde aparece</th><th>Evidência</th><th>Status</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>1. Consome API pública</td>
+            <td>ETL coleta séries do SGS</td>
+            <td><span class="path">backend/app/services/etl_service.py</span> · <span class="path">backend/app/catalog.py</span></td>
+            <td><span class="b ok">Atende</span></td>
+            <td>8 séries reais do Banco Central (SGS). Só metadados ficam no código; os valores vêm da API.</td>
+          </tr>
+          <tr>
+            <td>2. Pipeline ETL</td>
+            <td>Serviço <code>etl</code> e endpoint</td>
+            <td><span class="path">etl_service.py</span> · serviço <code>etl</code> em <span class="path">docker-compose.yml</span> · <code>POST /api/etl/executar</code></td>
+            <td><span class="b ok">Atende</span></td>
+            <td>Extração, transformação e carga completas, com tentativas, espera progressiva e inserção/atualização idempotente.</td>
+          </tr>
+          <tr>
+            <td>3. Armazena em banco</td>
+            <td>PostgreSQL + volume</td>
+            <td><span class="path">db/init.sql</span> · <span class="path">backend/app/models.py</span> · volume <code>dados_postgres</code></td>
+            <td><span class="b ok">Atende</span></td>
+            <td>3 tabelas; <code>UNIQUE(indicator_id,date)</code>; índices; dados persistem entre reinícios.</td>
+          </tr>
+          <tr>
+            <td>4. API REST documentada</td>
+            <td>FastAPI</td>
+            <td><span class="path">backend/app/main.py</span> · <span class="path">routers/indicadores.py</span> · <span class="path">routers/etl.py</span></td>
+            <td><span class="b ok">Atende</span></td>
+            <td>7 endpoints; respostas JSON em pt-BR; validação Pydantic.</td>
+          </tr>
+          <tr>
+            <td>5. Interface web consome API</td>
+            <td>Painel React</td>
+            <td><span class="path">frontend/src/api.js</span> · <span class="path">frontend/src/pages/Dashboard.jsx</span></td>
+            <td><span class="b ok">Atende</span></td>
+            <td>Consome somente <code>/api</code>, por caminhos relativos.</td>
+          </tr>
+          <tr>
+            <td>6. Docker</td>
+            <td>2 Dockerfiles</td>
+            <td><span class="path">backend/Dockerfile</span> · <span class="path">frontend/Dockerfile</span> (multiestágio)</td>
+            <td><span class="b ok">Atende</span></td>
+            <td>Back-end Python 3.12; construção Vite servida pelo Nginx.</td>
+          </tr>
+          <tr>
+            <td>7. Docker Compose</td>
+            <td>Orquestração</td>
+            <td><span class="path">docker-compose.yml</span></td>
+            <td><span class="b ok">Atende</span></td>
+            <td>4 serviços; verificações de saúde; <code>depends_on: service_healthy</code>; volume.</td>
+          </tr>
+          <tr>
+            <td>8. Implantação na AWS</td>
+            <td>EC2 + Docker Compose (no ar)</td>
+            <td>EC2 <code>i-0aa83b3c4395c38de</code> · <code>http://98.91.241.246/</code> · <span class="path">README.md</span> §12</td>
+            <td><span class="b ok">Atende</span></td>
+            <td><b>Implantado e testado ao vivo</b> na AWS (conta de laboratório): frontend, API, Swagger e ETL rodando na nuvem. Ver seção 13. Obs.: por ser lab temporário, a URL responde enquanto a instância estiver ligada.</td>
+          </tr>
+          <tr>
+            <td>9. Diagrama de arquitetura</td>
+            <td>Documento dedicado</td>
+            <td><span class="path">docs/arquitetura.md</span> (Mermaid + ASCII)</td>
+            <td><span class="b ok">Atende</span></td>
+            <td>Diagrama de componentes + diagrama de sequência do fluxo.</td>
+          </tr>
+          <tr>
+            <td>10. README com execução</td>
+            <td>Raiz do projeto</td>
+            <td><span class="path">README.md</span> (16 seções)</td>
+            <td><span class="b ok">Atende</span></td>
+            <td>Passo a passo local, ETL, Swagger, variáveis, troubleshooting.</td>
+          </tr>
+          <tr>
+            <td>11. Interface não acessa o banco</td>
+            <td>Proxy Nginx</td>
+            <td><span class="path">frontend/nginx.conf</span> (<code>/api → backend:8000</code>) · <span class="path">frontend/src/api.js</span></td>
+            <td><span class="b ok">Atende</span></td>
+            <td>Navegador só fala com o Nginx/API; a porta do banco não é exposta externamente.</td>
+          </tr>
+          <tr>
+            <td>12. Swagger/OpenAPI (obrigatório)</td>
+            <td>FastAPI automático</td>
+            <td><code>/docs</code> · <code>/redoc</code> · <code>/openapi.json</code> · <span class="path">docs/img/swagger.png</span></td>
+            <td><span class="b ok">Atende</span></td>
+            <td>Gerado automaticamente, com tags, <code>summary</code> e schemas.</td>
+          </tr>
+          <tr>
+            <td>13. docker-compose.yml funcional (obrigatório)</td>
+            <td>Raiz do projeto</td>
+            <td><span class="path">docker-compose.yml</span></td>
+            <td><span class="b al">Confirmar ao vivo</span></td>
+            <td>Estrutura correta e validada localmente segundo o README; <b>rode antes de apresentar</b> para ter a evidência fresca.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout ok">
+      <span class="ic">✅</span>
+      <div><p><b>Todos os requisitos atendidos com evidência</b>, incluindo o <b>8 (AWS)</b> — agora
+      <b>implantado e no ar</b> (seção 13). Atenção prática: por ser um laboratório temporário,
+      <b>ligue a instância EC2 antes de apresentar</b> para a URL pública responder.</p></div>
+    </div>
+  </section>
+
+  <!-- =================== 5. ARQUITETURA =================== -->
+  <section id="s5">
+    <h2><span class="num">5</span> Arquitetura geral da solução</h2>
+    <p class="lead">Componentes, responsabilidades e o diagrama do fluxo — envolto por Docker Compose.</p>
+
+    <div class="diagrama">
+      <div class="compose-box">
+        <span class="compose-tag">🐳 Docker Compose — mesma rede interna</span>
+        <div class="flow">
+          <div class="node fonte"><span class="t">API Pública</span><span class="d">SGS · Banco Central<br>api.bcb.gov.br</span></div>
+          <span class="arrow">→</span>
+          <div class="node etl"><span class="t">Serviço ETL</span><span class="d">Python · httpx<br>extrai · trata · grava</span></div>
+          <span class="arrow">→</span>
+          <div class="node db"><span class="t">Banco de Dados</span><span class="d">PostgreSQL 16<br>volume persistente</span></div>
+          <span class="arrow">→</span>
+          <div class="node api"><span class="t">API REST</span><span class="d">FastAPI · :8000<br>Swagger em /docs</span></div>
+          <span class="arrow">→</span>
+          <div class="node front"><span class="t">Interface Web</span><span class="d">React+Nginx · :80<br>consome /api</span></div>
+        </div>
+      </div>
+      <div class="flow" style="margin-top:14px">
+        <span class="arrow small">↓</span>
+        <div class="node user" style="flex:0 1 220px"><span class="t">👤 Usuário (Navegador)</span><span class="d">acessa o painel na porta 80</span></div>
+      </div>
+      <div class="leg">
+        <span><i class="sw" style="background:#475569"></i> Fonte pública (externa)</span>
+        <span><i class="sw" style="background:var(--verde)"></i> ETL / API (back-end)</span>
+        <span><i class="sw" style="background:var(--ouro)"></i> Banco de dados</span>
+        <span><i class="sw" style="background:var(--azul)"></i> Interface web</span>
+      </div>
+    </div>
+
+    <p><b>Detalhe importante:</b> o <b>Nginx</b> da interface faz <b>proxy reverso</b> de
+    <code>/api</code>, <code>/health</code> e <code>/docs</code> para o back-end. Assim o navegador
+    usa <b>caminhos relativos</b> e funciona igual em local e na nuvem, sem URL fixa nem problema
+    de CORS. Evidência: <span class="path">frontend/nginx.conf</span>.</p>
+
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Camada</th><th>Tecnologia</th><th>Responsabilidade</th><th>Evidência</th></tr></thead>
+        <tbody>
+          <tr><td>Interface web</td><td>React 18 · Vite · Recharts · Nginx</td><td>Painel responsivo; consome <b>apenas</b> a API REST</td><td><span class="path">frontend/src/</span></td></tr>
+          <tr><td>API REST</td><td>FastAPI · Uvicorn · Pydantic</td><td>Expõe indicadores, séries e resumos; Swagger; dispara ETL</td><td><span class="path">backend/app/main.py</span></td></tr>
+          <tr><td>ETL</td><td>Python · httpx</td><td>Coleta, normaliza e carrega as séries do BCB</td><td><span class="path">backend/app/services/etl_service.py</span></td></tr>
+          <tr><td>Banco de dados</td><td>PostgreSQL 16 · SQLAlchemy 2.0</td><td>Persiste indicadores, séries e histórico de ETL</td><td><span class="path">backend/app/models.py</span> · <span class="path">db/init.sql</span></td></tr>
+          <tr><td>Fonte</td><td>API SGS do BCB</td><td>Dados públicos oficiais</td><td><span class="path">backend/app/catalog.py</span></td></tr>
+          <tr><td>Infraestrutura</td><td>Docker · Docker Compose</td><td>Empacota e executa todos os serviços</td><td><span class="path">docker-compose.yml</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><small>Diagrama oficial do projeto (Mermaid + ASCII): <span class="path">docs/arquitetura.md</span>.</small></p>
+  </section>
+
+  <!-- =================== 6. FLUXO DE DADOS =================== -->
+  <section id="s6">
+    <h2><span class="num">6</span> Fluxo de dados explicado</h2>
+    <p class="lead">Do dado bruto na API pública até o gráfico na tela — passo a passo.</p>
+
+    <h3>Etapa A — Carga (ETL)</h3>
+    <ol>
+      <li><b>Extração (Extract).</b> O ETL monta a URL do SGS para cada indicador e faz
+        <code>GET</code> na API do BCB. Séries diárias (Selic, câmbio) são baixadas em
+        <b>janelas de 9 anos</b> (limite da API), com <b>tentativas e espera progressiva</b> se a rede falhar.
+        Evidência: <span class="path">etl_service.py</span> · funções <code>_janelas</code>,
+        <code>_requisitar</code>, <code>coletar_serie</code>.</li>
+      <li><b>Transformação (Transform).</b> Converte a data de <code>dd/mm/aaaa</code> para
+        objeto <code>date</code> e o valor de texto para <code>Decimal</code>; descarta valores
+        vazios/ inválidos e <b>deduplica</b> por data. Funções <code>_parse_data</code> e
+        <code>_parse_valor</code>.</li>
+      <li><b>Carga (Load).</b> Grava em lotes na tabela <code>indicator_values</code> com
+        <b>inserção/atualização idempotente</b> (<code>ON CONFLICT (indicator_id, date) DO UPDATE</code>) — pode
+        reexecutar sem duplicar. Registra a execução em <code>etl_runs</code>. Função
+        <code>_gravar_valores</code> / <code>executar_etl</code>.</li>
+    </ol>
+
+    <h3>Etapa B — Uso do painel</h3>
+    <ol>
+      <li>O usuário abre <code>http://host/</code> → o <b>Nginx</b> entrega o HTML/JS do React.</li>
+      <li>O React chama <code>GET /api/indicadores/&lt;codigo&gt;/series</code> (caminho relativo).</li>
+      <li>O <b>Nginx</b> faz proxy para <code>backend:8000</code>.</li>
+      <li>A <b>API</b> faz <code>SELECT</code> no PostgreSQL (via SQLAlchemy) e devolve <b>JSON em pt-BR</b>.</li>
+      <li>O React converte os valores para número e <b>renderiza o gráfico</b> (Recharts).</li>
+    </ol>
+
+    <div class="callout in"><span class="ic">🔁</span><div><p><b>Idempotência (palavra que impressiona):</b>
+      rodar o ETL de novo <b>não duplica</b> dados, porque a chave <code>(indicator_id, date)</code>
+      faz o banco atualizar em vez de inserir de novo.</p></div></div>
+  </section>
+
+  <!-- =================== 7. API REST =================== -->
+  <section id="s7">
+    <h2><span class="num">7</span> Explicação técnica da API REST</h2>
+    <p class="lead">O que é REST, quais endpoints existem e por que a API é separada da interface.</p>
+
+    <p><b>O que é REST.</b> É um estilo de API sobre HTTP em que cada <b>recurso</b> (ex.: um
+    indicador) tem uma <b>URL</b> e é manipulado por <b>verbos</b> padrão: <code>GET</code>
+    (ler), <code>POST</code> (criar/acionar), <code>PUT</code> (atualizar), <code>DELETE</code>
+    (remover). As respostas são <b>JSON</b> e <b>sem estado</b> (cada requisição é independente).</p>
+
+    <h3>Endpoints existentes neste projeto</h3>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Método</th><th>Rota</th><th>O que faz</th><th>Evidência</th></tr></thead>
+        <tbody>
+          <tr><td><span class="b in">GET</span></td><td><code>/health</code></td><td>Status da API + conexão com o banco</td><td><span class="path">main.py</span></td></tr>
+          <tr><td><span class="b in">GET</span></td><td><code>/</code></td><td>Redireciona para o Swagger (<code>/docs</code>)</td><td><span class="path">main.py</span></td></tr>
+          <tr><td><span class="b in">GET</span></td><td><code>/api/indicadores</code></td><td>Lista o catálogo de indicadores (metadados)</td><td><span class="path">routers/indicadores.py</span></td></tr>
+          <tr><td><span class="b in">GET</span></td><td><code>/api/indicadores/{codigo}</code></td><td>Metadados de um indicador (slug ou código SGS)</td><td><span class="path">routers/indicadores.py</span></td></tr>
+          <tr><td><span class="b in">GET</span></td><td><code>/api/indicadores/{codigo}/series</code></td><td>Série histórica (filtros <code>inicio</code>/<code>fim</code>)</td><td><span class="path">routers/indicadores.py</span></td></tr>
+          <tr><td><span class="b in">GET</span></td><td><code>/api/indicadores/{codigo}/resumo</code></td><td>Último valor, variação e estatísticas (mín/máx/média)</td><td><span class="path">routers/indicadores.py</span></td></tr>
+          <tr><td><span class="b ok">POST</span></td><td><code>/api/etl/executar</code></td><td>Dispara o ETL (opcional <code>?codigo=</code>)</td><td><span class="path">routers/etl.py</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout al"><span class="ic">💬</span><div><p><b>Se o professor perguntar por PUT/DELETE:</b>
+      o domínio é de <b>séries oficiais somente-leitura</b> — não faz sentido o usuário
+      <em>editar</em> ou <em>apagar</em> um dado do Banco Central. Por isso usamos
+      <code>GET</code> (consulta) e <code>POST</code> (acionar o ETL). É uma decisão de projeto,
+      não uma limitação. Um CRUD completo (PUT/DELETE) seria fácil de adicionar sobre o mesmo modelo.</p></div></div>
+
+    <h3>Exemplo de requisição e resposta</h3>
+    <p><b>Listar o catálogo</b> — <code>GET /api/indicadores</code>:</p>
+<pre><code><span class="tok-c">// resposta 200 (JSON, campos em pt-BR)</span>
+[
+  {
+    <span class="tok-k">"codigo"</span>: <span class="tok-s">"selic"</span>,
+    <span class="tok-k">"codigo_sgs"</span>: <span class="tok-m">432</span>,
+    <span class="tok-k">"nome"</span>: <span class="tok-s">"Taxa Selic — Meta definida pelo Copom"</span>,
+    <span class="tok-k">"unidade"</span>: <span class="tok-s">"% ao ano"</span>,
+    <span class="tok-k">"frequencia"</span>: <span class="tok-s">"diária"</span>,
+    <span class="tok-k">"fonte"</span>: <span class="tok-s">"Banco Central do Brasil — SGS"</span>
+  }
+]</code></pre>
+
+    <p><b>Resumo de um indicador</b> — <code>GET /api/indicadores/selic/resumo</code>:</p>
+<pre><code><span class="tok-c">// resposta 200 (valores ilustrativos)</span>
+{
+  <span class="tok-k">"codigo"</span>: <span class="tok-s">"selic"</span>,
+  <span class="tok-k">"nome"</span>: <span class="tok-s">"Taxa Selic — Meta definida pelo Copom"</span>,
+  <span class="tok-k">"ultimo_valor"</span>: <span class="tok-s">"15.00"</span>,
+  <span class="tok-k">"ultima_data"</span>: <span class="tok-s">"2026-06-30"</span>,
+  <span class="tok-k">"variacao_absoluta"</span>: <span class="tok-s">"0.00"</span>,
+  <span class="tok-k">"minimo"</span>: <span class="tok-s">"2.00"</span>,
+  <span class="tok-k">"maximo"</span>: <span class="tok-s">"15.00"</span>,
+  <span class="tok-k">"total_pontos"</span>: <span class="tok-m">6500</span>
+}</code></pre>
+
+    <p><b>Disparar o ETL</b> — <code>POST /api/etl/executar?codigo=ipca</code>:</p>
+<pre><code><span class="tok-m">POST</span> /api/etl/executar?codigo=ipca
+<span class="tok-c">// resposta 200</span>
+{ <span class="tok-k">"id"</span>: <span class="tok-m">7</span>, <span class="tok-k">"status"</span>: <span class="tok-s">"sucesso"</span>,
+  <span class="tok-k">"mensagem"</span>: <span class="tok-s">"1/1 indicadores coletados; 380 registros."</span>,
+  <span class="tok-k">"registros_processados"</span>: <span class="tok-m">380</span> }</code></pre>
+
+    <h3>Por que a API é separada da interface</h3>
+    <ul>
+      <li><b>Segurança:</b> a credencial e a porta do banco ficam <b>escondidas atrás da API</b>;
+        o navegador nunca as vê.</li>
+      <li><b>Desacoplamento:</b> dá para trocar a interface (web, mobile) sem mexer no banco, e
+        vice-versa — todos falam o mesmo “contrato” REST.</li>
+      <li><b>Escalabilidade:</b> API e interface podem escalar de forma independente.</li>
+      <li><b>Regra do TP2 (requisito 11/12):</b> a <b>interface não pode acessar o banco
+        diretamente</b> — e aqui ele só conhece <code>/api</code>. Evidência:
+        <span class="path">frontend/src/api.js</span> + proxy em <span class="path">frontend/nginx.conf</span>.</li>
+    </ul>
+  </section>
+
+  <!-- =================== 8. ETL =================== -->
+  <section id="s8">
+    <h2><span class="num">8</span> Explicação técnica do ETL</h2>
+    <p class="lead">O “motor” de tratamento de dados — <span class="path">backend/app/services/etl_service.py</span>.</p>
+
+    <p><b>O que é ETL.</b> É a sigla de <b>E</b>xtract (extrair da fonte), <b>T</b>ransform
+    (limpar/converter) e <b>L</b>oad (gravar no destino). É como se organiza um pipeline de dados.</p>
+
+    <div class="grid c3">
+      <div class="card"><h4>E — Extração</h4><p>GET na API SGS por indicador, em <b>janelas de 9
+        anos</b> para séries diárias; <b>tentativas com espera progressiva</b>; <code>404</code> tratado
+        como “janela sem dados” (não é erro).</p></div>
+      <div class="card"><h4>T — Transformação</h4><p>Data <code>dd/mm/aaaa</code> → <code>date</code>;
+        valor texto → <code>Decimal</code>; descarta vazios/ inválidos; <b>deduplica</b> por data
+        (<code>dict</code> por data).</p></div>
+      <div class="card"><h4>L — Carga</h4><p>Insere em <b>lotes de 1000</b> com <b>inserção/atualização idempotente</b>
+        <code>ON CONFLICT (indicator_id,date)</code>; registra status em <code>etl_runs</code>.</p></div>
+    </div>
+
+    <h3>Qual API pública é consumida</h3>
+    <p>O <b>Sistema Gerenciador de Séries Temporais (SGS)</b> dos Dados Abertos do Banco Central:</p>
+<pre><code>https://api.bcb.gov.br/dados/serie/bcdata.sgs.<span class="tok-m">{codigo}</span>/dados
+     ?formato=json&dataInicial=dd/mm/aaaa&dataFinal=dd/mm/aaaa</code></pre>
+
+    <h3>Quais dados são extraídos (8 séries reais)</h3>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Slug</th><th>Indicador</th><th>SGS</th><th>Frequência</th><th>Unidade</th></tr></thead>
+        <tbody>
+          <tr><td><code>ipca</code></td><td>IPCA — inflação mensal</td><td>433</td><td>mensal</td><td>% ao mês</td></tr>
+          <tr><td><code>ipca-12m</code></td><td>IPCA acumulado 12 meses</td><td>13522</td><td>mensal</td><td>% em 12m</td></tr>
+          <tr><td><code>selic</code></td><td>Taxa Selic (meta Copom)</td><td>432</td><td>diária</td><td>% ao ano</td></tr>
+          <tr><td><code>cdi</code></td><td>CDI acumulado no mês</td><td>4391</td><td>mensal</td><td>% no mês</td></tr>
+          <tr><td><code>cambio-usd</code></td><td>Câmbio USD/BRL (venda)</td><td>1</td><td>diária</td><td>R$ / US$</td></tr>
+          <tr><td><code>ibc-br</code></td><td>IBC-Br (atividade)</td><td>24363</td><td>mensal</td><td>índice</td></tr>
+          <tr><td><code>desemprego</code></td><td>Desemprego (PNAD Contínua)</td><td>24369</td><td>mensal</td><td>% força trab.</td></tr>
+          <tr><td><code>igpm</code></td><td>IGP-M (FGV)</td><td>189</td><td>mensal</td><td>% ao mês</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><small>Fonte da verdade do catálogo: <span class="path">backend/app/catalog.py</span>.
+      Só os <b>metadados</b> ficam no código; os <b>valores</b> são sempre coletados da API.</small></p>
+
+    <h3>Tratamento de erros, duplicatas e dados inválidos (o que existe)</h3>
+    <ul>
+      <li><b>Falhas de rede:</b> até 3 tentativas com espera crescente (<code>etl_max_retries</code>).</li>
+      <li><b>Janela isolada com erro:</b> tolerada — o indicador só falha se <b>nenhuma</b> janela retornar dados.</li>
+      <li><b>Valores vazios/ inválidos:</b> ignorados em <code>_parse_valor</code> (retorna <code>None</code>).</li>
+      <li><b>Duplicatas:</b> evitadas por <code>dict</code> por data + <code>UNIQUE(indicator_id,date)</code> + inserção/atualização idempotente.</li>
+      <li><b>Auditoria:</b> cada execução vira uma linha em <code>etl_runs</code> com status
+        <code>sucesso</code>/<code>parcial</code>/<code>erro</code>.</li>
+    </ul>
+
+    <h3>O que poderia melhorar <span class="b in">recomendado</span></h3>
+    <ul>
+      <li>Agendamento automático (ex.: cron/APScheduler) para atualização diária — hoje é sob demanda.</li>
+      <li>Testes automatizados do ETL (conversão, janelas e inserção/atualização) — <b>não encontrado</b> no projeto.</li>
+      <li>Coleta assíncrona/paralela das 8 séries para reduzir o tempo total.</li>
+    </ul>
+  </section>
+
+  <!-- =================== 9. BANCO DE DADOS =================== -->
+  <section id="s9">
+    <h2><span class="num">9</span> Explicação técnica do banco de dados</h2>
+    <p class="lead">PostgreSQL 16 — modelado em <span class="path">backend/app/models.py</span> e criado por <span class="path">db/init.sql</span>.</p>
+
+    <p><b>Por que persistir.</b> Sem banco, os dados só existiriam em memória e sumiriam a cada
+    reinício. Persistindo, o painel responde <b>rápido</b> (lê do banco local em vez de bater na
+    API do BCB toda vez) e mantém o <b>histórico</b> completo. Os dados sobrevivem graças ao
+    <b>volume</b> <code>dados_postgres</code>.</p>
+
+    <div class="grid c3">
+      <div class="card"><h4>indicators</h4><p>Catálogo (metadados). Campos: <code>id</code>,
+        <code>code</code>, <code>sgs_code</code>, <code>name</code>, <code>unit</code>,
+        <code>frequency</code>, <code>source</code>, <code>source_url</code>…</p></div>
+      <div class="card"><h4>indicator_values</h4><p>Observações da série. Campos: <code>id</code>,
+        <code>indicator_id</code> (FK), <code>date</code>, <code>value</code> (<code>NUMERIC(20,6)</code>).
+        <b>UNIQUE(indicator_id, date)</b>.</p></div>
+      <div class="card"><h4>etl_runs</h4><p>Auditoria do ETL. Campos: <code>id</code>,
+        <code>status</code>, <code>started_at</code>, <code>finished_at</code>,
+        <code>message</code>, <code>records_processed</code>.</p></div>
+    </div>
+
+    <h3>Como a API interage com o banco</h3>
+    <ul>
+      <li>Via <b>SQLAlchemy 2.0</b> (ORM), com sessão injetada por <code>Depends(get_db)</code>.</li>
+      <li><b>Leitura:</b> <code>SELECT</code> filtrado por período e ordenado por data
+        (<span class="path">services/indicador_service.py</span>).</li>
+      <li><b>Resumo:</b> <code>MIN/MAX/AVG/COUNT</code> agregados no próprio banco.</li>
+      <li><b>Escrita:</b> apenas o ETL grava (inserção/atualização em lote).</li>
+    </ul>
+    <div class="callout in"><span class="ic">🔐</span><div><p>A porta 5432 é mapeada só para
+      <b>inspeção local</b>; em nuvem, o Security Group <b>não</b> abre essa porta — o banco fica
+      acessível apenas dentro da rede do Docker.</p></div></div>
+  </section>
+
+  <!-- =================== 10. DOCKER =================== -->
+  <section id="s10">
+    <h2><span class="num">10</span> Explicação técnica do Docker</h2>
+    <p class="lead">Containerização e orquestração — <span class="path">docker-compose.yml</span> + 2 Dockerfiles.</p>
+
+    <p><b>O que é Docker.</b> Empacota cada serviço (código + dependências + runtime) em um
+    <b>container</b> isolado que roda <b>igual em qualquer máquina</b> — “funciona na minha
+    máquina” deixa de ser problema. <b>Docker Compose</b> descreve vários containers em um único
+    arquivo e sobe todos juntos com um comando.</p>
+
+    <h3>Serviços (containers)</h3>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Serviço</th><th>Imagem/Build</th><th>Porta</th><th>Papel</th></tr></thead>
+        <tbody>
+          <tr><td><code>db</code></td><td><code>postgres:16-alpine</code></td><td>5432</td><td>Banco; volume <code>dados_postgres</code>; verificação de saúde <code>pg_isready</code></td></tr>
+          <tr><td><code>backend</code></td><td>construção em <span class="path">backend/</span></td><td>8000</td><td>API FastAPI + ETL; verificação de saúde <code>/health</code></td></tr>
+          <tr><td><code>etl</code></td><td>mesma imagem do backend</td><td>—</td><td>Carga sob demanda (<code>profiles: ["etl"]</code>); roda <code>python -m app.cli seed</code></td></tr>
+          <tr><td><code>frontend</code></td><td>construção em <span class="path">frontend/</span></td><td>80</td><td>React construído pelo Vite, servido por Nginx + proxy <code>/api</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>O que cada Dockerfile faz</h4>
+    <ul>
+      <li><span class="path">backend/Dockerfile</span>: base <code>python:3.12-slim</code>, instala
+        <code>curl</code> (verificação de saúde) e o <code>requirements.txt</code>, copia <code>app/</code> e
+        sobe o Uvicorn na porta 8000.</li>
+      <li><span class="path">frontend/Dockerfile</span>: <b>multiestágio</b> — estágio 1
+        (<code>node:22</code>) faz <code>npm run build</code>; estágio 2 (<code>nginx:1.27</code>)
+        serve o <code>dist/</code> estático + <code>nginx.conf</code>.</li>
+    </ul>
+
+    <h4>O que o docker-compose.yml orquestra</h4>
+    <ul>
+      <li><b>Dependências ordenadas:</b> <code>backend</code> só sobe quando o <code>db</code>
+        está <code>service_healthy</code>.</li>
+      <li><b>Volume:</b> <code>dados_postgres</code> persiste o banco entre reinícios.</li>
+      <li><b>Rede interna:</b> os serviços se enxergam por nome (<code>db</code>, <code>backend</code>).</li>
+      <li><b>Variáveis de ambiente:</b> <code>DATABASE_URL</code>, <code>BCB_API_BASE</code>,
+        <code>ETL_START_DATE</code>, <code>TZ</code> (com defaults).</li>
+      <li><b>Init do banco:</b> <span class="path">db/init.sql</span> montado em
+        <code>/docker-entrypoint-initdb.d/</code>.</li>
+    </ul>
+
+    <h4>Comandos essenciais</h4>
+<pre><code><span class="tok-c"># subir tudo (db + backend + frontend)</span>
+docker compose up -d --build
+<span class="tok-c"># carregar os dados reais do BCB (serviço etl, sob demanda)</span>
+docker compose run --rm etl
+<span class="tok-c"># estado e saúde dos serviços</span>
+docker compose ps
+<span class="tok-c"># logs em tempo real</span>
+docker compose logs -f backend
+<span class="tok-c"># derrubar (mantém os dados)</span>
+docker compose down
+<span class="tok-c"># derrubar e apagar o volume do banco</span>
+docker compose down -v</code></pre>
+  </section>
+
+  <!-- =================== 11. SWAGGER =================== -->
+  <section id="s11">
+    <h2><span class="num">11</span> Explicação técnica do Swagger/OpenAPI</h2>
+    <p class="lead">Documentação interativa da API — <b>obrigatória</b> na rubrica.</p>
+
+    <p><b>O que é.</b> <b>OpenAPI</b> é um padrão para <b>descrever</b> uma API REST (endpoints,
+    parâmetros, formatos). <b>Swagger UI</b> é a interface web que lê essa descrição e permite
+    <b>testar</b> os endpoints direto no navegador.</p>
+
+    <h3>Onde está configurado</h3>
+    <ul>
+      <li>Gerado <b>automaticamente</b> pelo FastAPI a partir dos routers e dos schemas Pydantic.</li>
+      <li>Enriquecido em <span class="path">backend/app/main.py</span>: <code>title</code>,
+        <code>description</code>, <code>version</code> e <code>openapi_tags</code>
+        (Saúde, Indicadores, ETL).</li>
+      <li>Cada endpoint tem <code>summary</code> e <code>description</code>; cada campo do JSON tem
+        <code>description</code> em <span class="path">backend/app/schemas.py</span>.</li>
+    </ul>
+
+    <h3>Como acessar</h3>
+    <div class="grid c3">
+      <div class="card"><h4>Swagger UI</h4><p><code>http://localhost:8000/docs</code><br>(ou <code>/docs</code> via Nginx)</p></div>
+      <div class="card"><h4>ReDoc</h4><p><code>http://localhost:8000/redoc</code></p></div>
+      <div class="card"><h4>Especificação</h4><p><code>http://localhost:8000/openapi.json</code></p></div>
+    </div>
+    <p><small>Evidência visual já capturada: <span class="path">docs/img/swagger.png</span>.</small></p>
+
+    <div class="callout ok"><span class="ic">✅</span><div><p><b>Por que importa para a nota:</b> é
+      um <b>item obrigatório</b> e um dos <b>5 critérios da rubrica</b>. Aqui está <b>completo</b>:
+      todos os endpoints aparecem, com descrições e exemplos de schema. Na apresentação, abra o
+      <code>/docs</code> e teste <code>GET /api/indicadores</code> ao vivo.</p></div></div>
+  </section>
+
+  <!-- =================== 12. INTERFACE WEB =================== -->
+  <section id="s12">
+    <h2><span class="num">12</span> Explicação técnica da interface web</h2>
+    <p class="lead">Painel React — <span class="path">frontend/src/</span>.</p>
+
+    <p><b>Stack:</b> React 18 + Vite (construção) + Recharts (gráficos), servido por Nginx.
+    Evidência: <span class="path">frontend/package.json</span>.</p>
+
+    <h3>Componentes/páginas detectados</h3>
+    <ul>
+      <li><b>Página:</b> <span class="path">src/pages/Dashboard.jsx</span> (orquestra filtros, cards e gráfico).</li>
+      <li><b>Cliente da API:</b> <span class="path">src/api.js</span> (único ponto que fala com o back-end).</li>
+      <li><b>Componentes:</b> <code>Navbar</code>, <code>Hero</code>, <code>Filtros</code>,
+        <code>IndicadorCard</code>, <code>GraficoHistorico</code>, <code>ResumoExecutivo</code>,
+        <code>LeituraExecutiva</code>, <code>Metodologia</code>, <code>Confiabilidade</code>,
+        <code>EstadoVazio</code>, <code>Loading</code> e outros em <span class="path">src/components/</span>.</li>
+      <li><b>Estilo:</b> <span class="path">src/styles/theme.css</span> (paleta azul/verde/dourado, responsivo).</li>
+    </ul>
+
+    <h3>Como chama o back-end (e a prova de que não acessa o banco)</h3>
+<pre><code><span class="tok-c">// frontend/src/api.js — só caminhos relativos, nunca o banco</span>
+export const api = {
+  listarIndicadores: () => getJSON(<span class="tok-s">'/api/indicadores'</span>),
+  resumo:  (c) => getJSON(<span class="tok-s">`/api/indicadores/${c}/resumo`</span>),
+  series:  (c) => getJSON(<span class="tok-s">`/api/indicadores/${c}/series`</span>),
+  executarEtl: (c) => fetch(<span class="tok-s">`/api/etl/executar?codigo=${c}`</span>, {method:<span class="tok-s">'POST'</span>}),
+}</code></pre>
+    <p>A interface só conhece rotas <code>/api/...</code> e <code>/health</code>. Não há
+    <b>nenhuma</b> string de conexão, driver de banco ou porta 5432 no código da interface —
+    <b>evidência direta</b> de que ele não acessa o banco. O Nginx encaminha <code>/api</code> para
+    o back-end (<span class="path">frontend/nginx.conf</span>).</p>
+
+    <h3>Principais fluxos do usuário</h3>
+    <ol>
+      <li>Abrir o painel → ver os <b>cards</b> com o último valor de cada indicador.</li>
+      <li>Clicar num card → ver a <b>evolução histórica</b> no gráfico.</li>
+      <li>Usar os <b>filtros</b> de indicador e período (1A/5A/10A/MAX).</li>
+      <li>Se o gráfico estiver vazio → botão <b>“Executar ETL agora”</b> no estado vazio.</li>
+    </ol>
+  </section>
+
+  <!-- =================== 13. AWS =================== -->
+  <section id="s13">
+    <h2><span class="num">13</span> Implantação na AWS</h2>
+    <p class="lead">Antes o maior risco — agora <b>implantado e no ar</b> na AWS, com evidências.</p>
+
+    <div class="callout ok"><span class="ic">✅</span><div>
+      <p><b>Situação real:</b> a solução está <b>implantada e em execução na AWS</b>, numa instância
+      <b>EC2</b> (t3.small, Amazon Linux 2023) rodando o mesmo <code>docker-compose.yml</code>. O ETL
+      foi executado <b>na nuvem</b> e carregou <b>18.068 registros</b> reais do Banco Central.</p>
+    </div></div>
+
+    <h3>Recursos e endpoints no ar (evidência)</h3>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Valor / URL</th></tr></thead>
+        <tbody>
+          <tr><td>Painel (frontend)</td><td><code>http://98.91.241.246/</code> → HTTP 200</td></tr>
+          <tr><td>Health</td><td><code>http://98.91.241.246/health</code> → <code>{"status":"ok","banco":"conectado"}</code></td></tr>
+          <tr><td>Swagger UI</td><td><code>http://98.91.241.246/docs</code> e <code>:8000/docs</code> → HTTP 200</td></tr>
+          <tr><td>Instância EC2</td><td><code>i-0aa83b3c4395c38de</code> (t3.small, AL2023)</td></tr>
+          <tr><td>Security Group</td><td><code>sg-01b22a8c90d823b2a</code> — inbound só <b>80 e 8000</b> (5432 e 22 fechadas)</td></tr>
+          <tr><td>Registros carregados</td><td><b>18.068</b> (ETL executado na EC2)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Como foi implantado (executado)</h3>
+    <ul>
+      <li><b>EC2 + Docker Compose</b>: <code>docker compose up -d --build</code> e
+        <code>docker compose run --rm etl</code> na instância — passo a passo equivalente no
+        <span class="path">README.md</span> §12.</li>
+      <li><b>Entrega e execução via AWS SSM + S3</b> (sem SSH): como a rede local bloqueava a porta 22,
+        o projeto foi enviado por S3 e a implantação foi disparada por <code>aws ssm send-command</code> — sem
+        abrir porta de entrada além de 80/8000 (mais seguro).</li>
+      <li><b>Redundância viva na Vercel</b> (sem servidor, dados ao vivo do BCB):
+        <span class="path">docs/deploy-vercel.md</span> — <code>https://frontend-psi-gules-91.vercel.app</code>.</li>
+    </ul>
+
+    <h3>Evolução de arquitetura AWS (maior maturidade — opcional)</h3>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Serviço AWS</th><th>Papel</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td><b>EC2</b> (t3.small)</td><td>Host do Docker Compose (todos os containers)</td><td><b>Caminho adotado nesta implantação.</b> Simples e coerente com o Learner Lab.</td></tr>
+          <tr><td><b>RDS</b> PostgreSQL</td><td>Banco gerenciado (evolução)</td><td>Basta apontar <code>DATABASE_URL</code> para o endpoint do RDS.</td></tr>
+          <tr><td><b>ECR</b></td><td>Registro das imagens Docker</td><td>Necessário se migrar para ECS/Fargate.</td></tr>
+          <tr><td><b>ECS/Fargate</b></td><td>Orquestração gerenciada (alternativa à EC2)</td><td>Maior maturidade; mais complexo que EC2 única.</td></tr>
+          <tr><td><b>Security Group</b></td><td>Firewall: liberar 22, 80, 8000; <b>não</b> abrir 5432</td><td>Já descrito no README §12.2.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Checklist de evidências (o que já temos / o que coletar)</h4>
+    <ul class="check done">
+      <li>IP público da EC2 respondendo em <code>http://98.91.241.246/</code> — HTTP 200</li>
+      <li>Swagger acessível em <code>http://98.91.241.246:8000/docs</code> — HTTP 200</li>
+      <li><code>docker compose ps</code> na EC2 com <b>backend e db “healthy”</b></li>
+      <li>ETL executado na EC2 — <b>18.068 registros</b> carregados</li>
+    </ul>
+    <ul class="check warn">
+      <li>Print do console AWS (instância “running”) e do Security Group — <b>colete antes de apresentar</b>.</li>
+      <li>Ligar a instância EC2 no dia da defesa (lab temporário) para a URL responder.</li>
+    </ul>
+
+    <div class="callout in"><span class="ic">🗣️</span><div><p><b>Como falar disso na defesa:</b>
+      “A solução está <b>no ar na AWS</b>, numa EC2 com Docker Compose — posso abrir
+      <code>http://98.91.241.246/</code> e o Swagger em <code>/docs</code> agora. O ETL rodou na nuvem e
+      carregou mais de 18 mil registros reais do Banco Central. A entrega foi feita via <b>SSM + S3</b>,
+      mantendo só as portas 80 e 8000 abertas. Também mantenho uma versão viva na Vercel como
+      redundância.” Isso mostra execução real e domínio de nuvem.</p></div></div>
+  </section>
+
+  <!-- =================== 14. README =================== -->
+  <section id="s14">
+    <h2><span class="num">14</span> Avaliação do README</h2>
+    <p class="lead">O <span class="path">README.md</span> é robusto (16 seções). Cobertura item a item:</p>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>O README explica…</th><th>Status</th><th>Onde</th></tr></thead>
+        <tbody>
+          <tr><td>Objetivo do projeto</td><td><span class="b ok">Sim</span></td><td>§3</td></tr>
+          <tr><td>Stack / tecnologias</td><td><span class="b ok">Sim</span></td><td>§5</td></tr>
+          <tr><td>Como rodar localmente</td><td><span class="b ok">Sim</span></td><td>§7</td></tr>
+          <tr><td>Variáveis de ambiente</td><td><span class="b ok">Sim</span></td><td>§11</td></tr>
+          <tr><td>Docker Compose</td><td><span class="b ok">Sim</span></td><td>§7</td></tr>
+          <tr><td>Endpoints da API</td><td><span class="b al">Parcial</span></td><td>§8/§10 citam ETL e Swagger; falta uma <b>tabela</b> de todos os endpoints</td></tr>
+          <tr><td>URL do Swagger</td><td><span class="b ok">Sim</span></td><td>§10</td></tr>
+          <tr><td>Execução do ETL</td><td><span class="b ok">Sim</span></td><td>§8</td></tr>
+          <tr><td>Implantação na AWS</td><td><span class="b ok">Executado (EC2 no ar)</span></td><td>§12 + seção 13 deste guia (IP/endpoints)</td></tr>
+          <tr><td>Diagrama de arquitetura</td><td><span class="b ok">Sim</span></td><td>§4 + link p/ <span class="path">docs/arquitetura.md</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>Melhoria rápida (recomendado):</b> adicionar ao README uma <b>tabela de endpoints</b>
+    (método + rota + descrição) — igual à da seção 7 deste guia.</p>
+  </section>
+
+  <!-- =================== 15. RUBRICA =================== -->
+  <section id="s15">
+    <h2><span class="num">15</span> Tabela de notas por rubrica</h2>
+    <p class="lead">Estimativa por critério (0–100). Maturidade: Insuficiente · Básico · Adequado · Bom · Excelente.</p>
+
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Critério</th><th>Maturidade</th><th>Evidência</th><th>Nota</th><th>Para chegar em “Excelente”</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>1. Implementação da API REST</b></td>
+            <td><span class="b ok">Excelente</span></td>
+            <td><span class="path">routers/</span>, <span class="path">main.py</span>, <span class="path">schemas.py</span></td>
+            <td>92<div class="meter"><i class="m-exc" style="width:92%"></i></div></td>
+            <td>Já forte. (Opcional) versionar rotas (<code>/api/v1</code>) e adicionar testes.</td>
+          </tr>
+          <tr>
+            <td><b>2. Pipeline ETL e tratamento</b></td>
+            <td><span class="b ok">Excelente</span></td>
+            <td><span class="path">services/etl_service.py</span>, <code>etl_runs</code></td>
+            <td>92<div class="meter"><i class="m-exc" style="width:92%"></i></div></td>
+            <td>Agendamento automático + testes de conversão e inserção/atualização.</td>
+          </tr>
+          <tr>
+            <td><b>3. Docker e containerização</b></td>
+            <td><span class="b ok">Excelente</span></td>
+            <td><span class="path">docker-compose.yml</span>, 2 Dockerfiles</td>
+            <td>93<div class="meter"><i class="m-exc" style="width:93%"></i></div></td>
+            <td>Confirmar <code>up --build</code> ao vivo; (opcional) usuário não-root nos containers.</td>
+          </tr>
+          <tr>
+            <td><b>4. Implantação e execução na AWS</b></td>
+            <td><span class="b ok">Bom/Excelente</span></td>
+            <td>EC2 no ar: <code>http://98.91.241.246/</code> · instância <code>i-0aa83b3c4395c38de</code> · ETL 18.068 reg.</td>
+            <td>88<div class="meter"><i class="m-bom" style="width:88%"></i></div></td>
+            <td>Implantado e testado. Para “Excelente” pleno: prints do console/EC2/SG e (evolução) migrar o banco p/ RDS.</td>
+          </tr>
+          <tr>
+            <td><b>5. Documentação Swagger/OpenAPI</b></td>
+            <td><span class="b ok">Excelente</span></td>
+            <td><code>/docs</code>, <code>/openapi.json</code>, <span class="path">docs/img/swagger.png</span></td>
+            <td>93<div class="meter"><i class="m-exc" style="width:93%"></i></div></td>
+            <td>Já completo. (Opcional) exemplos de resposta explícitos por endpoint.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout ok"><span class="ic">📊</span><div><p><b>Leitura da nota:</b> os <b>5
+      critérios</b> agora em nível <b>Bom/Excelente</b> — inclusive a <b>AWS</b>, implantada e no ar.
+      Para “Excelente” pleno no critério 4, colete prints do console AWS durante a apresentação.</p></div></div>
+  </section>
+
+  <!-- =================== 16. ROTEIRO =================== -->
+  <section id="s16">
+    <h2><span class="num">16</span> Roteiro de apresentação</h2>
+    <p class="lead">Fala pronta, natural, de estudante confiante. Ajuste o tempo a seu ritmo (~6–8 min).</p>
+
+    <div class="roteiro">
+      <div class="fala"><h4>1. Abertura</h4><p class="quote">“Bom dia. Meu projeto é o
+        <b>Macro-Finanças BCB</b>, um painel de indicadores macroeconômicos que consome os
+        <b>dados abertos do Banco Central</b> e entrega tudo pronto para leitura.”</p></div>
+
+      <div class="fala"><h4>2. Problema e tema</h4><p class="quote">“Os dados oficiais existem, mas
+        vêm crus, em formato técnico. Meu sistema <b>coleta, trata, armazena e visualiza</b> esses
+        dados — inflação, juros, câmbio, atividade e emprego — de forma confiável e fácil.”</p></div>
+
+      <div class="fala"><h4>3. Visão de arquitetura</h4><p class="quote">“A arquitetura segue o
+        fluxo do TP2: <b>API pública → ETL → banco → API REST → frontend</b>. Cada peça é um
+        <b>container</b>, e o <b>Docker Compose</b> sobe tudo com um comando só.”
+        <em>(mostrar o diagrama)</em></p></div>
+
+      <div class="fala"><h4>4. ETL</h4><p class="quote">“O ETL, em Python, extrai as séries da API
+        do Banco Central em <b>janelas de 9 anos</b> com <b>retry</b>, transforma datas e valores,
+        e grava com <b>inserção/atualização idempotente</b> — posso reexecutar sem duplicar dados.”</p></div>
+
+      <div class="fala"><h4>5. API REST</h4><p class="quote">“A API é FastAPI, com endpoints para
+        catálogo, série histórica e resumo. Aqui está o Swagger — vou testar o
+        <code>GET /api/indicadores</code> ao vivo.” <em>(abrir /docs)</em></p></div>
+
+      <div class="fala"><h4>6. Banco de dados</h4><p class="quote">“Uso PostgreSQL com três tabelas:
+        catálogo, valores das séries e histórico de execuções do ETL. Um <b>volume</b> garante a
+        persistência, e há <b>chave única</b> por indicador e data.”</p></div>
+
+      <div class="fala"><h4>7. Interface</h4><p class="quote">“O painel é React com gráficos. Ponto
+        importante: ele consome <b>apenas a API</b>, nunca o banco — o Nginx faz o proxy de
+        <code>/api</code> para o backend.”</p></div>
+
+      <div class="fala"><h4>8. Docker</h4><p class="quote">“Tudo containerizado: banco, API, ETL e
+        frontend. Um <code>docker compose up</code> e a solução inteira está no ar, igual em
+        qualquer máquina.”</p></div>
+
+      <div class="fala"><h4>9. Swagger</h4><p class="quote">“A documentação OpenAPI é gerada
+        automaticamente pelo FastAPI, com descrições em todos os endpoints — atende ao item
+        obrigatório da rubrica.”</p></div>
+
+      <div class="fala"><h4>10. AWS</h4><p class="quote">“A solução está <b>implantada e no ar na
+        AWS</b>, numa EC2 com Docker Compose — posso abrir <code>http://98.91.241.246/</code> e o
+        Swagger em <code>/docs</code> agora. O ETL rodou na nuvem e carregou mais de 18 mil registros
+        reais do Banco Central. Também mantenho uma versão viva na Vercel como redundância.”</p></div>
+
+      <div class="fala"><h4>11. Conclusão</h4><p class="quote">“Em resumo: o projeto cumpre o TP2
+        de ponta a ponta — API pública, ETL, banco, API REST documentada, frontend, Docker e
+        Compose — com dados reais e oficiais do Banco Central. Obrigado; posso responder perguntas.”</p></div>
+    </div>
+  </section>
+
+  <!-- =================== 17. PERGUNTAS =================== -->
+  <section id="s17">
+    <h2><span class="num">17</span> Perguntas que o professor pode fazer (com respostas)</h2>
+    <p class="lead">Clique para expandir. 22 perguntas com respostas fortes e honestas.</p>
+
+    <details><summary>Por que você usou Docker?</summary><div class="resp"><p>Para empacotar cada
+      serviço com suas dependências e garantir que rode <b>igual</b> em qualquer máquina (local ou
+      nuvem), com isolamento e reprodutibilidade. Evita o clássico “na minha máquina funciona”.</p></div></details>
+
+    <details><summary>Qual o papel do Docker Compose?</summary><div class="resp"><p><b>Orquestrar</b>
+      os quatro containers (banco, backend, ETL, frontend) em um único arquivo: define ordem de
+      inicialização (<code>depends_on</code> + healthcheck), rede interna, volume e variáveis. Sobe
+      tudo com <code>docker compose up</code>.</p></div></details>
+
+    <details><summary>O que é ETL?</summary><div class="resp"><p>Extract, Transform, Load: extrair
+      da fonte (API do BCB), transformar (converter datas e números, limpar inválidos) e carregar
+      no banco. É o processo de tratamento de dados do projeto.</p></div></details>
+
+    <details><summary>Onde a API pública é consumida?</summary><div class="resp"><p>No
+      <span class="path">backend/app/services/etl_service.py</span>, função <code>coletar_serie</code>,
+      que faz <code>GET</code> na API SGS do Banco Central (<code>api.bcb.gov.br</code>). O catálogo
+      das 8 séries está em <span class="path">backend/app/catalog.py</span>.</p></div></details>
+
+    <details><summary>Por que armazenar os dados num banco em vez de sempre chamar a API?</summary>
+      <div class="resp"><p>Para <b>desempenho</b> (ler do banco local é muito mais rápido),
+      <b>disponibilidade</b> (o painel funciona mesmo se a API do BCB oscilar) e <b>histórico</b>
+      (guardamos toda a série). Além disso, é requisito do TP2 persistir os dados tratados.</p></div></details>
+
+    <details><summary>Por que uma API REST, e não o frontend lendo o banco?</summary><div class="resp">
+      <p>REST cria um <b>contrato</b> padronizado e desacopla as camadas: a interface não precisa
+      saber nada do banco. Isso melhora <b>segurança</b> (credenciais escondidas), <b>manutenção</b>
+      e <b>escalabilidade</b> — e cumpre a regra do TP2 de a interface não acessar o banco direto.</p></div></details>
+
+    <details><summary>Por que o Swagger/OpenAPI importa?</summary><div class="resp"><p>É a
+      <b>documentação viva</b> da API: qualquer pessoa entende e <b>testa</b> os endpoints sem ler o
+      código. É item <b>obrigatório</b> e um dos 5 critérios da rubrica. No projeto é gerado
+      automaticamente pelo FastAPI em <code>/docs</code>.</p></div></details>
+
+    <details><summary>Como o frontend se comunica com o backend?</summary><div class="resp"><p>Por
+      <code>fetch</code> em <b>caminhos relativos</b> (<code>/api/...</code>) em
+      <span class="path">frontend/src/api.js</span>. O <b>Nginx</b> faz proxy reverso desses
+      caminhos para <code>backend:8000</code> (<span class="path">frontend/nginx.conf</span>).</p></div></details>
+
+    <details><summary>Por que a interface não pode acessar o banco diretamente?</summary><div class="resp">
+      <p>Porque exporia credenciais no navegador, acoplaria o front ao schema do banco e quebraria a
+      separação de responsabilidades. Toda leitura passa pela API. Prova: não existe string de
+      conexão nem porta 5432 no código do frontend.</p></div></details>
+
+    <details><summary>Como isso escalaria na AWS?</summary><div class="resp"><p>Começando por uma
+      <b>EC2</b> com o mesmo Compose. Para escalar: migrar o banco para <b>RDS</b>, publicar imagens
+      no <b>ECR</b> e rodar em <b>ECS/Fargate</b> com múltiplas tarefas atrás de um load balancer,
+      separando frontend e API.</p></div></details>
+
+    <details><summary>O que acontece se a API pública do BCB falhar?</summary><div class="resp"><p>O
+      ETL tem <b>retry com backoff</b> (até 3 tentativas). Falha em uma janela isolada é tolerada;
+      o indicador só falha se <b>nada</b> for coletado. A execução fica registrada como
+      <code>parcial</code> ou <code>erro</code> em <code>etl_runs</code>, e o painel continua
+      servindo o que já está no banco.</p></div></details>
+
+    <details><summary>Como você evita dados duplicados?</summary><div class="resp"><p>Com
+      <b>deduplicação por data</b> na coleta (<code>dict</code> por data) e, no banco,
+      <code>UNIQUE(indicator_id, date)</code> + <b>upsert</b>
+      (<code>ON CONFLICT ... DO UPDATE</code>). Por isso o ETL é <b>idempotente</b>.</p></div></details>
+
+    <details><summary>O que significa o ETL ser idempotente?</summary><div class="resp"><p>Que rodar
+      várias vezes produz o <b>mesmo resultado</b> — não gera duplicatas nem efeitos colaterais.
+      Reexecuta com segurança para atualizar os dados.</p></div></details>
+
+    <details><summary>Como você monitoraria o sistema?</summary><div class="resp"><p>Hoje há
+      <b>verificações de saúde</b> (Docker) e a tabela <code>etl_runs</code> como auditoria do ETL. Evolução:
+      <b>logs centralizados</b> (CloudWatch), métricas (Prometheus/Grafana) e alertas por status de
+      execução.</p></div></details>
+
+    <details><summary>Como melhoraria a segurança?</summary><div class="resp"><p>Tirar a exposição
+      da porta 5432, usar <b>secrets</b> (não <code>.env</code> em texto) e HTTPS/TLS, restringir o
+      <b>CORS</b> (hoje liberado para facilitar avaliação), rodar containers como <b>não-root</b> e
+      fechar o Security Group ao mínimo necessário.</p></div></details>
+
+    <details><summary>Por que PostgreSQL e não outro banco?</summary><div class="resp"><p>É
+      relacional, robusto, ótimo para <b>séries temporais</b> com consultas por data e agregações
+      (<code>MIN/MAX/AVG</code>), tem suporte nativo a <b>upsert</b> e integra bem com SQLAlchemy.
+      Além disso, tem serviço gerenciado na AWS (RDS).</p></div></details>
+
+    <details><summary>Por que FastAPI?</summary><div class="resp"><p>Alto desempenho (async), tipagem
+      com Pydantic (validação automática) e <b>Swagger/OpenAPI gerado de graça</b> — perfeito para o
+      requisito de documentação. Código enxuto e legível.</p></div></details>
+
+    <details><summary>Como garante que os dados são reais e não inventados?</summary><div class="resp">
+      <p>No código só ficam os <b>metadados</b> do catálogo (nome, unidade, código SGS). Os
+      <b>valores</b> são sempre buscados da API oficial do BCB em tempo de execução do ETL. Dá para
+      conferir batendo na mesma URL do SGS.</p></div></details>
+
+    <details><summary>Por que só GET e POST? Cadê PUT/DELETE?</summary><div class="resp"><p>O domínio
+      é de <b>séries oficiais somente-leitura</b>: não faz sentido o usuário editar/apagar um dado do
+      Banco Central. Uso <code>GET</code> para consultar e <code>POST</code> para acionar o ETL. Um
+      CRUD com PUT/DELETE seria simples de acrescentar sobre o mesmo modelo, se o requisito pedisse.</p></div></details>
+
+    <details><summary>O projeto está de fato rodando na AWS?</summary><div class="resp"><p><b>Sim.</b>
+      Está no ar numa <b>EC2</b> (t3.small, Amazon Linux 2023) com Docker Compose — instância
+      <code>i-0aa83b3c4395c38de</code>, IP <code>98.91.241.246</code>. Frontend, API, Swagger
+      (<code>/docs</code>) e ETL rodando na nuvem (18.068 registros carregados). Por ser um lab
+      temporário, deixo a instância ligada durante a apresentação.</p></div></details>
+
+    <details><summary>Como você implantou na AWS (sem SSH)?</summary><div class="resp"><p>Criei a
+      <b>EC2</b>, instalei Docker + Compose e subi com <code>docker compose up -d --build</code> +
+      <code>docker compose run --rm etl</code>. Como minha rede bloqueia a porta 22, fiz a entrega e a
+      execução via <b>AWS Systems Manager (SSM)</b> + <b>S3</b> — sem abrir porta de entrada além de 80
+      e 8000, deixando o acesso mais seguro.</p></div></details>
+
+    <details><summary>Qual a diferença da versão Vercel para a versão Docker/AWS?</summary><div class="resp">
+      <p>Na Vercel a API é uma <b>função sem servidor</b> que busca os dados <b>ao vivo</b> do BCB com
+      cache em memória (sem PostgreSQL/ETL de carga). O <b>contrato da API é idêntico</b>, então o
+      mesmo frontend funciona nas duas. Evidência: <span class="path">frontend/api/index.py</span> e
+      <span class="path">docs/deploy-vercel.md</span>.</p></div></details>
+
+    <details><summary>Tem testes automatizados?</summary><div class="resp"><p>Honestamente,
+      <b>não encontrei testes</b> no projeto — é uma melhoria recomendada. A validação hoje é
+      manual (verificação de saúde, teste no Swagger e conferência dos dados no painel).</p></div></details>
+
+    <details><summary>O que você melhoraria com mais tempo?</summary><div class="resp"><p>1) Testes
+      automatizados (ETL e API); 2) agendamento diário do ETL; 3) migrar o banco para <b>RDS</b> e as
+      imagens para <b>ECR/ECS</b>; 4) endurecer segurança (CORS restrito, secrets, não-root);
+      5) observabilidade (métricas/alertas via CloudWatch).</p></div></details>
+  </section>
+
+  <!-- =================== 18. RISCOS =================== -->
+  <section id="s18">
+    <h2><span class="num">18</span> Checklist de riscos e melhorias</h2>
+
+    <h3>🔴 Corrigir antes de apresentar (crítico)</h3>
+    <ul class="check crit">
+      <li><b>Ligar a instância EC2</b> (<code>i-0aa83b3c4395c38de</code>) e confirmar <code>http://98.91.241.246/</code> + <code>/docs</code> — lab temporário, a URL só responde com a instância ligada.</li>
+      <li>Abrir o Swagger ao vivo (na AWS ou local) e testar um endpoint antes da banca.</li>
+      <li>Ter à mão o resumo da implantação AWS (IP, instância, 18.068 registros) para citar com segurança.</li>
+    </ul>
+
+    <h3>🟡 Melhorar para nota mais alta (importante)</h3>
+    <ul class="check warn">
+      <li>Capturar <b>prints do console AWS</b> (EC2 “running”, Security Group) para anexar como evidência.</li>
+      <li>Adicionar tabela de endpoints ao <span class="path">README.md</span>.</li>
+      <li>Incluir testes automatizados mínimos (parsing do ETL, um teste de endpoint).</li>
+    </ul>
+
+    <h3>🟢 Desejável (bônus)</h3>
+    <ul class="check">
+      <li>Agendamento automático do ETL (atualização diária).</li>
+      <li>CORS restrito, containers não-root, secrets em vez de <code>.env</code>.</li>
+      <li>Coleta assíncrona das 8 séries para acelerar a carga.</li>
+    </ul>
+
+    <h3>📎 Evidências a coletar antes de apresentar</h3>
+    <ul class="check">
+      <li>Capturas de tela atualizadas do painel (desktop e mobile) — já há em <span class="path">docs/img/</span>.</li>
+      <li>Captura do Swagger com teste executado.</li>
+      <li>Print do <code>docker compose ps</code> com serviços “healthy”.</li>
+      <li>Saída do <code>docker compose run --rm etl</code> (nº de registros).</li>
+      <li>URL da Vercel funcionando (<code>/health</code> e painel).</li>
+    </ul>
+  </section>
+
+  <!-- =================== 19. COMANDOS =================== -->
+  <section id="s19">
+    <h2><span class="num">19</span> Resumo de comandos</h2>
+    <p class="lead">Comandos detectados no projeto (README) e recomendados para a apresentação.</p>
+
+    <h4>Subir o projeto (recomendado para a demo)</h4>
+<pre><code>cd macro-financas-bcb-aws
+cp .env.example .env
+docker compose up -d --build
+docker compose run --rm etl        <span class="tok-c"># carrega os dados reais do BCB</span></code></pre>
+
+    <h4>Verificar e inspecionar</h4>
+<pre><code>docker compose ps                  <span class="tok-c"># serviços e saúde</span>
+curl http://localhost:8000/health  <span class="tok-c"># {"status":"ok","banco":"conectado",...}</span>
+docker compose logs -f backend     <span class="tok-c"># logs da API/ETL</span>
+docker compose exec db psql -U macro -d macro \
+  -c "SELECT count(*) FROM indicator_values;"</code></pre>
+
+    <h4>Acessos no navegador</h4>
+<pre><code>Painel local .......... http://localhost/
+Swagger ............... http://localhost:8000/docs   (ou http://localhost/docs)
+ReDoc ................. http://localhost:8000/redoc
+OpenAPI (JSON) ........ http://localhost:8000/openapi.json</code></pre>
+
+    <h4>Rodar o ETL pela API (alternativa)</h4>
+<pre><code>curl -X POST http://localhost:8000/api/etl/executar            <span class="tok-c"># todos</span>
+curl -X POST "http://localhost:8000/api/etl/executar?codigo=ipca"  <span class="tok-c"># um</span></code></pre>
+
+    <h4>Desenvolvimento do frontend (opcional, fora do Docker)</h4>
+<pre><code>cd frontend
+npm install
+npm run dev            <span class="tok-c"># Vite dev server</span>
+npm run build          <span class="tok-c"># build de produção (dist/)</span></code></pre>
+
+    <h4>Encerrar</h4>
+<pre><code>docker compose down       <span class="tok-c"># mantém os dados</span>
+docker compose down -v    <span class="tok-c"># apaga o volume do banco</span></code></pre>
+    <div class="callout al"><span class="ic">🧪</span><div><p><b>Testes:</b> não há suíte de testes
+      no projeto (<b>não encontrado</b>); portanto não há comando <code>pytest</code>/<code>npm test</code>
+      configurado. É uma melhoria recomendada (seção 18).</p></div></div>
+  </section>
+
+  <!-- =================== 20. INDICADORES =================== -->
+  <section id="s20">
+    <h2><span class="num">20</span> Indicadores macroeconômicos implementados</h2>
+    <p class="lead">O catálogo real do projeto fica em <span class="path">backend/app/catalog.py</span>. Os metadados são semeados no banco; os valores são coletados da API SGS do Banco Central pelo ETL.</p>
+
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Indicador</th><th>Sentido econômico</th><th>Fonte/API</th><th>Coleta e armazenamento</th><th>Exibição no painel</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>ipca</code><br>SGS 433</td>
+            <td>Inflação mensal oficial medida pelo IPCA. Mostra a variação dos preços ao consumidor no mês.</td>
+            <td>Banco Central / SGS, com dado originalmente associado ao IBGE.</td>
+            <td>ETL converte data e valor, grava em <code>indicator_values</code> ligado ao catálogo <code>indicators</code>.</td>
+            <td>Card com último valor, gráfico histórico e leitura executiva.</td>
+          </tr>
+          <tr>
+            <td><code>ipca-12m</code><br>SGS 13522</td>
+            <td>Inflação acumulada em 12 meses. Ajuda a comparar a inflação corrente com metas e tendências.</td>
+            <td>Banco Central / SGS.</td>
+            <td>Coleta mensal desde <code>ETL_START_DATE</code>; valores persistidos com chave única por indicador e data.</td>
+            <td>Gráfico histórico filtrável por período e resumo estatístico.</td>
+          </tr>
+          <tr>
+            <td><code>selic</code><br>SGS 432</td>
+            <td>Meta da taxa básica de juros definida pelo Copom. Afeta crédito, investimentos e controle da inflação.</td>
+            <td>Banco Central / SGS.</td>
+            <td>Série diária coletada em janelas de 9 anos por limite da API; gravada por inserção/atualização idempotente.</td>
+            <td>Card de juros, gráfico de evolução e comparação por períodos.</td>
+          </tr>
+          <tr>
+            <td><code>cdi</code><br>SGS 4391</td>
+            <td>Referência de rentabilidade da renda fixa. Aproxima o custo do dinheiro no mercado interbancário.</td>
+            <td>Banco Central / SGS.</td>
+            <td>Coleta mensal, conversão para <code>Decimal</code> e persistência no PostgreSQL.</td>
+            <td>Card e gráfico para leitura de rentabilidade histórica.</td>
+          </tr>
+          <tr>
+            <td><code>cambio-usd</code><br>SGS 1</td>
+            <td>Cotação de venda do dólar em reais. Impacta importações, exportações e preços internos.</td>
+            <td>Banco Central / SGS.</td>
+            <td>Série diária coletada em janelas; falhas isoladas de janela são toleradas pelo ETL.</td>
+            <td>Gráfico histórico e destaque do último valor em reais por dólar.</td>
+          </tr>
+          <tr>
+            <td><code>ibc-br</code><br>SGS 24363</td>
+            <td>Índice de atividade econômica do Banco Central, usado como prévia mensal do PIB.</td>
+            <td>Banco Central / SGS.</td>
+            <td>Coleta mensal e armazenamento como série temporal.</td>
+            <td>Apoia a análise de atividade econômica no painel.</td>
+          </tr>
+          <tr>
+            <td><code>desemprego</code><br>SGS 24369</td>
+            <td>Taxa de desocupação da PNAD Contínua. Mostra pressão no mercado de trabalho.</td>
+            <td>Banco Central / SGS, com dado agregado de fonte pública oficial.</td>
+            <td>Coleta mensal pelo mesmo pipeline, mantendo fonte única no SGS.</td>
+            <td>Card e gráfico para discutir emprego e renda.</td>
+          </tr>
+          <tr>
+            <td><code>igpm</code><br>SGS 189</td>
+            <td>Índice de preços usado em contratos e aluguéis. Complementa a leitura de inflação.</td>
+            <td>Banco Central / SGS, com índice calculado pela FGV.</td>
+            <td>Coleta mensal, tratamento de valores inválidos e upsert no banco.</td>
+            <td>Mostra inflação contratual e comparação com outros índices.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout ok"><span class="ic">✓</span><div><p><b>Status:</b> os oito indicadores estão implementados no catálogo do backend e são consumidos pelo ETL. Não foram encontrados indicadores do Boletim Focus; portanto Focus deve ser tratado apenas como <b>melhoria futura</b>, não como funcionalidade atual.</p></div></div>
+  </section>
+
+  <!-- =================== 21. FONTE BCB =================== -->
+  <section id="s21">
+    <h2><span class="num">21</span> Fonte de dados e API do Banco Central</h2>
+    <p class="lead">A fonte pública usada é o Sistema Gerenciador de Séries Temporais (SGS), dos Dados Abertos do Banco Central do Brasil.</p>
+
+    <h3>Formato geral da URL</h3>
+<pre><code>https://api.bcb.gov.br/dados/serie/bcdata.sgs.{CODIGO_DA_SERIE}/dados?formato=json</code></pre>
+
+    <p>No projeto, a URL é montada em <span class="path">backend/app/services/etl_service.py</span> com <code>formato=json</code>, <code>dataInicial</code> e <code>dataFinal</code>. A base vem de <code>BCB_API_BASE</code>, definida em <span class="path">backend/app/config.py</span> e no <span class="path">docker-compose.yml</span>.</p>
+
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Aspecto</th><th>Como está implementado</th><th>Evidência</th></tr></thead>
+        <tbody>
+          <tr><td>Códigos de série</td><td>Definidos no catálogo: 433, 13522, 432, 4391, 1, 24363, 24369 e 189.</td><td><span class="path">backend/app/catalog.py</span></td></tr>
+          <tr><td>Intervalo de datas</td><td>Começa em <code>ETL_START_DATE</code>, padrão <code>01/01/2000</code>, e vai até a data atual.</td><td><span class="path">backend/app/config.py</span></td></tr>
+          <tr><td>Séries diárias</td><td>Divididas em janelas de 9 anos para respeitar limite prático da API SGS.</td><td>Função <code>_janelas</code> em <span class="path">etl_service.py</span></td></tr>
+          <tr><td>Resposta JSON</td><td>Lista de objetos com <code>data</code> e <code>valor</code>, depois convertidos para <code>date</code> e <code>Decimal</code>.</td><td><code>_parse_data</code> e <code>_parse_valor</code></td></tr>
+          <tr><td>Falhas</td><td>Há tentativas com espera progressiva; <code>404</code> em janela é tratado como lista vazia; falha isolada pode gerar status parcial.</td><td><code>_requisitar</code> e <code>executar_etl</code></td></tr>
+          <tr><td>Duplicidade</td><td>Deduplicação em memória por data e inserção/atualização idempotente no PostgreSQL por <code>(indicator_id, date)</code>.</td><td><code>_gravar_valores</code> e <span class="path">db/init.sql</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout al"><span class="ic">!</span><div><p><b>Melhoria recomendada:</b> validar periodicamente os códigos SGS contra a fonte oficial do Banco Central e adicionar testes automatizados para respostas vazias, JSON inesperado e períodos sem dados.</p></div></div>
+  </section>
+
+  <!-- =================== 22. COMO RODAR =================== -->
+  <section id="s22">
+    <h2><span class="num">22</span> Como rodar e demonstrar o projeto</h2>
+    <p class="lead">Este é o roteiro prático para uma demonstração local ou em EC2, baseado no README e no Docker Compose real.</p>
+
+    <ol>
+      <li>Entrar na pasta do projeto: <code>cd /home/ufla/Documentos/estudo/Nuvem/macro-financas-bcb-aws</code>.</li>
+      <li>Criar o arquivo de ambiente: <code>cp .env.example .env</code>.</li>
+      <li>Subir banco, API e interface: <code>docker compose up -d --build</code>.</li>
+      <li>Executar a carga real de dados: <code>docker compose run --rm etl</code>.</li>
+      <li>Verificar saúde: <code>curl http://localhost:8000/health</code>.</li>
+      <li>Abrir o painel: <code>http://localhost/</code>.</li>
+      <li>Abrir o Swagger: <code>http://localhost:8000/docs</code> ou <code>http://localhost/docs</code>.</li>
+      <li>Mostrar no Swagger: <code>GET /api/indicadores</code>, <code>GET /api/indicadores/selic/resumo</code> e <code>POST /api/etl/executar</code>.</li>
+      <li>Verificar logs: <code>docker compose logs -f backend</code>.</li>
+      <li>Parar sem apagar dados: <code>docker compose down</code>.</li>
+    </ol>
+
+<pre><code>cd /home/ufla/Documentos/estudo/Nuvem/macro-financas-bcb-aws
+cp .env.example .env
+docker compose up -d --build
+docker compose run --rm etl
+docker compose ps
+curl http://localhost:8000/health
+docker compose logs -f backend
+docker compose down</code></pre>
+
+    <div class="callout in"><span class="ic">i</span><div><p><b>Para apresentação:</b> deixe o ETL executado antes, mas saiba rodar de novo. O ETL é idempotente, então a reexecução atualiza sem duplicar dados.</p></div></div>
+  </section>
+
+  <!-- =================== 23. PONTOS FORTES E PENDÊNCIAS =================== -->
+  <section id="s23">
+    <h2><span class="num">23</span> Pontos fortes, riscos e pendências</h2>
+    <p class="lead">Resumo direto do que defender com segurança e do que assumir como melhoria.</p>
+
+    <div class="grid c2">
+      <div class="card"><h4>Pontos fortes reais</h4>
+        <ul>
+          <li>Dados públicos reais do Banco Central via SGS.</li>
+          <li>ETL com tentativas, espera progressiva, janelas de coleta e inserção/atualização idempotente.</li>
+          <li>PostgreSQL com schema claro e volume persistente.</li>
+          <li>FastAPI com Swagger/OpenAPI automático e schemas em pt-BR.</li>
+          <li>Interface React desacoplada, consumindo apenas API.</li>
+          <li>Docker Compose com quatro serviços, verificações de saúde e ordem de subida.</li>
+          <li>Documentação ampla: README, arquitetura, apresentação técnica e capturas.</li>
+        </ul>
+      </div>
+      <div class="card"><h4>Riscos e pendências</h4>
+        <ul>
+          <li>AWS está executada em EC2 com Docker Compose, mas depende do laboratório temporário estar ligado.</li>
+          <li>Não foi encontrada suíte de testes automatizados.</li>
+          <li>ETL é sob demanda; não há agendamento diário implementado.</li>
+          <li>A porta 5432 aparece mapeada para inspeção local; em AWS deve ficar bloqueada no Security Group.</li>
+          <li>A versão Vercel é complementar: ela não substitui a arquitetura principal Docker/AWS com PostgreSQL.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout al"><span class="ic">!</span><div><p><b>Risco principal agora:</b> a instância EC2 do laboratório pode estar desligada no dia da defesa. Antes de apresentar, ligue a EC2, confirme <code>http://98.91.241.246/health</code> e abra o Swagger. A implantação existe; a pendência é manter a evidência acessível no momento da banca.</p></div></div>
+  </section>
+
+  <!-- =================== 24. CHECKLIST FINAL =================== -->
+  <section id="s24">
+    <h2><span class="num">24</span> Checklist final antes da apresentação</h2>
+    <p class="lead">Use esta lista no dia da defesa. Ela separa o que está implementado do que precisa ser comprovado ao vivo.</p>
+
+    <div class="grid c2">
+      <div class="card"><h4>Checklist técnico</h4>
+        <ul class="check">
+          <li><code>docker-compose.yml</code> sobe sem erro com <code>docker compose up -d --build</code>.</li>
+          <li>Back-end responde <code>/health</code> com banco conectado.</li>
+          <li>Swagger abre em <code>/docs</code> e permite testar endpoints.</li>
+          <li>ETL executa com <code>docker compose run --rm etl</code>.</li>
+          <li>Banco contém registros em <code>indicator_values</code>.</li>
+          <li>Interface abre em <code>http://localhost/</code>.</li>
+          <li>Interface consome API, não banco.</li>
+          <li>Gráficos exibem dados após a carga.</li>
+        </ul>
+      </div>
+      <div class="card"><h4>Checklist de defesa</h4>
+        <ul class="check">
+          <li>Diagrama de arquitetura aberto ou disponível em <span class="path">docs/arquitetura.md</span>.</li>
+          <li>README com instruções pronto para mostrar.</li>
+          <li>Roteiro oral ensaiado em 6 a 8 minutos.</li>
+          <li>Explicação clara de ETL, Docker, Swagger e separação frontend/API/banco.</li>
+          <li>Resposta honesta sobre AWS: executada em EC2, mas dependente do laboratório temporário estar ligado.</li>
+          <li>Capturas do painel e Swagger em <span class="path">docs/img/</span> disponíveis.</li>
+          <li>Plano de melhoria: capturas do console AWS, testes automatizados, agendamento do ETL e possível RDS.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== 25. CONCLUSÃO =================== -->
+  <section id="s25">
+    <h2><span class="num">25</span> Conclusão e diagnóstico final</h2>
+
+    <div class="grid c2">
+      <div class="card"><h4>✅ Está alinhado ao TP2?</h4><p><b>Sim, integralmente.</b> O
+        encadeamento API pública → ETL → banco → API REST documentada → interface, em Docker +
+        Compose, com diagrama e README, está <b>completo e evidenciado</b> — e <b>implantado e no ar
+        na AWS</b>. 10 de 10 requisitos obrigatórios atendidos.</p></div>
+      <div class="card"><h4>💪 O que é forte</h4><p>ETL real e idempotente; API REST limpa com
+        Swagger completo; PostgreSQL bem modelado; interface desacoplada (não acessa o banco);
+        Compose com verificações de saúde e volume; <b>implantação AWS executada e testada</b>; documentação farta.</p></div>
+      <div class="card"><h4>⚠️ O que ainda dá para melhorar</h4><p>Faltam <b>testes automatizados</b>
+        e a coleta de <b>prints do console AWS</b> para anexar. A AWS em si já está executada e no ar.</p></div>
+      <div class="card"><h4>🚩 Maior atenção</h4><p>Por ser <b>lab temporário</b>, a URL da AWS
+        (<code>98.91.241.246</code>) só responde com a instância ligada — <b>ligue-a antes de
+        apresentar</b>. A Vercel serve de redundância.</p></div>
+    </div>
+
+    <div class="callout ok"><span class="ic">🎯</span><div>
+      <p><b>O que garantir primeiro:</b> <b>ligue a instância EC2</b> e confirme
+      <code>http://98.91.241.246/</code> + <code>/docs</code> antes da banca (lab temporário). Depois,
+      ensaie a demo com o Swagger ao vivo. A AWS já está implantada — o foco agora é
+      <b>apresentá-la funcionando</b>.</p>
+    </div></div>
+
+    <p style="text-align:center;margin-top:22px"><a href="#topo">↑ Voltar ao topo</a></p>
+  </section>
+
+</div>
+</main>
+
+<div class="foot">
+  <p><b>Macro-Finanças BCB</b> · Guia de estudo e defesa do TP2 — GCT0149 Fundamentos de
+  Computação em Nuvem (2026/1).</p>
+  <p>Documento gerado a partir da auditoria do repositório <span class="path">macro-financas-bcb-aws</span>.
+  Todas as afirmações citam o caminho do arquivo-evidência; lacunas estão marcadas como
+  “não encontrado”, “incompleto” ou “risco para a nota”.</p>
+  <p>Fonte dos dados: Banco Central do Brasil — Dados Abertos (SGS). Projeto acadêmico, dados públicos de caráter informativo.</p>
+</div>
+
+</body>
+</html>
