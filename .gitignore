@@ -1,0 +1,24 @@
+# ----- Segredos / ambiente (NUNCA versionar) -----
+.env
+.env.*
+!.env.example
+*.pem
+*.ppk
+vockey.pem
+
+# ----- Artefatos de execucao -----
+*.log
+frontend.log
+nohup.out
+frontend/nginx.conf.bak-*
+
+# ----- Dependencias / build -----
+node_modules/
+frontend/dist/
+__pycache__/
+*.py[cod]
+
+# ----- SO / editores -----
+.DS_Store
+.vscode/
+.idea/
