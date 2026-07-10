@@ -39,7 +39,10 @@ services:
       ETL_START_DATE: ${ETL_START_DATE:-01/01/2000}
       TZ: ${TZ:-America/Sao_Paulo}
     ports:
-      - "8000:8000"
+      # Publicado só no host (127.0.0.1): útil para debug via SSM na EC2.
+      # NÃO fica exposto à internet — todo acesso externo é via Nginx/HTTPS (443).
+      # O frontend fala com o backend pela rede do Docker (http://backend:8000).
+      - "127.0.0.1:8000:8000"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
       interval: 10s
