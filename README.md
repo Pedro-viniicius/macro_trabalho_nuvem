@@ -158,7 +158,7 @@ inclusive um botão **"Executar ETL agora"** no estado vazio.
 
 ## 10. Como acessar o Swagger / OpenAPI
 
-- **Swagger UI:** <https://localhost/docs> (via Nginx/HTTPS; direto em `http://localhost:8000/docs`)
+- **Swagger UI:** <https://localhost/docs> (via Nginx/HTTPS; em dev local também em `http://localhost:8000/docs`, não exposto na EC2)
 - **ReDoc:** <https://localhost/redoc>
 - **Especificação OpenAPI (JSON):** <https://localhost/openapi.json>
 
@@ -197,11 +197,14 @@ Libere as portas de entrada (inbound):
 |---|---|---|---|
 | 22 | TCP | Meu IP | SSH |
 | 80 | TCP | 0.0.0.0/0 | Frontend (redireciona para HTTPS) |
-| 443 | TCP | 0.0.0.0/0 | Frontend (painel, HTTPS) |
-| 8000 | TCP | 0.0.0.0/0 | API / Swagger (HTTP direto, opcional) |
+| 443 | TCP | 0.0.0.0/0 | Frontend + API + Swagger (tudo via HTTPS) |
 
-> A porta 5432 (banco) **não** é aberta — o PostgreSQL fica acessível apenas
-> dentro da rede do Docker.
+> **Só 80 e 443 são abertas ao público.** Todo o tráfego navegador ⇄ EC2 passa
+> pelo Nginx em **HTTPS (443)** — a API (`/api`), o `/health` e o Swagger (`/docs`)
+> são servidos por *reverse-proxy* sobre TLS. A porta **8000** (backend) **não** é
+> exposta à internet: fica publicada só no `localhost` da instância (para debug).
+> A porta **5432** (banco) também **não** é aberta — o PostgreSQL fica acessível
+> apenas dentro da rede do Docker.
 
 ### 12.3. Instalar Docker e Docker Compose (via SSH)
 ```bash

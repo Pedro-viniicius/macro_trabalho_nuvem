@@ -8,12 +8,12 @@
 #   3. Cria .env (de .env.example ou de valores padrão)
 #   4. Garante frontend/nginx.conf na versão HTTPS (restaura, se ficou HTTP de versões antigas)
 #   5. docker compose build  ->  up -d  ->  ETL (só se o banco estiver vazio)
-#   6. (best-effort) abre 80/443/8000 no Security Group, se houver AWS CLI com credenciais
+#   6. (best-effort) abre 80/443 e fecha a 8000 no Security Group (acesso externo só via HTTPS)
 #   7. Verifica saúde (via HTTPS) e imprime a URL de acesso
 #
 # Uso:            bash setup.sh
 # Recarregar ETL: FORCE_ETL=1 bash setup.sh
-# Pré-requisito p/ acesso externo: o Security Group deve liberar 80, 443 e 8000 (o script
+# Pré-requisito p/ acesso externo: o Security Group deve liberar 80 e 443 (o script
 #   tenta abrir sozinho se a instância tiver um instance profile com permissão de EC2).
 # TLS: o Nginx termina HTTPS com um certificado AUTOASSINADO gerado no build da imagem
 #   (ver frontend/Dockerfile). O navegador mostra um aviso de "conexão não privada" —
@@ -150,14 +150,22 @@ if command -v aws >/dev/null 2>&1 && aws sts get-caller-identity >/dev/null 2>&1
   if [ -n "$IID" ] && [ -n "$REGION" ]; then
     SG="$(aws ec2 describe-instances --instance-ids "$IID" --region "$REGION" \
           --query 'Reservations[].Instances[].SecurityGroups[0].GroupId' --output text 2>/dev/null || true)"
-    for p in 80 443 8000; do
+    for p in 80 443; do
       aws ec2 authorize-security-group-ingress --group-id "$SG" --protocol tcp --port "$p" \
         --cidr 0.0.0.0/0 --region "$REGION" >/dev/null 2>&1 \
         && log "porta $p aberta no SG $SG" || log "porta $p já estava aberta (ou sem permissão)"
     done
+    # Fecha a 8000 caso um deploy antigo a tenha aberto: o backend NÃO é exposto
+    # à internet — o acesso externo à API/Swagger é só via Nginx/HTTPS (443).
+    if aws ec2 revoke-security-group-ingress --group-id "$SG" --protocol tcp --port 8000 \
+        --cidr 0.0.0.0/0 --region "$REGION" >/dev/null 2>&1; then
+      log "porta 8000 REMOVIDA do SG $SG (backend acessível só via HTTPS)"
+    else
+      log "porta 8000 já estava fechada no SG (ok)"
+    fi
   fi
 else
-  err "sem AWS CLI/credenciais: abra manualmente 80, 443 e 8000 no Security Group (0.0.0.0/0)."
+  err "sem AWS CLI/credenciais: abra manualmente só 80 e 443 no Security Group (0.0.0.0/0). NÃO abra a 8000 — o backend é acessível apenas via Nginx/HTTPS."
 fi
 
 # --------------------------------------------------------------------------- 7
