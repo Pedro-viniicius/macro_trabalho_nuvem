@@ -73,7 +73,8 @@ services:
     depends_on:
       - backend
     ports:
-      - "80:80"
+      - "80:80"   # HTTP — redireciona para HTTPS (ver frontend/nginx.conf)
+      - "443:443" # HTTPS — TLS termina no Nginx (certificado autoassinado)
 
 volumes:
   dados_postgres:
