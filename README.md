@@ -30,13 +30,17 @@ interface web, containerização e diagrama de arquitetura**.
 ## 4. Visão geral da arquitetura
 
 ```
-Navegador → Frontend (React + Nginx, :80) → Backend API (FastAPI, :8000) → PostgreSQL (:5432)
-                                                   ↑
-                                             ETL (Python) → API SGS do Banco Central
-                          Tudo em Docker Compose, executável em 1 instância EC2 (AWS)
+Navegador --HTTPS--> Frontend (React + Nginx, :443) → Backend API (FastAPI, :8000) → PostgreSQL (:5432)
+   (TLS termina no Nginx)                   ↑
+                                      ETL (Python) → API SGS do Banco Central
+                   Tudo em Docker Compose, executável em 1 instância EC2 (AWS)
 ```
 
 - O **frontend consome apenas a API REST** — nunca acessa o banco diretamente.
+- O **Nginx termina o TLS (HTTPS)**: o navegador fala só com o Nginx pela porta **443**
+  (a porta 80 redireciona para 443). O certificado é **autoassinado**, gerado no build da
+  imagem — no Learner Lab não há domínio próprio, então o navegador exibe um aviso de
+  "conexão não privada" que se aceita para prosseguir.
 - O **Nginx** faz *reverse-proxy* de `/api`, `/health` e `/docs` para o backend,
   então o navegador usa caminhos relativos (funciona igual em local e no EC2).
 - Diagrama completo (Mermaid + ASCII): [`docs/arquitetura.md`](./docs/arquitetura.md).
@@ -141,8 +145,12 @@ curl -X POST "http://localhost:8000/api/etl/executar?codigo=ipca"
 
 Após `docker compose up`, abra no navegador:
 
-- **Local:** <http://localhost/>
-- **AWS (EC2):** `http://<IP-público-da-EC2>/`
+- **Local:** <https://localhost/>
+- **AWS (EC2):** `https://<IP-público-da-EC2>/`
+
+> O acesso é por **HTTPS** (a porta 80 redireciona para 443). Como o certificado é
+> autoassinado, o navegador mostra um aviso de "conexão não privada" — clique em
+> **Avançado → Prosseguir** para continuar.
 
 No painel: clique nos **cards** para ver a evolução histórica; use os **filtros**
 de indicador e período. Se o gráfico estiver vazio, execute o ETL (seção 8) — há
@@ -150,9 +158,9 @@ inclusive um botão **"Executar ETL agora"** no estado vazio.
 
 ## 10. Como acessar o Swagger / OpenAPI
 
-- **Swagger UI:** <http://localhost:8000/docs> (ou `http://localhost/docs` via Nginx)
-- **ReDoc:** <http://localhost:8000/redoc>
-- **Especificação OpenAPI (JSON):** <http://localhost:8000/openapi.json>
+- **Swagger UI:** <https://localhost/docs> (via Nginx/HTTPS; direto em `http://localhost:8000/docs`)
+- **ReDoc:** <https://localhost/redoc>
+- **Especificação OpenAPI (JSON):** <https://localhost/openapi.json>
 
 ## 11. Variáveis de ambiente
 
@@ -188,8 +196,9 @@ Libere as portas de entrada (inbound):
 | Porta | Protocolo | Origem | Uso |
 |---|---|---|---|
 | 22 | TCP | Meu IP | SSH |
-| 80 | TCP | 0.0.0.0/0 | Frontend (painel) |
-| 8000 | TCP | 0.0.0.0/0 | API / Swagger |
+| 80 | TCP | 0.0.0.0/0 | Frontend (redireciona para HTTPS) |
+| 443 | TCP | 0.0.0.0/0 | Frontend (painel, HTTPS) |
+| 8000 | TCP | 0.0.0.0/0 | API / Swagger (HTTP direto, opcional) |
 
 > A porta 5432 (banco) **não** é aberta — o PostgreSQL fica acessível apenas
 > dentro da rede do Docker.
@@ -228,8 +237,11 @@ docker compose run --rm etl
 ```
 
 ### 12.5. Acessar
-- **Painel:** `http://<IP-público-da-EC2>/`
-- **Swagger:** `http://<IP-público-da-EC2>:8000/docs`
+- **Painel:** `https://<IP-público-da-EC2>/` (a porta 80 redireciona para HTTPS)
+- **Swagger:** `https://<IP-público-da-EC2>/docs` (via Nginx/HTTPS)
+
+> O certificado é autoassinado: o navegador exibirá um aviso de "conexão não privada".
+> Clique em **Avançado → Prosseguir** — o tráfego navegador ⇄ EC2 já viaja criptografado.
 
 > **Notas do Learner Lab:** a sessão dura ~4 h e o orçamento é limitado; recursos
 > podem ser parados entre sessões. Como os serviços usam `restart: unless-stopped`,

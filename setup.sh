@@ -4,17 +4,20 @@
 #
 # O que faz (idempotente — pode rodar de novo com segurança):
 #   1. Instala Docker + plugins (compose, buildx >= 0.17) se faltarem
-#   2. Clona/atualiza o repositório
+#   2. Clona/atualiza o repositório (git reset --hard: a EC2 espelha o repo)
 #   3. Cria .env (de .env.example ou de valores padrão)
-#   4. Corrige frontend/nginx.conf para HTTP:80 (se ainda estiver na versão HTTPS quebrada)
+#   4. Garante frontend/nginx.conf na versão HTTPS (restaura, se ficou HTTP de versões antigas)
 #   5. docker compose build  ->  up -d  ->  ETL (só se o banco estiver vazio)
-#   6. (best-effort) abre 80/8000 no Security Group, se houver AWS CLI com credenciais
-#   7. Verifica saúde e imprime a URL de acesso
+#   6. (best-effort) abre 80/443/8000 no Security Group, se houver AWS CLI com credenciais
+#   7. Verifica saúde (via HTTPS) e imprime a URL de acesso
 #
 # Uso:            bash setup.sh
 # Recarregar ETL: FORCE_ETL=1 bash setup.sh
-# Pré-requisito p/ acesso externo: o Security Group deve liberar 80 e 8000 (o script
+# Pré-requisito p/ acesso externo: o Security Group deve liberar 80, 443 e 8000 (o script
 #   tenta abrir sozinho se a instância tiver um instance profile com permissão de EC2).
+# TLS: o Nginx termina HTTPS com um certificado AUTOASSINADO gerado no build da imagem
+#   (ver frontend/Dockerfile). O navegador mostra um aviso de "conexão não privada" —
+#   é esperado no Learner Lab (sem domínio próprio); basta prosseguir.
 # =============================================================================
 set -uo pipefail
 
@@ -70,6 +73,16 @@ if [ ! -f "$PROJECT_DIR/docker-compose.yml" ]; then
 fi
 cd "$PROJECT_DIR" || die "não encontrei $PROJECT_DIR"
 
+# Espelha exatamente o repositório: descarta ajustes locais antigos (ex.: o nginx.conf
+# que versões anteriores reescreviam para HTTP na própria EC2). .env é gitignored e os
+# dados do ETL vivem num volume Docker, então nada disso é afetado.
+if [ -d .git ]; then
+  BR="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)"
+  git fetch origin -q || err "git fetch falhou (seguindo com a cópia atual)"
+  git reset --hard "origin/$BR" -q 2>/dev/null || git pull -q --ff-only || true
+  log "repo em $(git rev-parse --short HEAD 2>/dev/null || echo '?') (branch $BR)"
+fi
+
 # --------------------------------------------------------------------------- 3
 log "3/7 .env"
 if [ ! -f .env ]; then
@@ -90,41 +103,20 @@ else
 fi
 
 # --------------------------------------------------------------------------- 4
-log "4/7 frontend/nginx.conf (HTTP:80)"
-if grep -q 'listen 443' frontend/nginx.conf 2>/dev/null; then
-  cp -n frontend/nginx.conf frontend/nginx.conf.bak-https 2>/dev/null || true
-  cat > frontend/nginx.conf <<'NGINXEOF'
-# Serve o SPA (React build) em HTTP:80 e faz reverse-proxy da API.
-server {
-    listen 80;
-    server_name _;
-    root /usr/share/nginx/html;
-    index index.html;
-
-    client_header_buffer_size 16k;
-    large_client_header_buffers 8 32k;
-
-    proxy_set_header Host $host;
-    proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_set_header X-Forwarded-Proto $scheme;
-
-    location / { try_files $uri $uri/ /index.html; }
-
-    location /api/ {
-        proxy_pass http://backend:8000;
-        proxy_read_timeout 300s;
-        proxy_connect_timeout 10s;
-    }
-    location /health         { proxy_pass http://backend:8000; }
-    location /docs           { proxy_pass http://backend:8000; }
-    location /redoc          { proxy_pass http://backend:8000; }
-    location = /openapi.json { proxy_pass http://backend:8000; }
-}
-NGINXEOF
-  log "nginx.conf corrigido (original em frontend/nginx.conf.bak-https)"
+log "4/7 frontend/nginx.conf (HTTPS:443)"
+# O reset --hard do passo 2 já deve ter trazido a versão HTTPS do repositório.
+# Este passo é só uma rede de segurança: se por algum motivo o arquivo ficou sem
+# a porta 443 (ex.: uma versão antiga do próprio setup.sh que rebaixava para HTTP),
+# restauramos a partir do git. Remove também um .bak-https órfão de antes.
+rm -f frontend/nginx.conf.bak-https 2>/dev/null || true
+if ! grep -q 'listen 443' frontend/nginx.conf 2>/dev/null; then
+  if [ -d .git ] && git checkout -- frontend/nginx.conf 2>/dev/null && grep -q 'listen 443' frontend/nginx.conf; then
+    log "nginx.conf HTTPS restaurado do git"
+  else
+    err "frontend/nginx.conf não está na versão HTTPS e não consegui restaurar do git"
+  fi
 else
-  log "nginx.conf já está HTTP:80 (ok)"
+  log "nginx.conf já está na versão HTTPS (ok)"
 fi
 
 # --------------------------------------------------------------------------- 5
@@ -158,31 +150,36 @@ if command -v aws >/dev/null 2>&1 && aws sts get-caller-identity >/dev/null 2>&1
   if [ -n "$IID" ] && [ -n "$REGION" ]; then
     SG="$(aws ec2 describe-instances --instance-ids "$IID" --region "$REGION" \
           --query 'Reservations[].Instances[].SecurityGroups[0].GroupId' --output text 2>/dev/null || true)"
-    for p in 80 8000; do
+    for p in 80 443 8000; do
       aws ec2 authorize-security-group-ingress --group-id "$SG" --protocol tcp --port "$p" \
         --cidr 0.0.0.0/0 --region "$REGION" >/dev/null 2>&1 \
         && log "porta $p aberta no SG $SG" || log "porta $p já estava aberta (ou sem permissão)"
     done
   fi
 else
-  err "sem AWS CLI/credenciais: abra manualmente 80 e 8000 no Security Group (0.0.0.0/0)."
+  err "sem AWS CLI/credenciais: abra manualmente 80, 443 e 8000 no Security Group (0.0.0.0/0)."
 fi
 
 # --------------------------------------------------------------------------- 7
 log "7/7 Verificação"
 $DOCKER compose ps
-FE="$(curl -s -o /dev/null -w '%{http_code}' http://localhost/ || true)"
-HE="$(curl -s http://localhost:8000/health || true)"
+# -k: aceita o certificado autoassinado. HTTPS deve responder 200; a porta 80 agora
+# redireciona (301) para HTTPS — por isso a verificação principal é na 443.
+FE="$(curl -sk -o /dev/null -w '%{http_code}' https://localhost/ || true)"
+RDR="$(curl -s -o /dev/null -w '%{http_code}' http://localhost/ || true)"
+HE="$(curl -sk https://localhost/health || true)"
 TOKEN="$(curl -s -X PUT 'http://169.254.169.254/latest/api/token' -H 'X-aws-ec2-metadata-token-ttl-seconds: 60' || true)"
 PUB_IP="$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/public-ipv4 || true)"
 echo
 log "RESULTADO"
-echo "  frontend localhost/  -> HTTP ${FE:-?}"
-echo "  health   :8000       -> ${HE:-sem resposta}"
+echo "  frontend https://localhost/ -> HTTP ${FE:-?}"
+echo "  http://localhost/ (redir)   -> HTTP ${RDR:-?} (esperado 301 -> HTTPS)"
+echo "  health   /health (via TLS)  -> ${HE:-sem resposta}"
 echo
 if [ "${FE:-}" = "200" ]; then
-  echo -e "  \033[1;32mNo ar!\033[0m  Painel:  http://${PUB_IP:-<IP-PUBLICO>}/"
-  echo    "          Swagger: http://${PUB_IP:-<IP-PUBLICO>}:8000/docs"
+  echo -e "  \033[1;32mNo ar!\033[0m  Painel:  https://${PUB_IP:-<IP-PUBLICO>}/"
+  echo    "          Swagger: https://${PUB_IP:-<IP-PUBLICO>}/docs"
+  echo    "  (o navegador avisará sobre o certificado autoassinado — prossiga com segurança)"
 else
-  err "frontend não respondeu 200 — verifique 'sudo docker compose logs'."
+  err "frontend não respondeu 200 em HTTPS — verifique 'sudo docker compose logs frontend'."
 fi
